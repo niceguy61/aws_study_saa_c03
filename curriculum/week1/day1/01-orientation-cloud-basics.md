@@ -5,6 +5,7 @@
 - AWS 자격증 취득의 의미와 가치 파악
 - 온프레미스와 클라우드 컴퓨팅의 차이점 이해
 - 클라우드 컴퓨팅의 핵심 장점 습득
+- **SAA-C03 시험 관련**: 클라우드 컴퓨팅 기본 개념 및 AWS 서비스 모델 이해
 
 ---
 
@@ -45,7 +46,43 @@ Week 4: 집중 문제풀이
 
 ---
 
-## 💡 클라우드 컴퓨팅 기초 (60분)
+## 🎓 학술적 배경: 클라우드 컴퓨팅의 발전사 (15분)
+
+### 컴퓨팅 패러다임의 진화
+```
+1960s: 메인프레임 (중앙집중식)
+  ↓
+1980s: 개인용 컴퓨터 (분산식)
+  ↓
+1990s: 클라이언트-서버 (네트워크 기반)
+  ↓
+2000s: 웹 서비스 (인터넷 기반)
+  ↓
+2006: AWS 출시 (클라우드 컴퓨팅 시대)
+  ↓
+현재: 하이브리드/멀티클라우드
+```
+
+### 클라우드 컴퓨팅의 이론적 기반
+
+#### 1. 가상화 기술 (Virtualization)
+- **하이퍼바이저**: 물리적 하드웨어를 여러 가상 머신으로 분할
+- **컨테이너화**: OS 레벨 가상화로 더 가벼운 격리
+- **리소스 추상화**: 물리적 제약을 논리적으로 극복
+
+#### 2. 분산 시스템 이론
+- **CAP 정리**: 일관성(Consistency), 가용성(Availability), 분할 허용성(Partition tolerance)
+- **BASE 모델**: 기본적 가용성(Basically Available), 소프트 상태(Soft state), 최종 일관성(Eventual consistency)
+- **마이크로서비스 아키텍처**: 단일 애플리케이션을 작은 서비스들로 분해
+
+#### 3. 경제학적 원리
+- **규모의 경제**: 대규모 운영으로 단위 비용 절감
+- **네트워크 효과**: 사용자 증가에 따른 가치 증대
+- **장기 꼬리 이론**: 다양한 니치 서비스들의 집합적 가치
+
+---
+
+## 💡 클라우드 컴퓨팅 기초 (45분)
 
 ### 온프레미스 vs 클라우드 비교
 
@@ -196,6 +233,50 @@ Week 4: 집중 문제풀이
 
 ---
 
+## 🎯 SAA-C03 시험 포인트
+
+### ✅ 시험에서 자주 나오는 개념
+
+#### 클라우드 컴퓨팅의 6가지 장점 (AWS 공식)
+1. **고정비를 가변비로 전환** (Trade capital expense for variable expense)
+2. **규모의 경제로 인한 이익** (Benefit from massive economies of scale)
+3. **용량 추정 불필요** (Stop guessing capacity)
+4. **속도와 민첩성 향상** (Increase speed and agility)
+5. **데이터센터 운영 비용 절약** (Stop spending money on running data centers)
+6. **몇 분 만에 전 세계 배포** (Go global in minutes)
+
+#### 클라우드 배포 모델 (시험 빈출)
+- **퍼블릭 클라우드**: 완전히 클라우드 기반 배포
+- **하이브리드**: 클라우드와 온프레미스 연결
+- **온프레미스**: 프라이빗 클라우드 (레거시 IT 인프라)
+
+#### Well-Architected Framework 5개 기둥
+1. **운영 우수성** (Operational Excellence)
+2. **보안** (Security)
+3. **안정성** (Reliability)
+4. **성능 효율성** (Performance Efficiency)
+5. **비용 최적화** (Cost Optimization)
+
+### 🔍 시험 문제 유형 예시
+
+**문제**: 회사에서 예측할 수 없는 트래픽 패턴을 가진 웹 애플리케이션을 운영하고 있습니다. 클라우드 컴퓨팅의 어떤 특성이 이 상황에 가장 적합합니까?
+
+A) 고가용성
+B) 탄력성 (Elasticity)
+C) 내구성
+D) 보안
+
+**정답**: B) 탄력성 - 수요에 따라 자동으로 리소스를 확장/축소할 수 있는 능력
+
+### 📊 시험 대비 체크리스트
+- [ ] 클라우드 컴퓨팅의 6가지 장점 암기
+- [ ] 3가지 서비스 모델(IaaS, PaaS, SaaS) 구분
+- [ ] 3가지 배포 모델(Public, Hybrid, On-premises) 이해
+- [ ] Well-Architected Framework 5개 기둥 숙지
+- [ ] 탄력성 vs 확장성 개념 구분
+
+---
+
 ## 📝 핵심 정리
 
 ### 클라우드 컴퓨팅의 핵심 특징
@@ -236,14 +317,54 @@ Week 4: 집중 문제풀이
 
 ---
 
+## 📊 학습 성과 측정
+
+### 즉석 퀴즈 (5분)
+1. 클라우드 컴퓨팅의 6가지 장점 중 3가지를 말해보세요.
+2. IaaS, PaaS, SaaS의 차이점을 설명하세요.
+3. 탄력성(Elasticity)과 확장성(Scalability)의 차이는?
+
+### 오늘의 학습 목표 달성도
+- [ ] 클라우드 컴퓨팅 기본 개념 이해
+- [ ] 온프레미스 vs 클라우드 비교 분석
+- [ ] AWS 서비스 모델 구분
+- [ ] SAA 시험 관련 핵심 개념 파악
+
+---
+
 ## 📖 참고 자료
 
-### AWS 공식 문서
+### 📚 학술 자료
+- [NIST Cloud Computing Definition](https://csrc.nist.gov/publications/detail/sp/800-145/final)
+- [IEEE Cloud Computing Standards](https://standards.ieee.org/)
+- [ACM Computing Surveys - Cloud Computing](https://dl.acm.org/)
+
+### 🏢 AWS 공식 문서
 - [AWS 클라우드란?](https://aws.amazon.com/what-is-aws/)
 - [클라우드 컴퓨팅](https://aws.amazon.com/what-is-cloud-computing/)
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
 - [AWS 경제성](https://aws.amazon.com/economics/)
 - [AWS 백서](https://aws.amazon.com/whitepapers/)
+
+### 📝 SAA-C03 시험 자료
+- [AWS Certified Solutions Architect Associate 시험 가이드](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
+- [AWS 샘플 문제](https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions.pdf)
+
+---
+
+## 🏠 과제 (선택사항)
+
+### 개념 정리 과제
+1. **클라우드 컴퓨팅 발전사 타임라인** 작성 (A4 1페이지)
+2. **우리 학교/회사의 클라우드 도입 시나리오** 분석 (비용, 장단점 포함)
+3. **SAA-C03 시험 가이드** 읽고 핵심 포인트 정리
+
+### 실습 준비
+- AWS 계정 생성 준비 (신용카드 또는 체크카드)
+- 프리티어 한도 및 과금 정책 숙지
 
 ---
 
 > 💡 **오늘의 핵심**: 클라우드는 선택이 아닌 필수! 하지만 무작정 도입하는 것이 아니라 비즈니스 요구사항에 맞는 전략적 접근이 중요합니다.
+
+> 🎯 **SAA 시험 TIP**: 클라우드 컴퓨팅의 6가지 장점과 Well-Architected Framework는 시험에서 반드시 나오는 기본 개념입니다!

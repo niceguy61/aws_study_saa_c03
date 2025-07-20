@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="650" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #232F3E; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #FF9900; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #232F3E; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #666; }
+      .layer-text { font-family: Arial, sans-serif; font-size: 11px; fill: white; font-weight: bold; }
+      .aws-orange { fill: #FF9900; }
+      .aws-blue { fill: #232F3E; }
+      .aws-light-blue { fill: #4D72F3; }
+      .aws-green { fill: #7AA116; }
+      .aws-red { fill: #D13212; }
+      .aws-purple { fill: #8C4FFF; }
+    </style>
+    <linearGradient id="layerGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#FF8E53;stop-opacity:0.8" />
+    </linearGradient>
+    <linearGradient id="layerGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4ECDC4;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#44A08D;stop-opacity:0.8" />
+    </linearGradient>
+    <linearGradient id="layerGradient3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#45B7D1;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#96CEB4;stop-opacity:0.8" />
+    </linearGradient>
+    <linearGradient id="layerGradient4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFECD2;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#FCB69F;stop-opacity:0.8" />
+    </linearGradient>
+    <linearGradient id="layerGradient5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#A8EDEA;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#FED6E3;stop-opacity:0.8" />
+    </linearGradient>
+    <linearGradient id="layerGradient6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#D299C2;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#FEF9D7;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">AWS 다층 네트워크 보안 모델 (Defense in Depth)</text>
+  
+  <!-- Internet/Users -->
+  <rect x="300" y="60" width="200" height="40" fill="#FFE0B2" stroke="#FF9900" stroke-width="2" rx="5"/>
+  <text x="400" y="85" text-anchor="middle" class="text" font-weight="bold">🌐 인터넷 / 사용자</text>
+  
+  <!-- Security Layers -->
+  
+  <!-- Layer 1: AWS Shield -->
+  <rect x="150" y="120" width="500" height="50" fill="url(#layerGradient1)" stroke="#D13212" stroke-width="2" rx="8"/>
+  <text x="170" y="140" class="layer-text">Layer 1</text>
+  <text x="170" y="155" class="layer-text">AWS Shield</text>
+  <text x="280" y="140" class="text" font-weight="bold">🛡️ DDoS 보호</text>
+  <text x="280" y="155" class="small-text">• Standard: 자동 보호 • Advanced: 고급 보호 및 24/7 지원</text>
+  
+  <!-- Layer 2: AWS WAF -->
+  <rect x="170" y="180" width="460" height="50" fill="url(#layerGradient2)" stroke="#7AA116" stroke-width="2" rx="8"/>
+  <text x="190" y="200" class="layer-text">Layer 2</text>
+  <text x="190" y="215" class="layer-text">AWS WAF</text>
+  <text x="280" y="200" class="text" font-weight="bold">🔥 웹 애플리케이션 방화벽</text>
+  <text x="280" y="215" class="small-text">• SQL Injection 차단 • XSS 공격 방어 • 지역별 IP 차단</text>
+  
+  <!-- Layer 3: Load Balancer -->
+  <rect x="190" y="240" width="420" height="50" fill="url(#layerGradient3)" stroke="#4D72F3" stroke-width="2" rx="8"/>
+  <text x="210" y="260" class="layer-text">Layer 3</text>
+  <text x="210" y="275" class="layer-text">Load Balancer</text>
+  <text x="300" y="260" class="text" font-weight="bold">⚖️ 로드 밸런서</text>
+  <text x="300" y="275" class="small-text">• 트래픽 분산 • 헬스 체크 • SSL/TLS 종료</text>
+  
+  <!-- Layer 4: Network ACL -->
+  <rect x="210" y="300" width="380" height="50" fill="url(#layerGradient4)" stroke="#FF9900" stroke-width="2" rx="8"/>
+  <text x="230" y="320" class="layer-text">Layer 4</text>
+  <text x="230" y="335" class="layer-text">Network ACL</text>
+  <text x="320" y="320" class="text" font-weight="bold">🚧 서브넷 레벨 방화벽</text>
+  <text x="320" y="335" class="small-text">• Stateless • Allow/Deny 규칙 • 서브넷 전체 적용</text>
+  
+  <!-- Layer 5: Security Group -->
+  <rect x="230" y="360" width="340" height="50" fill="url(#layerGradient5)" stroke="#8C4FFF" stroke-width="2" rx="8"/>
+  <text x="250" y="380" class="layer-text">Layer 5</text>
+  <text x="250" y="395" class="layer-text">Security Group</text>
+  <text x="340" y="380" class="text" font-weight="bold">🔒 인스턴스 레벨 방화벽</text>
+  <text x="340" y="395" class="small-text">• Stateful • Allow 규칙만 • ENI 레벨 적용</text>
+  
+  <!-- Layer 6: Host-based Firewall -->
+  <rect x="250" y="420" width="300" height="50" fill="url(#layerGradient6)" stroke="#232F3E" stroke-width="2" rx="8"/>
+  <text x="270" y="440" class="layer-text">Layer 6</text>
+  <text x="270" y="455" class="layer-text">Host Firewall</text>
+  <text x="360" y="440" class="text" font-weight="bold">💻 OS 레벨 방화벽</text>
+  <text x="360" y="455" class="small-text">• iptables (Linux) • Windows Firewall</text>
+  
+  <!-- EC2 Instance -->
+  <rect x="320" y="480" width="160" height="40" fill="#E8F5E8" stroke="#7AA116" stroke-width="2" rx="5"/>
+  <text x="400" y="505" text-anchor="middle" class="text" font-weight="bold">🖥️ EC2 Instance</text>
+  
+  <!-- Arrows showing traffic flow -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#FF9900" />
+    </marker>
+  </defs>
+  
+  <!-- Traffic flow arrows -->
+  <line x1="400" y1="100" x2="400" y2="120" stroke="#FF9900" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="170" x2="400" y2="180" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="230" x2="400" y2="240" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="290" x2="400" y2="300" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="350" x2="400" y2="360" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="410" x2="400" y2="420" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="470" x2="400" y2="480" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Security Principles -->
+  <text x="50" y="560" class="subtitle">보안 설계 원칙</text>
+  
+  <rect x="50" y="580" width="180" height="60" fill="#FFEBEE" stroke="#D13212" stroke-width="1" rx="5"/>
+  <text x="140" y="600" text-anchor="middle" class="text" font-weight="bold">방어 심층화</text>
+  <text x="140" y="615" text-anchor="middle" class="small-text">여러 보안 계층으로</text>
+  <text x="140" y="630" text-anchor="middle" class="small-text">전체 보안 강화</text>
+  
+  <rect x="250" y="580" width="180" height="60" fill="#E8F5E8" stroke="#7AA116" stroke-width="1" rx="5"/>
+  <text x="340" y="600" text-anchor="middle" class="text" font-weight="bold">최소 권한</text>
+  <text x="340" y="615" text-anchor="middle" class="small-text">필요한 최소한의</text>
+  <text x="340" y="630" text-anchor="middle" class="small-text">접근만 허용</text>
+  
+  <rect x="450" y="580" width="180" height="60" fill="#E3F2FD" stroke="#4D72F3" stroke-width="1" rx="5"/>
+  <text x="540" y="600" text-anchor="middle" class="text" font-weight="bold">네트워크 분할</text>
+  <text x="540" y="615" text-anchor="middle" class="small-text">계층별 역할 분리</text>
+  <text x="540" y="630" text-anchor="middle" class="small-text">및 접근 제어</text>
+  
+  <rect x="650" y="580" width="130" height="60" fill="#FFF3E0" stroke="#FF9900" stroke-width="1" rx="5"/>
+  <text x="715" y="600" text-anchor="middle" class="text" font-weight="bold">지속적 모니터링</text>
+  <text x="715" y="615" text-anchor="middle" class="small-text">실시간 위협</text>
+  <text x="715" y="630" text-anchor="middle" class="small-text">탐지 및 대응</text>
+</svg>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #232F3E; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #FF9900; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #232F3E; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #666; }
+      .aws-orange { fill: #FF9900; }
+      .aws-blue { fill: #232F3E; }
+      .aws-light-blue { fill: #4D72F3; }
+      .aws-green { fill: #7AA116; }
+      .aws-red { fill: #D13212; }
+      .sg-color { fill: #E8F5E8; stroke: #7AA116; }
+      .nacl-color { fill: #E3F2FD; stroke: #4D72F3; }
+      .comparison-header { fill: #FFF3E0; stroke: #FF9900; }
+    </style>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" class="title">보안 그룹 vs 네트워크 ACL 비교</text>
+  
+  <!-- Visual Architecture -->
+  <text x="450" y="60" text-anchor="middle" class="subtitle">AWS 네트워크 보안 계층</text>
+  
+  <!-- Internet -->
+  <rect x="350" y="80" width="200" height="40" fill="#FFE0B2" stroke="#FF9900" stroke-width="2" rx="5"/>
+  <text x="450" y="105" text-anchor="middle" class="text" font-weight="bold">인터넷</text>
+  
+  <!-- VPC -->
+  <rect x="200" y="150" width="500" height="300" fill="none" stroke="#232F3E" stroke-width="3" stroke-dasharray="5,5" rx="10"/>
+  <text x="220" y="170" class="text" font-weight="bold">VPC (10.0.0.0/16)</text>
+  
+  <!-- Subnet -->
+  <rect x="250" y="200" width="400" height="200" class="nacl-color" stroke-width="2" rx="5"/>
+  <text x="270" y="220" class="text" font-weight="bold">Subnet (10.0.1.0/24)</text>
+  <text x="270" y="235" class="small-text">Network ACL 적용 범위</text>
+  
+  <!-- EC2 Instance -->
+  <rect x="350" y="280" width="200" height="80" class="sg-color" stroke-width="2" rx="5"/>
+  <text x="450" y="305" text-anchor="middle" class="text" font-weight="bold">EC2 Instance</text>
+  <text x="450" y="320" text-anchor="middle" class="small-text">Security Group 적용 범위</text>
+  <text x="450" y="340" text-anchor="middle" class="small-text">ENI (Elastic Network Interface)</text>
+  
+  <!-- Arrows showing traffic flow -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#FF9900" />
+    </marker>
+  </defs>
+  
+  <line x1="450" y1="120" x2="450" y2="150" stroke="#FF9900" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <line x1="450" y1="200" x2="450" y2="280" stroke="#FF9900" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <!-- Labels -->
+  <text x="470" y="140" class="small-text">1차 방어: NACL</text>
+  <text x="470" y="250" class="small-text">2차 방어: Security Group</text>
+  
+  <!-- Comparison Table -->
+  <text x="50" y="500" class="subtitle">상세 비교표</text>
+  
+  <!-- Table Header -->
+  <rect x="50" y="520" width="150" height="40" class="comparison-header" stroke-width="1"/>
+  <text x="125" y="545" text-anchor="middle" class="text" font-weight="bold">특성</text>
+  
+  <rect x="200" y="520" width="200" height="40" class="sg-color" stroke-width="1"/>
+  <text x="300" y="545" text-anchor="middle" class="text" font-weight="bold">보안 그룹 (Security Group)</text>
+  
+  <rect x="400" y="520" width="200" height="40" class="nacl-color" stroke-width="1"/>
+  <text x="500" y="545" text-anchor="middle" class="text" font-weight="bold">네트워크 ACL (NACL)</text>
+  
+  <!-- Table Rows -->
+  <!-- Row 1: 적용 레벨 -->
+  <rect x="50" y="560" width="150" height="30" fill="white" stroke="#ccc" stroke-width="1"/>
+  <text x="125" y="580" text-anchor="middle" class="small-text">적용 레벨</text>
+  
+  <rect x="200" y="560" width="200" height="30" fill="white" stroke="#ccc" stroke-width="1"/>
+  <text x="300" y="580" text-anchor="middle" class="small-text">인스턴스 (ENI)</text>
+  
+  <rect x="400" y="560" width="200" height="30" fill="white" stroke="#ccc" stroke-width="1"/>
+  <text x="500" y="580" text-anchor="middle" class="small-text">서브넷</text>
+  
+  <!-- Row 2: 상태 관리 -->
+  <rect x="50" y="590" width="150" height="30" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <text x="125" y="610" text-anchor="middle" class="small-text">상태 관리</text>
+  
+  <rect x="200" y="590" width="200" height="30" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <text x="300" y="610" text-anchor="middle" class="small-text">Stateful (상태 저장)</text>
+  
+  <rect x="400" y="590" width="200" height="30" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <text x="500" y="610" text-anchor="middle" class="small-text">Stateless (상태 비저장)</text>
+  
+  <!-- Row 3: 규칙 유형 -->
+  <rect x="50" y="620" width="150" height="30" fill="white" stroke="#ccc" stroke-width="1"/>
+  <text x="125" y="640" text-anchor="middle" class="small-text">규칙 유형</text>
+  
+  <rect x="200" y="620" width="200" height="30" fill="white" stroke="#ccc" stroke-width="1"/>
+  <text x="300" y="640" text-anchor="middle" class="small-text">Allow 규칙만</text>
+  
+  <rect x="400" y="620" width="200" height="30" fill="white" stroke="#ccc" stroke-width="1"/>
+  <text x="500" y="640" text-anchor="middle" class="small-text">Allow/Deny 규칙</text>
+  
+  <!-- Row 4: 규칙 평가 -->
+  <rect x="50" y="650" width="150" height="30" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <text x="125" y="670" text-anchor="middle" class="small-text">규칙 평가</text>
+  
+  <rect x="200" y="650" width="200" height="30" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <text x="300" y="670" text-anchor="middle" class="small-text">모든 규칙 평가</text>
+  
+  <rect x="400" y="650" width="200" height="30" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <text x="500" y="670" text-anchor="middle" class="small-text">순서대로 평가</text>
+  
+  <!-- Key Differences -->
+  <text x="650" y="500" class="subtitle">핵심 차이점</text>
+  
+  <!-- Stateful vs Stateless -->
+  <rect x="650" y="520" width="200" height="80" fill="#E8F5E8" stroke="#7AA116" stroke-width="2" rx="5"/>
+  <text x="750" y="540" text-anchor="middle" class="text" font-weight="bold">Stateful (보안 그룹)</text>
+  <text x="750" y="560" text-anchor="middle" class="small-text">요청 → 응답 자동 허용</text>
+  <text x="750" y="575" text-anchor="middle" class="small-text">HTTP 요청 시</text>
+  <text x="750" y="590" text-anchor="middle" class="small-text">응답 트래픽 자동 허용</text>
+  
+  <rect x="650" y="610" width="200" height="80" fill="#E3F2FD" stroke="#4D72F3" stroke-width="2" rx="5"/>
+  <text x="750" y="630" text-anchor="middle" class="text" font-weight="bold">Stateless (NACL)</text>
+  <text x="750" y="650" text-anchor="middle" class="small-text">요청 + 응답 모두 설정</text>
+  <text x="750" y="665" text-anchor="middle" class="small-text">HTTP 요청 시</text>
+  <text x="750" y="680" text-anchor="middle" class="small-text">임시포트 응답도 허용 필요</text>
+</svg>

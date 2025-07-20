@@ -5,10 +5,42 @@
 - EC2 인스턴스용 역할 생성 및 적용 실습
 - 역할 전환(Switch Role) 메커니즘 이해
 - 서비스 간 권한 위임 패턴 습득
+- **SAA-C03 시험 관련**: STS 토큰 메커니즘 및 역할 기반 보안 아키텍처 이해
 
 ---
 
-## 🎭 IAM 역할 = 임시 출입증 (30분)
+## 🎓 학술적 배경: 역할 기반 접근 제어 (15분)
+
+### RBAC (Role-Based Access Control) 이론
+
+#### 역할 기반 보안 모델의 발전
+```
+1970s: 사용자 중심 모델 (User-Centric)
+  ↓
+1990s: 역할 기반 모델 (Role-Based)
+  ↓
+2000s: 속성 기반 모델 (Attribute-Based)
+  ↓
+현재: 제로 트러스트 + 역할 기반 통합
+```
+
+#### RBAC의 핵심 원리
+1. **역할 추상화**: 사용자와 권한 사이에 역할 계층 도입
+2. **직무 분리**: 서로 다른 역할 간 권한 분리
+3. **최소 권한**: 역할에 필요한 최소 권한만 부여
+4. **동적 권한**: 상황에 따른 역할 전환
+
+#### AWS IAM 역할의 혁신성
+- **임시 자격 증명**: 영구적 키 대신 임시 토큰 사용
+- **자동 순환**: 토큰 자동 갱신으로 보안 강화
+- **조건부 신뢰**: 컨텍스트 기반 역할 전환
+- **감사 추적**: 모든 역할 사용 내역 로깅
+
+---
+
+## 🎭 IAM 역할 = 임시 출입증 (15분)
+
+![IAM Role Mechanism](../images/iam-role-mechanism.svg)
 
 ### 역할 vs 사용자 비교
 
@@ -385,6 +417,84 @@
 
 ---
 
+## 🎯 SAA-C03 시험 포인트
+
+### ✅ 시험에서 자주 나오는 개념
+
+#### STS (Security Token Service) 핵심 개념
+```
+STS 주요 API:
+- AssumeRole: 역할 전환
+- GetSessionToken: 임시 세션 토큰
+- AssumeRoleWithWebIdentity: 웹 자격 증명 기반 역할
+- AssumeRoleWithSAML: SAML 기반 역할
+
+토큰 유효 시간:
+- 기본: 1시간
+- 최대: 12시간 (역할 설정에 따라)
+- 자동 갱신: AWS SDK가 자동 처리
+```
+
+#### 역할 사용 시나리오 (시험 빈출)
+1. **EC2 인스턴스 역할**
+   - EC2가 AWS 서비스에 접근할 때 사용
+   - 하드코딩된 키 대신 안전한 방법
+   - Instance Profile을 통해 EC2에 역할 연결
+
+2. **교차 계정 역할**
+   - 다른 AWS 계정의 리소스에 접근
+   - 신뢰 관계(Trust Relationship) 설정 필수
+   - 임시 접근으로 보안 강화
+
+3. **서비스 역할**
+   - Lambda, API Gateway 등 AWS 서비스용
+   - 서비스가 다른 AWS 리소스에 접근
+   - 서비스별 전용 역할 사용
+
+#### 신뢰 관계 정책 (필수 이해)
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "ec2.amazonaws.com"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+
+핵심 요소:
+- Principal: 누가 이 역할을 사용할 수 있는가
+- Action: 어떤 작업을 허용할 것인가
+- Condition: 어떤 조건에서 허용할 것인가
+```
+
+### 🔍 시험 문제 유형 예시
+
+**문제**: 회사에서 Lambda 함수가 DynamoDB 테이블에 데이터를 저장해야 합니다. 가장 안전한 방법은?
+
+A) Lambda 함수 코드에 AWS 액세스 키 하드코딩
+B) Lambda 함수에 IAM 역할 연결
+C) DynamoDB 테이블을 퍼블릭으로 설정
+D) Lambda 함수에 환경 변수로 자격 증명 저장
+
+**정답**: B) Lambda 함수에 IAM 역할 연결
+**해설**: 역할을 사용하면 임시 자격 증명으로 안전하게 DynamoDB에 접근 가능
+
+### 📊 시험 대비 체크리스트
+- [ ] STS 주요 API 및 기능 이해
+- [ ] 역할 vs 사용자 사용 시나리오 구분
+- [ ] 신뢰 관계 정책 구조 이해
+- [ ] EC2 Instance Profile 개념 이해
+- [ ] 교차 계정 역할 전환 방법
+- [ ] 역할 기반 보안 모범 사례
+- [ ] 임시 자격 증명의 장점 이해
+
+---
+
 ## 📝 핵심 정리
 
 ### IAM 역할의 핵심 특징
@@ -427,4 +537,54 @@
 
 ---
 
+## 📊 학습 성과 측정
+
+### 즉석 퀴즈 (5분)
+1. EC2 인스턴스가 S3에 접근할 때 역할과 사용자 중 어느 것이 더 안전한가요?
+2. STS 토큰의 기본 유효 시간은 얼마인가요?
+3. 역할의 신뢰 관계에서 Principal은 무엇을 의미하나요?
+
+### 오늘의 학습 목표 달성도
+- [ ] IAM 역할의 개념과 사용 시나리오 이해
+- [ ] EC2 인스턴스용 역할 생성 및 적용 실습
+- [ ] 역할 전환 메커니즘 이해
+- [ ] SAA 시험 관련 핵심 개념 정리
+
+---
+
+## 📖 참고 자료
+
+### 🎓 학술 자료
+- [NIST RBAC Model](https://csrc.nist.gov/projects/role-based-access-control)
+- [IEEE Access Control Standards](https://standards.ieee.org/)
+- [ACM Computing Surveys - Access Control](https://dl.acm.org/)
+
+### 🏢 AWS 공식 문서
+- [AWS IAM 역할](https://docs.aws.amazon.com/iam/latest/userguide/id_roles.html)
+- [AWS STS](https://docs.aws.amazon.com/STS/latest/APIReference/)
+- [EC2 Instance Profiles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html)
+- [IAM 모범 사례](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html)
+
+### 📝 SAA-C03 시험 자료
+- [AWS IAM 시험 가이드](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
+- [AWS 보안 백서](https://docs.aws.amazon.com/whitepapers/latest/aws-security-best-practices/)
+
+---
+
+## 🏠 과제 (선택사항)
+
+### 개념 정리 과제
+1. **역할 vs 사용자 비교표** 작성 (사용 시나리오 포함)
+2. **우리 회사/팀의 역할 설계안** 작성 (서비스별 역할 정의)
+3. **STS 토큰 라이프사이클** 조사 및 정리
+
+### 실습 준비
+- 오늘 실습에서 생성한 리소스 정리
+- 다음 시간 교차 계정 실습 준비
+- CloudTrail에서 역할 사용 내역 확인
+
+---
+
 > 💡 **오늘의 핵심**: IAM 역할은 임시 출입증과 같습니다. 필요할 때만 권한을 빌려주고, 시간이 지나면 자동으로 만료되어 보안을 강화합니다. EC2나 Lambda 같은 AWS 서비스가 다른 서비스에 접근할 때 가장 안전한 방법입니다!
+
+> 🎯 **SAA 시험 TIP**: 역할의 사용 시나리오와 STS 토큰 메커니즘을 명확히 이해하세요. '언제 역할을 사용하고 언제 사용자를 사용하는가'는 시험의 핵심 문제입니다!

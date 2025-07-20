@@ -5,10 +5,45 @@
 - 사용자, 그룹, 역할, 정책의 관계와 차이점 파악
 - 회사 출입카드 시스템으로 IAM 구조 이해
 - 루트 사용자와 IAM 사용자의 차이점 습득
+- **SAA-C03 시험 관련**: IAM 구성 요소별 특징 및 보안 모범 사례 숙지
 
 ---
 
-## 🏢 IAM = 회사 출입카드 시스템 (30분)
+## 🎓 학술적 배경: 접근 제어 모델 (15분)
+
+### 접근 제어의 발전사
+```
+1970s: 임의 접근 제어 (DAC - Discretionary Access Control)
+  ↓
+1980s: 강제 접근 제어 (MAC - Mandatory Access Control)
+  ↓
+1990s: 역할 기반 접근 제어 (RBAC - Role-Based Access Control)
+  ↓
+2000s: 속성 기반 접근 제어 (ABAC - Attribute-Based Access Control)
+  ↓
+현재: 제로 트러스트 보안 모델 (Zero Trust Security)
+```
+
+### IAM의 이론적 기반
+
+#### 1. AAA 프레임워크
+- **Authentication (인증)**: "누구인가?" - 신원 확인
+- **Authorization (인가)**: "무엇을 할 수 있는가?" - 권한 부여
+- **Accounting (계정)**: "무엇을 했는가?" - 활동 추적
+
+#### 2. 보안 원칙
+- **최소 권한 원칙 (Principle of Least Privilege)**: 업무 수행에 필요한 최소한의 권한만 부여
+- **직무 분리 (Separation of Duties)**: 중요한 작업을 여러 사람이 나누어 수행
+- **방어 심층화 (Defense in Depth)**: 여러 계층의 보안 제어 적용
+
+#### 3. 신뢰 모델
+- **암시적 신뢰**: 내부 네트워크는 안전하다고 가정
+- **명시적 신뢰**: 모든 접근을 검증 (Zero Trust)
+- **조건부 신뢰**: 컨텍스트에 따른 동적 권한 부여
+
+---
+
+## 🏢 IAM = 회사 출입카드 시스템 (15분)
 
 ![IAM Components](../images/iam-components.svg)
 
@@ -282,6 +317,72 @@ AWS 계정 (Root)
 
 ---
 
+## 🎯 SAA-C03 시험 포인트
+
+### ✅ 시험에서 자주 나오는 개념
+
+#### IAM 구성 요소 특징 (필수 암기)
+```
+사용자 (User):
+- 영구적 자격 증명 (Access Key ID + Secret Access Key)
+- 최대 2개의 액세스 키 보유 가능
+- 콘솔 액세스와 프로그래밍 액세스 분리 가능
+
+그룹 (Group):
+- 사용자만 포함 가능 (그룹 안에 그룹 불가)
+- 정책을 그룹에 연결하여 권한 관리
+- 사용자는 여러 그룹에 속할 수 있음
+
+역할 (Role):
+- 임시 보안 자격 증명 (STS Token)
+- AssumeRole API를 통한 권한 위임
+- EC2, Lambda 등 AWS 서비스에서 주로 사용
+
+정책 (Policy):
+- JSON 형태의 권한 정의 문서
+- Effect, Action, Resource, Condition 요소
+- AWS 관리형 vs 고객 관리형 vs 인라인 정책
+```
+
+#### 보안 모범 사례 (시험 빈출)
+1. **루트 사용자 보호**
+   - MFA 활성화 필수
+   - 일상적 사용 금지
+   - 액세스 키 생성 금지
+
+2. **최소 권한 원칙**
+   - 필요한 최소한의 권한만 부여
+   - 정기적 권한 검토 및 정리
+   - 임시 권한은 역할 사용
+
+3. **자격 증명 관리**
+   - 강력한 비밀번호 정책
+   - 정기적 액세스 키 순환
+   - 하드코딩된 자격 증명 금지
+
+### 🔍 시험 문제 유형 예시
+
+**문제**: 개발팀에서 EC2 인스턴스가 S3 버킷에 접근해야 합니다. 가장 안전한 방법은?
+
+A) EC2 인스턴스에 IAM 사용자의 액세스 키를 저장
+B) EC2 인스턴스에 IAM 역할을 연결
+C) S3 버킷을 퍼블릭으로 설정
+D) EC2 보안 그룹에서 S3 접근 허용
+
+**정답**: B) EC2 인스턴스에 IAM 역할을 연결
+**해설**: 역할을 사용하면 임시 자격 증명으로 안전하게 접근 가능
+
+### 📊 시험 대비 체크리스트
+- [ ] IAM 4대 구성 요소 특징 암기
+- [ ] 루트 사용자 vs IAM 사용자 차이점 이해
+- [ ] 역할과 사용자의 사용 시나리오 구분
+- [ ] 정책 JSON 구조 (Effect, Action, Resource) 이해
+- [ ] AWS 관리형 정책 vs 고객 관리형 정책 차이점
+- [ ] IAM 보안 모범 사례 숙지
+- [ ] MFA, 액세스 키 순환 등 보안 기능 이해
+
+---
+
 ## 📝 핵심 정리
 
 ### IAM 4대 구성 요소
@@ -325,15 +426,56 @@ AWS 계정 (Root)
 
 ---
 
+## 📊 학습 성과 측정
+
+### 즉석 퀴즈 (5분)
+1. IAM에서 그룹 안에 다른 그룹을 포함할 수 있나요?
+2. EC2 인스턴스가 S3에 접근할 때 사용자와 역할 중 어느 것이 더 안전한가요?
+3. 루트 사용자에게 반드시 설정해야 하는 보안 기능은?
+
+### 오늘의 학습 목표 달성도
+- [ ] IAM 4대 구성 요소 개념 이해
+- [ ] 회사 출입카드 시스템 비유로 IAM 구조 파악
+- [ ] 루트 사용자와 IAM 사용자 차이점 습득
+- [ ] SAA 시험 관련 핵심 개념 정리
+
+---
+
 ## 📖 참고 자료
 
-### AWS 공식 문서
+### 🎓 학술 자료
+- [NIST Special Publication 800-162: Guide to Attribute Based Access Control](https://csrc.nist.gov/publications/detail/sp/800-162/final)
+- [IEEE Access Control Models and Technologies](https://ieeexplore.ieee.org/)
+- [ACM Computing Surveys - Access Control](https://dl.acm.org/)
+
+### 🏢 AWS 공식 문서
 - [AWS IAM](https://docs.aws.amazon.com/iam/)
 - [IAM 사용자](https://docs.aws.amazon.com/iam/latest/userguide/id_users.html)
 - [IAM 그룹](https://docs.aws.amazon.com/iam/latest/userguide/id_groups.html)
 - [IAM 역할](https://docs.aws.amazon.com/iam/latest/userguide/id_roles.html)
 - [IAM 모범 사례](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html)
+- [AWS Security Best Practices](https://aws.amazon.com/architecture/security-identity-compliance/)
+
+### 📝 SAA-C03 시험 자료
+- [AWS IAM 시험 가이드](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
+- [AWS 보안 백서](https://docs.aws.amazon.com/whitepapers/latest/aws-security-best-practices/)
+
+---
+
+## 🏠 과제 (선택사항)
+
+### 개념 정리 과제
+1. **IAM 구성 요소 비교표** 작성 (사용자 vs 그룹 vs 역할 vs 정책)
+2. **우리 회사/팀의 IAM 설계안** 작성 (조직도 기반)
+3. **보안 사고 시나리오 분석** - IAM 설정 오류로 인한 보안 사고 사례 조사
+
+### 실습 준비
+- AWS 계정의 IAM 대시보드 탐색
+- 현재 보안 권장사항 확인
+- 다음 시간 실습을 위한 환경 점검
 
 ---
 
 > 💡 **오늘의 핵심**: IAM은 AWS 보안의 핵심입니다. 회사의 출입카드 시스템처럼 누가 어떤 리소스에 접근할 수 있는지를 체계적으로 관리하는 서비스입니다. 올바른 IAM 설계가 AWS 보안의 첫걸음입니다!
+
+> 🎯 **SAA 시험 TIP**: IAM 구성 요소의 특징과 사용 시나리오를 명확히 구분하여 암기하세요. 특히 '언제 역할을 사용하고 언제 사용자를 사용하는가'는 시험에서 자주 출제됩니다!

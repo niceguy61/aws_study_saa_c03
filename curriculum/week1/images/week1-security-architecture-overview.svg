@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #232F3E; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #FF9900; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #232F3E; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #666; }
+      .aws-orange { fill: #FF9900; }
+      .aws-blue { fill: #232F3E; }
+      .aws-light-blue { fill: #4D72F3; }
+      .aws-green { fill: #7AA116; }
+      .aws-red { fill: #D13212; }
+      .aws-purple { fill: #8C4FFF; }
+      .day-box { stroke-width: 2; rx: 10; }
+    </style>
+    <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E3F2FD;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#BBDEFB;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="iamGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8F5E8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C8E6C9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="vpcGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFF3E0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFE0B2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="securityGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFEBEE;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFCDD2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" class="title">1주차: 클라우드 기초 및 보안 아키텍처 종합</text>
+  <text x="500" y="55" text-anchor="middle" class="subtitle">SAA-C03 시험 도메인: 보안 아키텍처 설계 (30%)</text>
+  
+  <!-- Day 1: Cloud Basics -->
+  <rect x="50" y="80" width="180" height="150" fill="url(#cloudGradient)" class="day-box" stroke="#4D72F3"/>
+  <text x="140" y="105" text-anchor="middle" class="subtitle">Day 1: 클라우드 기초</text>
+  
+  <text x="70" y="130" class="text" font-weight="bold">🌐 핵심 개념:</text>
+  <text x="70" y="145" class="small-text">• 클라우드 컴퓨팅 6가지 장점</text>
+  <text x="70" y="160" class="small-text">• IaaS, PaaS, SaaS 모델</text>
+  <text x="70" y="175" class="small-text">• 배포 모델 (Public, Hybrid)</text>
+  <text x="70" y="190" class="small-text">• Well-Architected Framework</text>
+  
+  <text x="70" y="210" class="text" font-weight="bold">🎯 시험 포인트:</text>
+  <text x="70" y="225" class="small-text">탄력성 vs 확장성 구분</text>
+  
+  <!-- Day 2-3: IAM -->
+  <rect x="250" y="80" width="180" height="150" fill="url(#iamGradient)" class="day-box" stroke="#7AA116"/>
+  <text x="340" y="105" text-anchor="middle" class="subtitle">Day 2-3: IAM</text>
+  
+  <text x="270" y="130" class="text" font-weight="bold">🔐 핵심 개념:</text>
+  <text x="270" y="145" class="small-text">• 사용자, 그룹, 역할, 정책</text>
+  <text x="270" y="160" class="small-text">• STS 토큰 메커니즘</text>
+  <text x="270" y="175" class="small-text">• 교차 계정 접근</text>
+  <text x="270" y="190" class="small-text">• 최소 권한 원칙</text>
+  
+  <text x="270" y="210" class="text" font-weight="bold">🎯 시험 포인트:</text>
+  <text x="270" y="225" class="small-text">역할 vs 사용자 사용 시나리오</text>
+  
+  <!-- Day 4: VPC -->
+  <rect x="450" y="80" width="180" height="150" fill="url(#vpcGradient)" class="day-box" stroke="#FF9900"/>
+  <text x="540" y="105" text-anchor="middle" class="subtitle">Day 4: VPC</text>
+  
+  <text x="470" y="130" class="text" font-weight="bold">🌐 핵심 개념:</text>
+  <text x="470" y="145" class="small-text">• CIDR 블록 계산</text>
+  <text x="470" y="160" class="small-text">• 서브넷 설계 전략</text>
+  <text x="470" y="175" class="small-text">• 라우팅 테이블</text>
+  <text x="470" y="190" class="small-text">• 다중 AZ 아키텍처</text>
+  
+  <text x="470" y="210" class="text" font-weight="bold">🎯 시험 포인트:</text>
+  <text x="470" y="225" class="small-text">CIDR 계산 및 서브넷 분할</text>
+  
+  <!-- Day 5: Security -->
+  <rect x="650" y="80" width="180" height="150" fill="url(#securityGradient)" class="day-box" stroke="#D13212"/>
+  <text x="740" y="105" text-anchor="middle" class="subtitle">Day 5: 네트워크 보안</text>
+  
+  <text x="670" y="130" class="text" font-weight="bold">🛡️ 핵심 개념:</text>
+  <text x="670" y="145" class="small-text">• 보안 그룹 vs NACL</text>
+  <text x="670" y="160" class="small-text">• Stateful vs Stateless</text>
+  <text x="670" y="175" class="small-text">• 다층 보안 모델</text>
+  <text x="670" y="190" class="small-text">• VPC 엔드포인트</text>
+  
+  <text x="670" y="210" class="text" font-weight="bold">🎯 시험 포인트:</text>
+  <text x="670" y="225" class="small-text">보안 계층별 특성 구분</text>
+  
+  <!-- Integration Architecture -->
+  <text x="500" y="280" text-anchor="middle" class="subtitle">통합 보안 아키텍처</text>
+  
+  <!-- AWS Account Level -->
+  <rect x="100" y="300" width="800" height="450" fill="none" stroke="#232F3E" stroke-width="3" stroke-dasharray="10,5" rx="15"/>
+  <text x="120" y="325" class="text" font-weight="bold">AWS Account (Root User + MFA)</text>
+  
+  <!-- Organizations Level -->
+  <rect x="130" y="340" width="740" height="80" fill="#F5F5F5" stroke="#8C4FFF" stroke-width="2" rx="10"/>
+  <text x="150" y="365" class="text" font-weight="bold">🏢 AWS Organizations</text>
+  <text x="150" y="380" class="small-text">• 다중 계정 관리 • SCP (Service Control Policies) • 중앙 집중 결제</text>
+  <text x="150" y="395" class="small-text">• 계정별 역할 분리 • 규정 준수 관리</text>
+  <text x="150" y="410" class="small-text">🎯 시험: 교차 계정 역할 전환, 계정 분리 전략</text>
+  
+  <!-- VPC Level -->
+  <rect x="150" y="440" width="700" height="280" fill="none" stroke="#FF9900" stroke-width="2" stroke-dasharray="5,5" rx="10"/>
+  <text x="170" y="465" class="text" font-weight="bold">🌐 VPC (10.0.0.0/16)</text>
+  
+  <!-- Subnets -->
+  <rect x="180" y="480" width="200" height="100" fill="#E8F5E8" stroke="#7AA116" stroke-width="2" rx="5"/>
+  <text x="280" y="500" text-anchor="middle" class="text" font-weight="bold">Public Subnet</text>
+  <text x="280" y="515" text-anchor="middle" class="small-text">10.0.1.0/24</text>
+  <text x="280" y="530" text-anchor="middle" class="small-text">• Internet Gateway</text>
+  <text x="280" y="545" text-anchor="middle" class="small-text">• NAT Gateway</text>
+  <text x="280" y="560" text-anchor="middle" class="small-text">• Load Balancer</text>
+  
+  <rect x="400" y="480" width="200" height="100" fill="#E3F2FD" stroke="#4D72F3" stroke-width="2" rx="5"/>
+  <text x="500" y="500" text-anchor="middle" class="text" font-weight="bold">Private Subnet</text>
+  <text x="500" y="515" text-anchor="middle" class="small-text">10.0.11.0/24</text>
+  <text x="500" y="530" text-anchor="middle" class="small-text">• Application Servers</text>
+  <text x="500" y="545" text-anchor="middle" class="small-text">• Auto Scaling Group</text>
+  <text x="500" y="560" text-anchor="middle" class="small-text">• Lambda Functions</text>
+  
+  <rect x="620" y="480" width="200" height="100" fill="#FFEBEE" stroke="#D13212" stroke-width="2" rx="5"/>
+  <text x="720" y="500" text-anchor="middle" class="text" font-weight="bold">DB Subnet</text>
+  <text x="720" y="515" text-anchor="middle" class="small-text">10.0.21.0/24</text>
+  <text x="720" y="530" text-anchor="middle" class="small-text">• RDS Multi-AZ</text>
+  <text x="720" y="545" text-anchor="middle" class="small-text">• ElastiCache</text>
+  <text x="720" y="560" text-anchor="middle" class="small-text">• DynamoDB VPC Endpoint</text>
+  
+  <!-- Security Layers -->
+  <text x="180" y="610" class="text" font-weight="bold">🚧 Network ACL</text>
+  <text x="180" y="625" class="small-text">• Stateless</text>
+  <text x="180" y="640" class="small-text">• Allow/Deny 규칙</text>
+  <text x="180" y="655" class="small-text">• 서브넷 레벨 적용</text>
+  
+  <text x="400" y="610" class="text" font-weight="bold">🔒 Security Group</text>
+  <text x="400" y="625" class="small-text">• Stateful</text>
+  <text x="400" y="640" class="small-text">• Allow 규칙만</text>
+  <text x="400" y="655" class="small-text">• ENI 레벨 적용</text>
+  
+  <text x="620" y="610" class="text" font-weight="bold">🎭 IAM Roles</text>
+  <text x="620" y="625" class="small-text">• EC2 Instance Profile</text>
+  <text x="620" y="640" class="small-text">• Lambda Execution Role</text>
+  <text x="620" y="655" class="small-text">• Cross-Account Access</text>
+  
+  <!-- Key Exam Points -->
+  <rect x="100" y="770" width="800" height="25" fill="#FFF3E0" stroke="#FF9900" stroke-width="2" rx="5"/>
+  <text x="500" y="787" text-anchor="middle" class="text" font-weight="bold">🎯 SAA-C03 핵심 시험 포인트: 보안 아키텍처 설계 시나리오 문제 (30% 가중치)</text>
+</svg>
