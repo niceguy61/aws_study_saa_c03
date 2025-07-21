@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="400" fill="#f5f5f5"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">Fargate vs EC2: 호텔 vs 펜션</text>
+  
+  <!-- Divider -->
+  <line x1="400" y1="60" x2="400" y2="360" stroke="#ccc" stroke-width="2" stroke-dasharray="5,5"/>
+  
+  <!-- EC2 (Pension/Villa) -->
+  <g transform="translate(200, 200)">
+    <!-- House -->
+    <rect x="-80" y="-80" width="160" height="120" fill="#4285f4"/>
+    <!-- Roof -->
+    <polygon points="-90,-80 0,-130 90,-80" fill="#3367d6"/>
+    <!-- Door -->
+    <rect x="-15" y="0" width="30" height="40" fill="#a5c8ff"/>
+    <!-- Windows -->
+    <rect x="-60" y="-50" width="30" height="30" fill="#a5c8ff"/>
+    <rect x="30" y="-50" width="30" height="30" fill="#a5c8ff"/>
+    <!-- Chimney -->
+    <rect x="50" y="-110" width="20" height="30" fill="#3367d6"/>
+    <!-- Text -->
+    <text x="0" y="70" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">펜션/별장 (EC2)</text>
+    
+    <!-- Bullet points -->
+    <text x="-120" y="100" font-family="Arial" font-size="14" fill="#333">• 건물 전체 임대</text>
+    <text x="-120" y="125" font-family="Arial" font-size="14" fill="#333">• 직접 관리 책임</text>
+    <text x="-120" y="150" font-family="Arial" font-size="14" fill="#333">• 사용량과 무관하게 비용 지불</text>
+    <text x="-120" y="175" font-family="Arial" font-size="14" fill="#333">• 완전한 커스터마이징 가능</text>
+  </g>
+  
+  <!-- Fargate (Hotel) -->
+  <g transform="translate(600, 200)">
+    <!-- Hotel Building -->
+    <rect x="-80" y="-120" width="160" height="160" fill="#fbbc05"/>
+    <!-- Windows -->
+    <g>
+      <!-- Row 1 -->
+      <rect x="-70" y="-110" width="20" height="20" fill="#fff"/>
+      <rect x="-40" y="-110" width="20" height="20" fill="#fff"/>
+      <rect x="-10" y="-110" width="20" height="20" fill="#fff"/>
+      <rect x="20" y="-110" width="20" height="20" fill="#fff"/>
+      <rect x="50" y="-110" width="20" height="20" fill="#fff"/>
+      <!-- Row 2 -->
+      <rect x="-70" y="-80" width="20" height="20" fill="#fff"/>
+      <rect x="-40" y="-80" width="20" height="20" fill="#fff"/>
+      <rect x="-10" y="-80" width="20" height="20" fill="#fff"/>
+      <rect x="20" y="-80" width="20" height="20" fill="#fff"/>
+      <rect x="50" y="-80" width="20" height="20" fill="#fff"/>
+      <!-- Row 3 -->
+      <rect x="-70" y="-50" width="20" height="20" fill="#fff"/>
+      <rect x="-40" y="-50" width="20" height="20" fill="#fff"/>
+      <rect x="-10" y="-50" width="20" height="20" fill="#fff"/>
+      <rect x="20" y="-50" width="20" height="20" fill="#fff"/>
+      <rect x="50" y="-50" width="20" height="20" fill="#fff"/>
+    </g>
+    <!-- Door -->
+    <rect x="-20" y="0" width="40" height="40" fill="#fff"/>
+    <!-- Hotel Sign -->
+    <rect x="-30" y="-140" width="60" height="20" rx="5" fill="#ea4335"/>
+    <text x="0" y="-125" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="white">HOTEL</text>
+    <!-- Text -->
+    <text x="0" y="70" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">호텔 (Fargate)</text>
+    
+    <!-- Bullet points -->
+    <text x="-120" y="100" font-family="Arial" font-size="14" fill="#333">• 필요한 객실만 예약</text>
+    <text x="-120" y="125" font-family="Arial" font-size="14" fill="#333">• 관리 책임 없음</text>
+    <text x="-120" y="150" font-family="Arial" font-size="14" fill="#333">• 사용한 만큼만 비용 지불</text>
+    <text x="-120" y="175" font-family="Arial" font-size="14" fill="#333">• 제한된 커스터마이징</text>
+  </g>
+  
+  <!-- AWS Fargate Logo -->
+  <g transform="translate(600, 100)">
+    <rect x="-40" y="-20" width="80" height="40" rx="5" fill="#FF9900"/>
+    <text x="0" y="5" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="white">Fargate</text>
+  </g>
+  
+  <!-- EC2 Logo -->
+  <g transform="translate(200, 100)">
+    <rect x="-30" y="-20" width="60" height="40" rx="5" fill="#232F3E"/>
+    <text x="0" y="5" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="white">EC2</text>
+  </g>
+  
+  <!-- Management Comparison -->
+  <g transform="translate(200, 320)">
+    <rect x="-100" y="-20" width="200" height="40" rx="5" fill="#E1F5FE"/>
+    <text x="0" y="5" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">인프라 직접 관리</text>
+  </g>
+  
+  <g transform="translate(600, 320)">
+    <rect x="-100" y="-20" width="200" height="40" rx="5" fill="#E1F5FE"/>
+    <text x="0" y="5" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">AWS 관리형 인프라</text>
+  </g>
+</svg>

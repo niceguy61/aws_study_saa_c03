@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="400" fill="#f5f5f5"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">공유 파일 시스템: 공용 사물함</text>
+  
+  <!-- Divider -->
+  <line x1="400" y1="60" x2="400" y2="360" stroke="#ccc" stroke-width="2" stroke-dasharray="5,5"/>
+  
+  <!-- EBS (Personal Locker) -->
+  <g transform="translate(200, 200)">
+    <!-- Locker -->
+    <rect x="-80" y="-100" width="160" height="200" rx="5" fill="#FF9900" stroke="#333" stroke-width="2"/>
+    
+    <!-- Locker Door -->
+    <rect x="-70" y="-90" width="140" height="180" rx="3" fill="#FFE0B2" stroke="#333" stroke-width="1"/>
+    
+    <!-- Lock -->
+    <circle cx="50" cy="0" r="10" fill="#333"/>
+    <rect x="45" y="-5" width="10" height="15" rx="2" fill="#333"/>
+    
+    <!-- Single User -->
+    <circle cx="-120" cy="0" r="20" fill="#4285F4"/>
+    <path d="M-120,10 L-120,40" stroke="#4285F4" stroke-width="5"/>
+    <path d="M-135,25 L-120,40 L-105,25" stroke="#4285F4" stroke-width="5"/>
+    
+    <!-- Arrow -->
+    <path d="M-90,0 L-90,0" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+    
+    <!-- Title -->
+    <text x="0" y="120" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">개인 사물함 (EBS)</text>
+    
+    <!-- Description -->
+    <text x="0" y="145" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">단일 EC2 인스턴스만 연결</text>
+    <text x="0" y="165" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">한 번에 하나의 접근만 가능</text>
+  </g>
+  
+  <!-- EFS/FSx (Shared Locker) -->
+  <g transform="translate(600, 200)">
+    <!-- Locker -->
+    <rect x="-80" y="-100" width="160" height="200" rx="5" fill="#4CAF50" stroke="#333" stroke-width="2"/>
+    
+    <!-- Locker Door -->
+    <rect x="-70" y="-90" width="140" height="180" rx="3" fill="#C8E6C9" stroke="#333" stroke-width="1"/>
+    
+    <!-- Multiple Locks -->
+    <circle cx="50" cy="-30" r="8" fill="#333"/>
+    <rect x="45" y="-35" width="10" height="12" rx="2" fill="#333"/>
+    
+    <circle cx="50" cy="0" r="8" fill="#333"/>
+    <rect x="45" y="-5" width="10" height="12" rx="2" fill="#333"/>
+    
+    <circle cx="50" cy="30" r="8" fill="#333"/>
+    <rect x="45" y="25" width="10" height="12" rx="2" fill="#333"/>
+    
+    <!-- Multiple Users -->
+    <circle cx="-120" cy="-30" r="15" fill="#4285F4"/>
+    <path d="M-120,-20 L-120,0" stroke="#4285F4" stroke-width="4"/>
+    <path d="M-130,-10 L-120,0 L-110,-10" stroke="#4285F4" stroke-width="4"/>
+    
+    <circle cx="-120" cy="0" r="15" fill="#DB4437"/>
+    <path d="M-120,10 L-120,30" stroke="#DB4437" stroke-width="4"/>
+    <path d="M-130,20 L-120,30 L-110,20" stroke="#DB4437" stroke-width="4"/>
+    
+    <circle cx="-120" cy="30" r="15" fill="#F4B400"/>
+    <path d="M-120,40 L-120,60" stroke="#F4B400" stroke-width="4"/>
+    <path d="M-130,50 L-120,60 L-110,50" stroke="#F4B400" stroke-width="4"/>
+    
+    <!-- Arrows -->
+    <path d="M-95,-30 L-80,-30" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <path d="M-95,0 L-80,0" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <path d="M-95,30 L-80,30" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+    
+    <!-- Title -->
+    <text x="0" y="120" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">공용 사물함 (EFS/FSx)</text>
+    
+    <!-- Description -->
+    <text x="0" y="145" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">여러 EC2 인스턴스 동시 연결</text>
+    <text x="0" y="165" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">공유 액세스 가능</text>
+  </g>
+  
+  <!-- Arrowhead Marker -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <!-- AWS Service Logos -->
+  <g transform="translate(200, 80)">
+    <rect x="-40" y="-20" width="80" height="40" rx="5" fill="#FF9900"/>
+    <text x="0" y="5" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="white">EBS</text>
+  </g>
+  
+  <g transform="translate(550, 80)">
+    <rect x="-40" y="-20" width="80" height="40" rx="5" fill="#4CAF50"/>
+    <text x="0" y="5" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="white">EFS</text>
+  </g>
+  
+  <g transform="translate(650, 80)">
+    <rect x="-40" y="-20" width="80" height="40" rx="5" fill="#2196F3"/>
+    <text x="0" y="5" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="white">FSx</text>
+  </g>
+  
+  <!-- Feature Comparison -->
+  <g transform="translate(200, 350)">
+    <text x="0" y="0" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">단일 AZ</text>
+    <text x="0" y="20" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">블록 스토리지</text>
+    <text x="0" y="40" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">단일 인스턴스 연결</text>
+  </g>
+  
+  <g transform="translate(600, 350)">
+    <text x="0" y="0" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">다중 AZ</text>
+    <text x="0" y="20" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">파일 스토리지</text>
+    <text x="0" y="40" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">다중 인스턴스 연결</text>
+  </g>
+</svg>

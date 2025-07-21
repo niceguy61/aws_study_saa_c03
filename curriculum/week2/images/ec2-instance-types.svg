@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #232F3E; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #FF9900; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #232F3E; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #666; }
+      .family-text { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: white; }
+      .aws-orange { fill: #FF9900; }
+      .aws-blue { fill: #232F3E; }
+      .general-purpose { fill: #4CAF50; }
+      .compute-optimized { fill: #2196F3; }
+      .memory-optimized { fill: #FF9800; }
+      .storage-optimized { fill: #9C27B0; }
+      .accelerated-computing { fill: #F44336; }
+    </style>
+    <linearGradient id="generalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#66BB6A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4CAF50;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="computeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#42A5F5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2196F3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="memoryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFA726;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF9800;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="storageGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#AB47BC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9C27B0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="acceleratedGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EF5350;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F44336;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" class="title">EC2 인스턴스 패밀리 = 레스토랑 메뉴판</text>
+  <text x="500" y="55" text-anchor="middle" class="subtitle">워크로드별 최적화된 하드웨어 조합</text>
+  
+  <!-- General Purpose -->
+  <rect x="50" y="100" width="180" height="200" fill="url(#generalGradient)" stroke="#4CAF50" stroke-width="2" rx="10"/>
+  <text x="140" y="125" text-anchor="middle" class="family-text">일반 목적</text>
+  <text x="140" y="145" text-anchor="middle" class="family-text">General Purpose</text>
+  
+  <text x="70" y="170" class="text" fill="white" font-weight="bold">🍽️ 정식 메뉴</text>
+  <text x="70" y="190" class="small-text" fill="white">• 균형잡힌 CPU/메모리</text>
+  <text x="70" y="205" class="small-text" fill="white">• 대부분 워크로드 적합</text>
+  <text x="70" y="220" class="small-text" fill="white">• 가성비 우수</text>
+  
+  <text x="70" y="245" class="text" fill="white" font-weight="bold">인스턴스 유형:</text>
+  <text x="70" y="260" class="small-text" fill="white">• T4g, T3 (버스터블)</text>
+  <text x="70" y="275" class="small-text" fill="white">• M6i, M5 (균형형)</text>
+  <text x="70" y="290" class="small-text" fill="white">• A1 (ARM 기반)</text>
+  
+  <!-- Compute Optimized -->
+  <rect x="250" y="100" width="180" height="200" fill="url(#computeGradient)" stroke="#2196F3" stroke-width="2" rx="10"/>
+  <text x="340" y="125" text-anchor="middle" class="family-text">컴퓨팅 최적화</text>
+  <text x="340" y="145" text-anchor="middle" class="family-text">Compute Optimized</text>
+  
+  <text x="270" y="170" class="text" fill="white" font-weight="bold">🥩 고기 전문점</text>
+  <text x="270" y="190" class="small-text" fill="white">• 고성능 CPU (3.5GHz)</text>
+  <text x="270" y="205" class="small-text" fill="white">• 연산 집약적 작업</text>
+  <text x="270" y="220" class="small-text" fill="white">• 높은 처리 성능</text>
+  
+  <text x="270" y="245" class="text" fill="white" font-weight="bold">인스턴스 유형:</text>
+  <text x="270" y="260" class="small-text" fill="white">• C6i, C5 (최신)</text>
+  <text x="270" y="275" class="small-text" fill="white">• C5n (네트워크 강화)</text>
+  <text x="270" y="290" class="small-text" fill="white">• C4 (이전 세대)</text>
+  
+  <!-- Memory Optimized -->
+  <rect x="450" y="100" width="180" height="200" fill="url(#memoryGradient)" stroke="#FF9800" stroke-width="2" rx="10"/>
+  <text x="540" y="125" text-anchor="middle" class="family-text">메모리 최적화</text>
+  <text x="540" y="145" text-anchor="middle" class="family-text">Memory Optimized</text>
+  
+  <text x="470" y="170" class="text" fill="white" font-weight="bold">🍴 뷔페 레스토랑</text>
+  <text x="470" y="190" class="small-text" fill="white">• 대용량 메모리</text>
+  <text x="470" y="205" class="small-text" fill="white">• 인메모리 처리</text>
+  <text x="470" y="220" class="small-text" fill="white">• 빠른 데이터 접근</text>
+  
+  <text x="470" y="245" class="text" fill="white" font-weight="bold">인스턴스 유형:</text>
+  <text x="470" y="260" class="small-text" fill="white">• R6i, R5 (범용)</text>
+  <text x="470" y="275" class="small-text" fill="white">• X1e (극고용량)</text>
+  <text x="470" y="290" class="small-text" fill="white">• z1d (고주파수)</text>
+  
+  <!-- Storage Optimized -->
+  <rect x="650" y="100" width="180" height="200" fill="url(#storageGradient)" stroke="#9C27B0" stroke-width="2" rx="10"/>
+  <text x="740" y="125" text-anchor="middle" class="family-text">스토리지 최적화</text>
+  <text x="740" y="145" text-anchor="middle" class="family-text">Storage Optimized</text>
+  
+  <text x="670" y="170" class="text" fill="white" font-weight="bold">🏪 창고형 매장</text>
+  <text x="670" y="190" class="small-text" fill="white">• 대용량 로컬 스토리지</text>
+  <text x="670" y="205" class="small-text" fill="white">• 높은 I/O 성능</text>
+  <text x="670" y="220" class="small-text" fill="white">• 데이터 집약적</text>
+  
+  <text x="670" y="245" class="text" fill="white" font-weight="bold">인스턴스 유형:</text>
+  <text x="670" y="260" class="small-text" fill="white">• I4i, I3 (NVMe SSD)</text>
+  <text x="670" y="275" class="small-text" fill="white">• D3 (HDD)</text>
+  <text x="670" y="290" class="small-text" fill="white">• H1 (빅데이터)</text>
+  
+  <!-- Accelerated Computing -->
+  <rect x="350" y="320" width="300" height="120" fill="url(#acceleratedGradient)" stroke="#F44336" stroke-width="2" rx="10"/>
+  <text x="500" y="345" text-anchor="middle" class="family-text">가속 컴퓨팅 (Accelerated Computing)</text>
+  
+  <text x="370" y="370" class="text" fill="white" font-weight="bold">🎯 특수 요리 전문점</text>
+  <text x="370" y="385" class="small-text" fill="white">• GPU, FPGA 등 특수 하드웨어</text>
+  <text x="370" y="400" class="small-text" fill="white">• AI/ML, HPC 워크로드</text>
+  <text x="370" y="415" class="small-text" fill="white">• P4, P3 (GPU), G4 (그래픽), F1 (FPGA)</text>
+  
+  <!-- Use Case Examples -->
+  <text x="500" y="480" text-anchor="middle" class="subtitle">워크로드별 추천 인스턴스</text>
+  
+  <!-- Web Applications -->
+  <rect x="50" y="500" width="180" height="80" fill="#E8F5E8" stroke="#4CAF50" stroke-width="2" rx="5"/>
+  <text x="140" y="520" text-anchor="middle" class="text" font-weight="bold">🌐 웹 애플리케이션</text>
+  <text x="140" y="535" text-anchor="middle" class="small-text">소규모: t3.micro</text>
+  <text x="140" y="550" text-anchor="middle" class="small-text">중규모: m5.large</text>
+  <text x="140" y="565" text-anchor="middle" class="small-text">대규모: c5.xlarge</text>
+  
+  <!-- Databases -->
+  <rect x="250" y="500" width="180" height="80" fill="#FFF3E0" stroke="#FF9800" stroke-width="2" rx="5"/>
+  <text x="340" y="520" text-anchor="middle" class="text" font-weight="bold">🗄️ 데이터베이스</text>
+  <text x="340" y="535" text-anchor="middle" class="small-text">OLTP: r5.xlarge</text>
+  <text x="340" y="550" text-anchor="middle" class="small-text">OLAP: r5.4xlarge</text>
+  <text x="340" y="565" text-anchor="middle" class="small-text">NoSQL: i3.xlarge</text>
+  
+  <!-- HPC -->
+  <rect x="450" y="500" width="180" height="80" fill="#E3F2FD" stroke="#2196F3" stroke-width="2" rx="5"/>
+  <text x="540" y="520" text-anchor="middle" class="text" font-weight="bold">🔬 HPC/과학 컴퓨팅</text>
+  <text x="540" y="535" text-anchor="middle" class="small-text">CPU 집약: c5.9xlarge</text>
+  <text x="540" y="550" text-anchor="middle" class="small-text">GPU 가속: p3.2xlarge</text>
+  <text x="540" y="565" text-anchor="middle" class="small-text">네트워크: c5n.xlarge</text>
+  
+  <!-- AI/ML -->
+  <rect x="650" y="500" width="180" height="80" fill="#FFEBEE" stroke="#F44336" stroke-width="2" rx="5"/>
+  <text x="740" y="520" text-anchor="middle" class="text" font-weight="bold">🧠 AI/ML</text>
+  <text x="740" y="535" text-anchor="middle" class="small-text">훈련: p3.8xlarge</text>
+  <text x="740" y="550" text-anchor="middle" class="small-text">추론: g4dn.xlarge</text>
+  <text x="740" y="565" text-anchor="middle" class="small-text">CPU ML: c5.4xlarge</text>
+  
+  <!-- Performance vs Cost -->
+  <text x="500" y="620" text-anchor="middle" class="subtitle">성능 vs 비용 최적화 전략</text>
+  
+  <rect x="100" y="640" width="300" height="50" fill="#E8F5E8" stroke="#4CAF50" stroke-width="1" rx="5"/>
+  <text x="250" y="660" text-anchor="middle" class="text" font-weight="bold">💰 비용 최적화 우선</text>
+  <text x="250" y="675" text-anchor="middle" class="small-text">버스터블 인스턴스 (t3, t4g) + 스팟 인스턴스 + Reserved Instance</text>
+  
+  <rect x="500" y="640" width="300" height="50" fill="#FFEBEE" stroke="#F44336" stroke-width="1" rx="5"/>
+  <text x="650" y="660" text-anchor="middle" class="text" font-weight="bold">⚡ 성능 최적화 우선</text>
+  <text x="650" y="675" text-anchor="middle" class="small-text">최신 세대 + 전용 테넌시 + 배치 그룹 + Enhanced Networking</text>
+</svg>

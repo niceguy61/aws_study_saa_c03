@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #232F3E; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #FF9900; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #232F3E; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #666; }
+      .white-text { font-family: Arial, sans-serif; font-size: 12px; fill: white; font-weight: bold; }
+      .ebs-color { fill: #4CAF50; }
+      .instance-store-color { fill: #FF9800; }
+      .network-line { stroke: #2196F3; stroke-width: 3; fill: none; }
+      .direct-line { stroke: #FF5722; stroke-width: 3; fill: none; }
+    </style>
+    <linearGradient id="ebsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#66BB6A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4CAF50;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="instanceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFA726;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF9800;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" class="title">EBS vs 인스턴스 스토어 = 외장 vs 내장 하드디스크</text>
+  <text x="500" y="55" text-anchor="middle" class="subtitle">스토리지 유형별 특성과 사용 시나리오</text>
+  
+  <!-- EBS Section -->
+  <text x="250" y="90" text-anchor="middle" class="subtitle">EBS (Elastic Block Store)</text>
+  <rect x="50" y="100" width="400" height="250" fill="url(#ebsGradient)" stroke="#4CAF50" stroke-width="3" rx="10"/>
+  
+  <!-- EC2 Instance for EBS -->
+  <rect x="80" y="130" width="120" height="80" fill="#E8F5E8" stroke="#4CAF50" stroke-width="2" rx="5"/>
+  <text x="140" y="155" text-anchor="middle" class="text" font-weight="bold">EC2 Instance</text>
+  <text x="140" y="175" text-anchor="middle" class="small-text">CPU + Memory</text>
+  <text x="140" y="190" text-anchor="middle" class="small-text">Network Interface</text>
+  
+  <!-- EBS Volume -->
+  <rect x="280" y="130" width="120" height="80" fill="#C8E6C9" stroke="#4CAF50" stroke-width="2" rx="5"/>
+  <text x="340" y="155" text-anchor="middle" class="text" font-weight="bold">EBS Volume</text>
+  <text x="340" y="175" text-anchor="middle" class="small-text">Network Attached</text>
+  <text x="340" y="190" text-anchor="middle" class="small-text">Persistent Storage</text>
+  
+  <!-- Network Connection -->
+  <line x1="200" y1="170" x2="280" y2="170" class="network-line" stroke-dasharray="5,5"/>
+  <text x="240" y="165" text-anchor="middle" class="small-text">네트워크 연결</text>
+  
+  <!-- EBS Characteristics -->
+  <text x="80" y="240" class="white-text">🔗 외장 하드디스크 특성:</text>
+  <text x="80" y="260" class="small-text" fill="white">• 네트워크를 통해 연결</text>
+  <text x="80" y="275" class="small-text" fill="white">• 인스턴스 종료 후에도 데이터 유지</text>
+  <text x="80" y="290" class="small-text" fill="white">• 크기 및 성능 동적 조정 가능</text>
+  <text x="80" y="305" class="small-text" fill="white">• 스냅샷 백업 지원</text>
+  <text x="80" y="320" class="small-text" fill="white">• 다른 인스턴스로 연결 가능</text>
+  <text x="80" y="335" class="small-text" fill="white">• 암호화 지원</text>
+  
+  <!-- Instance Store Section -->
+  <text x="750" y="90" text-anchor="middle" class="subtitle">인스턴스 스토어 (Instance Store)</text>
+  <rect x="550" y="100" width="400" height="250" fill="url(#instanceGradient)" stroke="#FF9800" stroke-width="3" rx="10"/>
+  
+  <!-- EC2 Instance with Instance Store -->
+  <rect x="650" y="130" width="200" height="80" fill="#FFE0B2" stroke="#FF9800" stroke-width="2" rx="5"/>
+  <text x="750" y="150" text-anchor="middle" class="text" font-weight="bold">EC2 Instance</text>
+  <text x="680" y="170" text-anchor="middle" class="small-text">CPU + Memory</text>
+  <text x="820" y="170" text-anchor="middle" class="small-text">Local SSD</text>
+  
+  <!-- Direct Connection -->
+  <line x1="720" y1="175" x2="780" y2="175" class="direct-line"/>
+  <text x="750" y="190" text-anchor="middle" class="small-text">직접 연결</text>
+  
+  <!-- Instance Store Characteristics -->
+  <text x="580" y="240" class="white-text">💾 내장 하드디스크 특성:</text>
+  <text x="580" y="260" class="small-text" fill="white">• 물리적으로 인스턴스에 직접 연결</text>
+  <text x="580" y="275" class="small-text" fill="white">• 매우 높은 I/O 성능 (수백만 IOPS)</text>
+  <text x="580" y="290" class="small-text" fill="white">• 인스턴스 비용에 포함 (추가 비용 없음)</text>
+  <text x="580" y="305" class="small-text" fill="white">• 인스턴스 종료 시 데이터 손실</text>
+  <text x="580" y="320" class="small-text" fill="white">• 크기 변경 불가</text>
+  <text x="580" y="335" class="small-text" fill="white">• 백업 불가 (수동 백업 필요)</text>
+  
+  <!-- EBS Volume Types -->
+  <text x="500" y="390" text-anchor="middle" class="subtitle">EBS 볼륨 유형별 특성</text>
+  
+  <!-- gp3 -->
+  <rect x="50" y="410" width="180" height="100" fill="#E8F5E8" stroke="#4CAF50" stroke-width="2" rx="5"/>
+  <text x="140" y="430" text-anchor="middle" class="text" font-weight="bold">gp3 (권장)</text>
+  <text x="140" y="450" text-anchor="middle" class="small-text">• 3,000~16,000 IOPS</text>
+  <text x="140" y="465" text-anchor="middle" class="small-text">• 125~1,000 MB/s</text>
+  <text x="140" y="480" text-anchor="middle" class="small-text">• 성능 독립 조정</text>
+  <text x="140" y="495" text-anchor="middle" class="small-text">• 대부분 워크로드</text>
+  
+  <!-- io2 -->
+  <rect x="250" y="410" width="180" height="100" fill="#E3F2FD" stroke="#2196F3" stroke-width="2" rx="5"/>
+  <text x="340" y="430" text-anchor="middle" class="text" font-weight="bold">io2 Block Express</text>
+  <text x="340" y="450" text-anchor="middle" class="small-text">• 최대 256,000 IOPS</text>
+  <text x="340" y="465" text-anchor="middle" class="small-text">• 최대 4,000 MB/s</text>
+  <text x="340" y="480" text-anchor="middle" class="small-text">• 99.999% 내구성</text>
+  <text x="340" y="495" text-anchor="middle" class="small-text">• 미션 크리티컬</text>
+  
+  <!-- st1 -->
+  <rect x="450" y="410" width="180" height="100" fill="#FFF3E0" stroke="#FF9800" stroke-width="2" rx="5"/>
+  <text x="540" y="430" text-anchor="middle" class="text" font-weight="bold">st1 (HDD)</text>
+  <text x="540" y="450" text-anchor="middle" class="small-text">• 최대 500 MB/s</text>
+  <text x="540" y="465" text-anchor="middle" class="small-text">• 처리량 최적화</text>
+  <text x="540" y="480" text-anchor="middle" class="small-text">• 순차 I/O</text>
+  <text x="540" y="495" text-anchor="middle" class="small-text">• 빅데이터, 로그</text>
+  
+  <!-- sc1 -->
+  <rect x="650" y="410" width="180" height="100" fill="#FFEBEE" stroke="#F44336" stroke-width="2" rx="5"/>
+  <text x="740" y="430" text-anchor="middle" class="text" font-weight="bold">sc1 (Cold HDD)</text>
+  <text x="740" y="450" text-anchor="middle" class="small-text">• 최대 250 MB/s</text>
+  <text x="740" y="465" text-anchor="middle" class="small-text">• 가장 저렴</text>
+  <text x="740" y="480" text-anchor="middle" class="small-text">• 접근 빈도 낮음</text>
+  <text x="740" y="495" text-anchor="middle" class="small-text">• 아카이브, 백업</text>
+  
+  <!-- Use Case Comparison -->
+  <text x="500" y="550" text-anchor="middle" class="subtitle">사용 시나리오 비교</text>
+  
+  <!-- EBS Use Cases -->
+  <rect x="50" y="570" width="400" height="100" fill="#E8F5E8" stroke="#4CAF50" stroke-width="2" rx="5"/>
+  <text x="250" y="590" text-anchor="middle" class="text" font-weight="bold">EBS 사용 시나리오</text>
+  <text x="70" y="610" class="small-text">✅ 영구 데이터 저장 (데이터베이스, 파일 시스템)</text>
+  <text x="70" y="625" class="small-text">✅ 백업 및 스냅샷 필요</text>
+  <text x="70" y="640" class="small-text">✅ 암호화 필요</text>
+  <text x="70" y="655" class="small-text">✅ 다른 인스턴스로 이동 가능성</text>
+  
+  <!-- Instance Store Use Cases -->
+  <rect x="550" y="570" width="400" height="100" fill="#FFE0B2" stroke="#FF9800" stroke-width="2" rx="5"/>
+  <text x="750" y="590" text-anchor="middle" class="text" font-weight="bold">인스턴스 스토어 사용 시나리오</text>
+  <text x="570" y="610" class="small-text">✅ 임시 데이터 처리 (캐시, 버퍼, 임시 파일)</text>
+  <text x="570" y="625" class="small-text">✅ 최고 I/O 성능 필요 (NoSQL 클러스터)</text>
+  <text x="570" y="640" class="small-text">✅ 복제된 데이터 (다른 곳에 백업 존재)</text>
+  <text x="570" y="655" class="small-text">✅ 비용 최적화 (추가 스토리지 비용 없음)</text>
+</svg>
