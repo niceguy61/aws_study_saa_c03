@@ -210,6 +210,16 @@
 - 인스턴스 상태 확인 (Running)
 ```
 
+6단계: Xshell 설치 또는 ssh 커맨드 실행
+[링크](https://www.netsarang.com/ko/free-for-home-school/)
+```shell
+ssh -i {keyfile_path} ec2-user@{server_public_ip}
+```
+linux 또는 mac에서 만일 권한 오류가 나온다면?
+```shell
+chmod 400 {keyfile_path}
+```
+
 ### 4단계: 역할 동작 테스트
 
 #### 실습: EC2에서 S3 접근 테스트
