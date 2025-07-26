@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498DB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980B9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="standbyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E74C3C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C0392B;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="replicaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#27AE60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    RDS Multi-AZ vs 읽기 복제본
+  </text>
+  
+  <!-- Multi-AZ Section -->
+  <text x="200" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    Multi-AZ (고가용성)
+  </text>
+  
+  <!-- AZ-A -->
+  <rect x="50" y="100" width="150" height="200" fill="#E8F4FD" stroke="#3498DB" stroke-width="2" rx="10"/>
+  <text x="125" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    AZ-A
+  </text>
+  
+  <!-- Primary DB -->
+  <rect x="70" y="140" width="110" height="60" fill="url(#primaryGrad)" stroke="#2980B9" stroke-width="2" rx="5"/>
+  <text x="125" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    Primary DB
+  </text>
+  <text x="125" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    읽기/쓰기
+  </text>
+  
+  <!-- Application -->
+  <rect x="70" y="220" width="110" height="40" fill="#F39C12" stroke="#E67E22" stroke-width="2" rx="5"/>
+  <text x="125" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    Application
+  </text>
+  
+  <!-- AZ-B -->
+  <rect x="250" y="100" width="150" height="200" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="325" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    AZ-B
+  </text>
+  
+  <!-- Standby DB -->
+  <rect x="270" y="140" width="110" height="60" fill="url(#standbyGrad)" stroke="#C0392B" stroke-width="2" rx="5"/>
+  <text x="325" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    Standby DB
+  </text>
+  <text x="325" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    대기 상태
+  </text>
+  
+  <!-- Sync Arrow -->
+  <path d="M 180 170 L 270 170" stroke="#E74C3C" stroke-width="3" fill="none" marker-end="url(#arrowRed)"/>
+  <text x="225" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#E74C3C" font-weight="bold">
+    동기 복제
+  </text>
+  
+  <!-- Read Replica Section -->
+  <text x="600" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    읽기 복제본 (성능 확장)
+  </text>
+  
+  <!-- Master DB -->
+  <rect x="450" y="100" width="120" height="80" fill="url(#primaryGrad)" stroke="#2980B9" stroke-width="2" rx="5"/>
+  <text x="510" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    Master DB
+  </text>
+  <text x="510" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    읽기/쓰기
+  </text>
+  <text x="510" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    (Primary)
+  </text>
+  
+  <!-- Read Replicas -->
+  <rect x="600" y="100" width="80" height="60" fill="url(#replicaGrad)" stroke="#229954" stroke-width="2" rx="5"/>
+  <text x="640" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Read Replica 1
+  </text>
+  <text x="640" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    읽기 전용
+  </text>
+  
+  <rect x="600" y="180" width="80" height="60" fill="url(#replicaGrad)" stroke="#229954" stroke-width="2" rx="5"/>
+  <text x="640" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Read Replica 2
+  </text>
+  <text x="640" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    읽기 전용
+  </text>
+  
+  <rect x="600" y="260" width="80" height="60" fill="url(#replicaGrad)" stroke="#229954" stroke-width="2" rx="5"/>
+  <text x="640" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Read Replica 3
+  </text>
+  <text x="640" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    읽기 전용
+  </text>
+  
+  <!-- Async Arrows -->
+  <path d="M 570 130 L 600 130" stroke="#27AE60" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 570 140 L 600 210" stroke="#27AE60" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 570 150 L 600 290" stroke="#27AE60" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  
+  <text x="585" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27AE60" font-weight="bold">
+    비동기
+  </text>
+  <text x="585" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27AE60" font-weight="bold">
+    복제
+  </text>
+  
+  <!-- Comparison Table -->
+  <rect x="50" y="380" width="700" height="180" fill="white" stroke="#BDC3C7" stroke-width="2" rx="10"/>
+  <text x="400" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    Multi-AZ vs 읽기 복제본 비교
+  </text>
+  
+  <!-- Table Headers -->
+  <text x="150" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    특성
+  </text>
+  <text x="350" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3498DB">
+    Multi-AZ
+  </text>
+  <text x="550" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#27AE60">
+    읽기 복제본
+  </text>
+  
+  <!-- Table Content -->
+  <text x="80" y="450" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">목적</text>
+  <text x="280" y="450" font-family="Arial, sans-serif" font-size="12" fill="#3498DB">고가용성</text>
+  <text x="480" y="450" font-family="Arial, sans-serif" font-size="12" fill="#27AE60">읽기 성능 확장</text>
+  
+  <text x="80" y="470" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">복제 방식</text>
+  <text x="280" y="470" font-family="Arial, sans-serif" font-size="12" fill="#3498DB">동기식</text>
+  <text x="480" y="470" font-family="Arial, sans-serif" font-size="12" fill="#27AE60">비동기식</text>
+  
+  <text x="80" y="490" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">장애 조치</text>
+  <text x="280" y="490" font-family="Arial, sans-serif" font-size="12" fill="#3498DB">자동 (60-120초)</text>
+  <text x="480" y="490" font-family="Arial, sans-serif" font-size="12" fill="#27AE60">수동 (승격 필요)</text>
+  
+  <text x="80" y="510" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">읽기 접근</text>
+  <text x="280" y="510" font-family="Arial, sans-serif" font-size="12" fill="#3498DB">대기 DB 접근 불가</text>
+  <text x="480" y="510" font-family="Arial, sans-serif" font-size="12" fill="#27AE60">모든 복제본 읽기 가능</text>
+  
+  <text x="80" y="530" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">비용</text>
+  <text x="280" y="530" font-family="Arial, sans-serif" font-size="12" fill="#3498DB">약 2배</text>
+  <text x="480" y="530" font-family="Arial, sans-serif" font-size="12" fill="#27AE60">복제본 수 × 비용</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#E74C3C"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#27AE60"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="partitionGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#9B59B6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8E44AD;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="hashGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E67E22;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D35400;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    DynamoDB 파티션 키 설계 = 우편번호 시스템
+  </text>
+  
+  <!-- Hash Function Section -->
+  <rect x="50" y="80" width="200" height="120" fill="#FEF9E7" stroke="#F39C12" stroke-width="2" rx="10"/>
+  <text x="150" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    해시 함수
+  </text>
+  <text x="150" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    파티션 키 입력
+  </text>
+  
+  <!-- Sample Keys -->
+  <rect x="70" y="140" width="160" height="20" fill="white" stroke="#BDC3C7" stroke-width="1"/>
+  <text x="150" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    user123, user456, user789
+  </text>
+  
+  <rect x="70" y="165" width="160" height="20" fill="white" stroke="#BDC3C7" stroke-width="1"/>
+  <text x="150" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    order001, order002, order003
+  </text>
+  
+  <!-- Arrow to Hash Function -->
+  <path d="M 250 140 L 320 140" stroke="#E67E22" stroke-width="3" fill="none" marker-end="url(#arrowOrange)"/>
+  
+  <!-- Hash Function Box -->
+  <rect x="320" y="100" width="160" height="80" fill="url(#hashGrad)" stroke="#D35400" stroke-width="2" rx="10"/>
+  <text x="400" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    MD5 해시 함수
+  </text>
+  <text x="400" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    균등 분산
+  </text>
+  <text x="400" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    알고리즘
+  </text>
+  
+  <!-- Arrow to Partitions -->
+  <path d="M 480 140 L 550 140" stroke="#9B59B6" stroke-width="3" fill="none" marker-end="url(#arrowPurple)"/>
+  
+  <!-- Partitions -->
+  <text x="650" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    파티션 분산
+  </text>
+  
+  <!-- Partition 1 -->
+  <rect x="580" y="90" width="140" height="60" fill="url(#partitionGrad)" stroke="#8E44AD" stroke-width="2" rx="5"/>
+  <text x="650" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    파티션 1
+  </text>
+  <text x="650" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    user123, order002
+  </text>
+  
+  <!-- Partition 2 -->
+  <rect x="580" y="160" width="140" height="60" fill="url(#partitionGrad)" stroke="#8E44AD" stroke-width="2" rx="5"/>
+  <text x="650" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    파티션 2
+  </text>
+  <text x="650" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    user456, order001
+  </text>
+  
+  <!-- Partition 3 -->
+  <rect x="580" y="230" width="140" height="60" fill="url(#partitionGrad)" stroke="#8E44AD" stroke-width="2" rx="5"/>
+  <text x="650" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    파티션 3
+  </text>
+  <text x="650" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    user789, order003
+  </text>
+  
+  <!-- Postal System Analogy -->
+  <rect x="50" y="320" width="700" height="200" fill="#E8F6F3" stroke="#27AE60" stroke-width="2" rx="10"/>
+  <text x="400" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    우편번호 시스템 비유
+  </text>
+  
+  <!-- Postal Codes -->
+  <rect x="80" y="360" width="120" height="40" fill="#3498DB" stroke="#2980B9" stroke-width="2" rx="5"/>
+  <text x="140" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    서울 (06xxx)
+  </text>
+  <text x="140" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    강남구, 서초구
+  </text>
+  
+  <rect x="220" y="360" width="120" height="40" fill="#E74C3C" stroke="#C0392B" stroke-width="2" rx="5"/>
+  <text x="280" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    부산 (48xxx)
+  </text>
+  <text x="280" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    해운대구, 부산진구
+  </text>
+  
+  <rect x="360" y="360" width="120" height="40" fill="#F39C12" stroke="#E67E22" stroke-width="2" rx="5"/>
+  <text x="420" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    대구 (41xxx)
+  </text>
+  <text x="420" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    중구, 동구
+  </text>
+  
+  <rect x="500" y="360" width="120" height="40" fill="#9B59B6" stroke="#8E44AD" stroke-width="2" rx="5"/>
+  <text x="560" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    광주 (61xxx)
+  </text>
+  <text x="560" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    서구, 남구
+  </text>
+  
+  <!-- Design Principles -->
+  <text x="400" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    좋은 파티션 키 설계 원칙
+  </text>
+  
+  <text x="100" y="455" font-family="Arial, sans-serif" font-size="12" fill="#27AE60" font-weight="bold">
+    ✓ 높은 카디널리티
+  </text>
+  <text x="100" y="470" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    다양한 값 (사용자 ID, UUID)
+  </text>
+  
+  <text x="300" y="455" font-family="Arial, sans-serif" font-size="12" fill="#27AE60" font-weight="bold">
+    ✓ 균등한 액세스
+  </text>
+  <text x="300" y="470" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    핫 파티션 방지
+  </text>
+  
+  <text x="500" y="455" font-family="Arial, sans-serif" font-size="12" fill="#E74C3C" font-weight="bold">
+    ✗ 낮은 카디널리티
+  </text>
+  <text x="500" y="470" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    성별, 상태 코드 등
+  </text>
+  
+  <text x="100" y="490" font-family="Arial, sans-serif" font-size="12" fill="#27AE60" font-weight="bold">
+    ✓ 쿼리 효율성
+  </text>
+  <text x="100" y="505" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    자주 쿼리되는 속성
+  </text>
+  
+  <text x="300" y="490" font-family="Arial, sans-serif" font-size="12" fill="#27AE60" font-weight="bold">
+    ✓ 시간 분산
+  </text>
+  <text x="300" y="505" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    타임스탬프 + 랜덤 접미사
+  </text>
+  
+  <text x="500" y="490" font-family="Arial, sans-serif" font-size="12" fill="#E74C3C" font-weight="bold">
+    ✗ 순차적 키
+  </text>
+  <text x="500" y="505" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    타임스탬프만 사용
+  </text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#E67E22"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#9B59B6"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="albGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498DB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980B9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="nlbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E74C3C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C0392B;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="glbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#27AE60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    AWS 로드 밸런서 유형 = 교통 정리 시스템
+  </text>
+  
+  <!-- ALB Section -->
+  <rect x="50" y="80" width="220" height="180" fill="#EBF5FB" stroke="#3498DB" stroke-width="2" rx="10"/>
+  <text x="160" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    ALB (Application)
+  </text>
+  <text x="160" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    지능형 교통 신호등
+  </text>
+  
+  <!-- ALB Icon -->
+  <rect x="120" y="140" width="80" height="50" fill="url(#albGrad)" stroke="#2980B9" stroke-width="2" rx="5"/>
+  <text x="160" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Layer 7
+  </text>
+  <text x="160" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    HTTP/HTTPS
+  </text>
+  
+  <!-- ALB Features -->
+  <text x="70" y="210" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• 경로 기반 라우팅</text>
+  <text x="70" y="225" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• 호스트 기반 라우팅</text>
+  <text x="70" y="240" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• WebSocket 지원</text>
+  
+  <!-- NLB Section -->
+  <rect x="290" y="80" width="220" height="180" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="400" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    NLB (Network)
+  </text>
+  <text x="400" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    고속도로 분기점
+  </text>
+  
+  <!-- NLB Icon -->
+  <rect x="360" y="140" width="80" height="50" fill="url(#nlbGrad)" stroke="#C0392B" stroke-width="2" rx="5"/>
+  <text x="400" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Layer 4
+  </text>
+  <text x="400" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    TCP/UDP
+  </text>
+  
+  <!-- NLB Features -->
+  <text x="310" y="210" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• 초저지연 (~100μs)</text>
+  <text x="310" y="225" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• 고정 IP 지원</text>
+  <text x="310" y="240" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• 극한 성능</text>
+  
+  <!-- GLB Section -->
+  <rect x="530" y="80" width="220" height="180" fill="#E8F8F5" stroke="#27AE60" stroke-width="2" rx="10"/>
+  <text x="640" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    GLB (Gateway)
+  </text>
+  <text x="640" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    검문소가 있는 관문
+  </text>
+  
+  <!-- GLB Icon -->
+  <rect x="600" y="140" width="80" height="50" fill="url(#glbGrad)" stroke="#229954" stroke-width="2" rx="5"/>
+  <text x="640" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Layer 3
+  </text>
+  <text x="640" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    IP Packet
+  </text>
+  
+  <!-- GLB Features -->
+  <text x="550" y="210" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• 방화벽 통합</text>
+  <text x="550" y="225" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• IDS/IPS 지원</text>
+  <text x="550" y="240" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">• 투명한 검사</text>
+  
+  <!-- Traffic Flow Diagram -->
+  <text x="400" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    트래픽 처리 흐름
+  </text>
+  
+  <!-- Client -->
+  <rect x="50" y="320" width="80" height="40" fill="#95A5A6" stroke="#7F8C8D" stroke-width="2" rx="5"/>
+  <text x="90" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    Client
+  </text>
+  
+  <!-- Internet -->
+  <ellipse cx="200" cy="340" rx="40" ry="20" fill="#F39C12" stroke="#E67E22" stroke-width="2"/>
+  <text x="200" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">
+    Internet
+  </text>
+  
+  <!-- Load Balancers -->
+  <rect x="280" y="320" width="60" height="40" fill="url(#albGrad)" stroke="#2980B9" stroke-width="2" rx="5"/>
+  <text x="310" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    ALB
+  </text>
+  <text x="310" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    HTTP
+  </text>
+  
+  <rect x="360" y="320" width="60" height="40" fill="url(#nlbGrad)" stroke="#C0392B" stroke-width="2" rx="5"/>
+  <text x="390" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    NLB
+  </text>
+  <text x="390" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    TCP
+  </text>
+  
+  <rect x="440" y="320" width="60" height="40" fill="url(#glbGrad)" stroke="#229954" stroke-width="2" rx="5"/>
+  <text x="470" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    GLB
+  </text>
+  <text x="470" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    Firewall
+  </text>
+  
+  <!-- Targets -->
+  <rect x="580" y="300" width="50" height="30" fill="#3498DB" stroke="#2980B9" stroke-width="1" rx="3"/>
+  <text x="605" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    Web
+  </text>
+  
+  <rect x="580" y="340" width="50" height="30" fill="#E74C3C" stroke="#C0392B" stroke-width="1" rx="3"/>
+  <text x="605" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    App
+  </text>
+  
+  <rect x="580" y="380" width="50" height="30" fill="#27AE60" stroke="#229954" stroke-width="1" rx="3"/>
+  <text x="605" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    DB
+  </text>
+  
+  <!-- Arrows -->
+  <path d="M 130 340 L 160 340" stroke="#7F8C8D" stroke-width="2" fill="none" marker-end="url(#arrowGray)"/>
+  <path d="M 240 340 L 280 340" stroke="#7F8C8D" stroke-width="2" fill="none" marker-end="url(#arrowGray)"/>
+  <path d="M 500 340 L 580 340" stroke="#7F8C8D" stroke-width="2" fill="none" marker-end="url(#arrowGray)"/>
+  
+  <!-- Comparison Table -->
+  <rect x="50" y="450" width="700" height="120" fill="white" stroke="#BDC3C7" stroke-width="2" rx="10"/>
+  <text x="400" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    로드 밸런서 비교표
+  </text>
+  
+  <!-- Table Headers -->
+  <text x="120" y="495" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2C3E50">
+    특성
+  </text>
+  <text x="280" y="495" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498DB">
+    ALB
+  </text>
+  <text x="450" y="495" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#E74C3C">
+    NLB
+  </text>
+  <text x="620" y="495" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#27AE60">
+    GLB
+  </text>
+  
+  <!-- Table Content -->
+  <text x="70" y="515" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">OSI 계층</text>
+  <text x="280" y="515" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3498DB">Layer 7</text>
+  <text x="450" y="515" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#E74C3C">Layer 4</text>
+  <text x="620" y="515" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27AE60">Layer 3</text>
+  
+  <text x="70" y="535" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">지연 시간</text>
+  <text x="280" y="535" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3498DB">~400ms</text>
+  <text x="450" y="535" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#E74C3C">~100μs</text>
+  <text x="620" y="535" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27AE60">~100μs</text>
+  
+  <text x="70" y="555" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">적합한 용도</text>
+  <text x="280" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3498DB">웹 앱</text>
+  <text x="450" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#E74C3C">게임, 금융</text>
+  <text x="620" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#27AE60">보안 검사</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#7F8C8D"/>
+    </marker>
+  </defs>
+</svg>

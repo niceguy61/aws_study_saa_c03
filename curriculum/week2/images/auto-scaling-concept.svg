@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="buildingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90E2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#357ABD;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="elevatorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5A623;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D68910;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    Auto Scaling = 엘리베이터 운영 시스템
+  </text>
+  
+  <!-- Building Structure -->
+  <rect x="100" y="80" width="200" height="400" fill="url(#buildingGrad)" stroke="#2C3E50" stroke-width="2"/>
+  
+  <!-- Elevator Shafts -->
+  <rect x="120" y="100" width="40" height="360" fill="#ECF0F1" stroke="#34495E" stroke-width="1"/>
+  <rect x="170" y="100" width="40" height="360" fill="#ECF0F1" stroke="#34495E" stroke-width="1"/>
+  <rect x="220" y="100" width="40" height="360" fill="#ECF0F1" stroke="#34495E" stroke-width="1"/>
+  
+  <!-- Elevators (representing instances) -->
+  <rect x="125" y="200" width="30" height="40" fill="url(#elevatorGrad)" stroke="#D68910" stroke-width="2"/>
+  <rect x="175" y="300" width="30" height="40" fill="url(#elevatorGrad)" stroke="#D68910" stroke-width="2"/>
+  <rect x="225" y="250" width="30" height="40" fill="url(#elevatorGrad)" stroke="#D68910" stroke-width="2"/>
+  
+  <!-- Floor Labels -->
+  <text x="80" y="130" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">10F</text>
+  <text x="80" y="180" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">8F</text>
+  <text x="80" y="230" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">6F</text>
+  <text x="80" y="280" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">4F</text>
+  <text x="80" y="330" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">2F</text>
+  <text x="80" y="380" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">1F</text>
+  
+  <!-- Control System -->
+  <rect x="350" y="150" width="150" height="100" fill="#E8F4FD" stroke="#3498DB" stroke-width="2" rx="10"/>
+  <text x="425" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    제어 시스템
+  </text>
+  <text x="425" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    (Auto Scaling Group)
+  </text>
+  <text x="425" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    • 대기 시간 모니터링
+  </text>
+  <text x="425" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    • 엘리베이터 추가/제거
+  </text>
+  
+  <!-- Traffic Indicators -->
+  <circle cx="550" cy="200" r="30" fill="#E74C3C" opacity="0.8"/>
+  <text x="550" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white" font-weight="bold">
+    높은 부하
+  </text>
+  <text x="550" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    (피크 시간)
+  </text>
+  
+  <circle cx="650" cy="200" r="30" fill="#27AE60" opacity="0.8"/>
+  <text x="650" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white" font-weight="bold">
+    낮은 부하
+  </text>
+  <text x="650" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    (한가한 시간)
+  </text>
+  
+  <!-- Arrows showing scaling -->
+  <path d="M 300 200 Q 350 180 400 200" stroke="#E74C3C" stroke-width="3" fill="none" marker-end="url(#arrowRed)"/>
+  <path d="M 500 200 Q 550 220 600 200" stroke="#27AE60" stroke-width="3" fill="none" marker-end="url(#arrowGreen)"/>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#E74C3C"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#27AE60"/>
+    </marker>
+  </defs>
+  
+  <!-- Scale Up/Down Labels -->
+  <text x="350" y="170" font-family="Arial, sans-serif" font-size="12" fill="#E74C3C" font-weight="bold">
+    Scale Up
+  </text>
+  <text x="550" y="170" font-family="Arial, sans-serif" font-size="12" fill="#27AE60" font-weight="bold">
+    Scale Down
+  </text>
+  
+  <!-- Bottom explanation -->
+  <rect x="50" y="520" width="700" height="60" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1" rx="5"/>
+  <text x="400" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    Auto Scaling 동작 원리
+  </text>
+  <text x="400" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    트래픽 증가 시 인스턴스 추가 (Scale Up) | 트래픽 감소 시 인스턴스 제거 (Scale Down)
+  </text>
+</svg>

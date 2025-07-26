@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="predictiveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498DB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980B9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dynamicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E74C3C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C0392B;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="targetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#27AE60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    예측적 vs 동적 스케일링 = 날씨 예보 vs 우산
+  </text>
+  
+  <!-- Predictive Scaling Section -->
+  <rect x="50" y="80" width="320" height="200" fill="#EBF5FB" stroke="#3498DB" stroke-width="2" rx="10"/>
+  <text x="210" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    예측적 스케일링 (날씨 예보)
+  </text>
+  
+  <!-- Weather Forecast Icon -->
+  <rect x="150" y="130" width="120" height="80" fill="url(#predictiveGrad)" stroke="#2980B9" stroke-width="2" rx="10"/>
+  <text x="210" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    🌤️ 예측 모델
+  </text>
+  <text x="210" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+    머신러닝 기반
+  </text>
+  <text x="210" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+    사전 준비
+  </text>
+  
+  <!-- Predictive Features -->
+  <text x="70" y="235" font-family="Arial, sans-serif" font-size="12" fill="#3498DB" font-weight="bold">
+    특징:
+  </text>
+  <text x="70" y="250" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 과거 패턴 학습
+  </text>
+  <text x="70" y="265" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 미래 부하 예측
+  </text>
+  
+  <!-- Dynamic Scaling Section -->
+  <rect x="430" y="80" width="320" height="200" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="590" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    동적 스케일링 (우산)
+  </text>
+  
+  <!-- Umbrella Icon -->
+  <rect x="530" y="130" width="120" height="80" fill="url(#dynamicGrad)" stroke="#C0392B" stroke-width="2" rx="10"/>
+  <text x="590" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    ☂️ 반응 모델
+  </text>
+  <text x="590" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+    실시간 모니터링
+  </text>
+  <text x="590" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+    즉시 대응
+  </text>
+  
+  <!-- Dynamic Features -->
+  <text x="450" y="235" font-family="Arial, sans-serif" font-size="12" fill="#E74C3C" font-weight="bold">
+    특징:
+  </text>
+  <text x="450" y="250" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 현재 지표 기반
+  </text>
+  <text x="450" y="265" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 임계값 도달 시 실행
+  </text>
+  
+  <!-- Timeline Comparison -->
+  <rect x="50" y="300" width="700" height="180" fill="white" stroke="#BDC3C7" stroke-width="2" rx="10"/>
+  <text x="400" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    시간대별 동작 비교
+  </text>
+  
+  <!-- Timeline -->
+  <line x1="80" y1="450" x2="720" y2="450" stroke="#7F8C8D" stroke-width="2"/>
+  
+  <!-- Time markers -->
+  <text x="150" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    08:00
+  </text>
+  <text x="300" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    12:00
+  </text>
+  <text x="450" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    16:00
+  </text>
+  <text x="600" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    20:00
+  </text>
+  
+  <!-- Load curve -->
+  <path d="M 80 430 Q 200 420 300 380 Q 400 360 500 370 Q 600 380 720 420" stroke="#F39C12" stroke-width="3" fill="none"/>
+  <text x="400" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#F39C12" font-weight="bold">
+    실제 부하
+  </text>
+  
+  <!-- Predictive scaling -->
+  <path d="M 80 430 Q 180 425 280 385 Q 380 365 480 375 Q 580 385 720 425" stroke="#3498DB" stroke-width="3" fill="none" stroke-dasharray="5,5"/>
+  <text x="200" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498DB" font-weight="bold">
+    예측적 스케일링
+  </text>
+  
+  <!-- Dynamic scaling -->
+  <path d="M 80 430 L 280 430 L 300 390 Q 400 370 500 380 L 520 430 L 720 430" stroke="#E74C3C" stroke-width="3" fill="none"/>
+  <text x="500" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#E74C3C" font-weight="bold">
+    동적 스케일링
+  </text>
+  
+  <!-- Comparison Table -->
+  <rect x="50" y="500" width="700" height="80" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1" rx="5"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    비교 요약
+  </text>
+  
+  <!-- Table Headers -->
+  <text x="150" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2C3E50">
+    특성
+  </text>
+  <text x="350" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498DB">
+    예측적 스케일링
+  </text>
+  <text x="550" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#E74C3C">
+    동적 스케일링
+  </text>
+  
+  <!-- Table Content -->
+  <text x="80" y="560" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">반응 시간</text>
+  <text x="350" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3498DB">사전 준비 (빠름)</text>
+  <text x="550" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#E74C3C">사후 대응 (느림)</text>
+  
+  <text x="80" y="575" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">정확도</text>
+  <text x="350" y="575" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3498DB">예측 오차 가능</text>
+  <text x="550" y="575" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#E74C3C">실제 부하 기반</text>
+  
+  <!-- Best Practice Box -->
+  <rect x="650" y="540" width="90" height="35" fill="url(#targetGrad)" stroke="#229954" stroke-width="2" rx="5"/>
+  <text x="695" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    권장사항
+  </text>
+  <text x="695" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    두 방식 조합
+  </text>
+</svg>

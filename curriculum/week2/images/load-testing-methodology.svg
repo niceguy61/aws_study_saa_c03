@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="phaseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498DB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980B9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="testGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E74C3C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C0392B;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="metricGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#27AE60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    부하 테스트 방법론 = 건물 내진 설계
+  </text>
+  
+  <!-- Testing Phases -->
+  <text x="400" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    부하 테스트 단계별 접근법
+  </text>
+  
+  <!-- Phase 1: Baseline -->
+  <rect x="50" y="100" width="140" height="100" fill="#EBF5FB" stroke="#3498DB" stroke-width="2" rx="10"/>
+  <text x="120" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    1. 기준선 테스트
+  </text>
+  <text x="120" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    (Baseline)
+  </text>
+  <text x="70" y="165" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    • 정상 부하
+  </text>
+  <text x="70" y="180" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    • 성능 기준 설정
+  </text>
+  
+  <!-- Phase 2: Load Test -->
+  <rect x="210" y="100" width="140" height="100" fill="#FEF9E7" stroke="#F39C12" stroke-width="2" rx="10"/>
+  <text x="280" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    2. 부하 테스트
+  </text>
+  <text x="280" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    (Load Test)
+  </text>
+  <text x="230" y="165" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    • 예상 최대 부하
+  </text>
+  <text x="230" y="180" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    • SLA 검증
+  </text>
+  
+  <!-- Phase 3: Stress Test -->
+  <rect x="370" y="100" width="140" height="100" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="440" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    3. 스트레스 테스트
+  </text>
+  <text x="440" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    (Stress Test)
+  </text>
+  <text x="390" y="165" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    • 한계점 탐색
+  </text>
+  <text x="390" y="180" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    • 장애점 발견
+  </text>
+  
+  <!-- Phase 4: Spike Test -->
+  <rect x="530" y="100" width="140" height="100" fill="#F4ECF7" stroke="#9B59B6" stroke-width="2" rx="10"/>
+  <text x="600" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    4. 스파이크 테스트
+  </text>
+  <text x="600" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    (Spike Test)
+  </text>
+  <text x="550" y="165" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    • 급격한 부하 증가
+  </text>
+  <text x="550" y="180" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    • 탄력성 검증
+  </text>
+  
+  <!-- Load Pattern Graph -->
+  <rect x="50" y="230" width="700" height="200" fill="white" stroke="#BDC3C7" stroke-width="2" rx="10"/>
+  <text x="400" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    부하 패턴 시각화
+  </text>
+  
+  <!-- Graph Axes -->
+  <line x1="80" y1="400" x2="720" y2="400" stroke="#7F8C8D" stroke-width="2"/>
+  <line x1="80" y1="280" x2="80" y2="400" stroke="#7F8C8D" stroke-width="2"/>
+  
+  <!-- Y-axis labels -->
+  <text x="70" y="285" text-anchor="end" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    높음
+  </text>
+  <text x="70" y="340" text-anchor="end" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    부하
+  </text>
+  <text x="70" y="395" text-anchor="end" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    낮음
+  </text>
+  
+  <!-- X-axis labels -->
+  <text x="150" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    기준선
+  </text>
+  <text x="300" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    부하
+  </text>
+  <text x="450" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    스트레스
+  </text>
+  <text x="600" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    스파이크
+  </text>
+  
+  <!-- Load Curves -->
+  <!-- Baseline -->
+  <path d="M 80 380 L 220 380" stroke="#3498DB" stroke-width="4" fill="none"/>
+  
+  <!-- Load Test -->
+  <path d="M 220 380 L 240 350 L 360 350 L 380 380" stroke="#F39C12" stroke-width="4" fill="none"/>
+  
+  <!-- Stress Test -->
+  <path d="M 380 380 L 400 320 L 500 320 L 520 380" stroke="#E74C3C" stroke-width="4" fill="none"/>
+  
+  <!-- Spike Test -->
+  <path d="M 520 380 L 580 290 L 620 290 L 680 380" stroke="#9B59B6" stroke-width="4" fill="none"/>
+  
+  <!-- Testing Tools and Metrics -->
+  <rect x="50" y="450" width="340" height="130" fill="#E8F6F3" stroke="#27AE60" stroke-width="2" rx="10"/>
+  <text x="220" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    테스트 도구 및 지표
+  </text>
+  
+  <text x="70" y="495" font-family="Arial, sans-serif" font-size="12" fill="#27AE60" font-weight="bold">
+    주요 도구:
+  </text>
+  <text x="70" y="510" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • Apache Bench (ab): 간단한 HTTP 부하 테스트
+  </text>
+  <text x="70" y="525" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • JMeter: GUI 기반 종합 테스트 도구
+  </text>
+  <text x="70" y="540" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • Artillery: 현대적 Node.js 기반 도구
+  </text>
+  <text x="70" y="555" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • Gatling: 고성능 Scala 기반 도구
+  </text>
+  
+  <!-- Key Metrics -->
+  <rect x="410" y="450" width="340" height="130" fill="#FDF2E9" stroke="#E67E22" stroke-width="2" rx="10"/>
+  <text x="580" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    핵심 성능 지표
+  </text>
+  
+  <text x="430" y="495" font-family="Arial, sans-serif" font-size="12" fill="#E67E22" font-weight="bold">
+    측정 항목:
+  </text>
+  <text x="430" y="510" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 응답 시간 (Response Time): 평균, 95%, 99%
+  </text>
+  <text x="430" y="525" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 처리량 (Throughput): 초당 요청 수 (RPS)
+  </text>
+  <text x="430" y="540" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 에러율 (Error Rate): 실패한 요청 비율
+  </text>
+  <text x="430" y="555" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 리소스 사용률: CPU, 메모리, 네트워크
+  </text>
+  
+  <!-- Arrow indicators -->
+  <path d="M 190 150 L 210 150" stroke="#7F8C8D" stroke-width="2" fill="none" marker-end="url(#arrowGray)"/>
+  <path d="M 350 150 L 370 150" stroke="#7F8C8D" stroke-width="2" fill="none" marker-end="url(#arrowGray)"/>
+  <path d="M 510 150 L 530 150" stroke="#7F8C8D" stroke-width="2" fill="none" marker-end="url(#arrowGray)"/>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#7F8C8D"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="redisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#DC382D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B71C1C;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="memcachedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#388E3C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    Redis vs Memcached = 메모장 vs 화이트보드
+  </text>
+  
+  <!-- Redis Section -->
+  <rect x="50" y="80" width="320" height="280" fill="#FFEBEE" stroke="#DC382D" stroke-width="2" rx="10"/>
+  <text x="210" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    Redis (메모장)
+  </text>
+  <text x="210" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    다기능 노트북
+  </text>
+  
+  <!-- Redis Icon -->
+  <rect x="150" y="150" width="120" height="80" fill="url(#redisGrad)" stroke="#B71C1C" stroke-width="2" rx="10"/>
+  <text x="210" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    Redis
+  </text>
+  <text x="210" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    In-Memory
+  </text>
+  <text x="210" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    Data Store
+  </text>
+  
+  <!-- Redis Features -->
+  <text x="70" y="255" font-family="Arial, sans-serif" font-size="12" fill="#DC382D" font-weight="bold">
+    ✓ 특징:
+  </text>
+  <text x="70" y="275" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 다양한 데이터 구조 (String, Hash, List, Set)
+  </text>
+  <text x="70" y="290" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 영속성 지원 (RDB, AOF)
+  </text>
+  <text x="70" y="305" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 복제 및 클러스터링
+  </text>
+  <text x="70" y="320" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • Pub/Sub 메시징
+  </text>
+  <text x="70" y="335" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • Lua 스크립팅
+  </text>
+  
+  <!-- Memcached Section -->
+  <rect x="430" y="80" width="320" height="280" fill="#E8F5E8" stroke="#4CAF50" stroke-width="2" rx="10"/>
+  <text x="590" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    Memcached (화이트보드)
+  </text>
+  <text x="590" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7F8C8D">
+    단순하고 빠른 칠판
+  </text>
+  
+  <!-- Memcached Icon -->
+  <rect x="530" y="150" width="120" height="80" fill="url(#memcachedGrad)" stroke="#388E3C" stroke-width="2" rx="10"/>
+  <text x="590" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    Memcached
+  </text>
+  <text x="590" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    Distributed
+  </text>
+  <text x="590" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    Cache
+  </text>
+  
+  <!-- Memcached Features -->
+  <text x="450" y="255" font-family="Arial, sans-serif" font-size="12" fill="#4CAF50" font-weight="bold">
+    ✓ 특징:
+  </text>
+  <text x="450" y="275" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 단순한 키-값 저장소
+  </text>
+  <text x="450" y="290" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 멀티스레드 아키텍처
+  </text>
+  <text x="450" y="305" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 낮은 메모리 오버헤드
+  </text>
+  <text x="450" y="320" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • 수평적 확장 용이
+  </text>
+  <text x="450" y="335" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    • LRU 자동 만료
+  </text>
+  
+  <!-- Use Cases -->
+  <rect x="50" y="380" width="700" height="180" fill="white" stroke="#BDC3C7" stroke-width="2" rx="10"/>
+  <text x="400" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    사용 사례 비교
+  </text>
+  
+  <!-- Redis Use Cases -->
+  <text x="80" y="430" font-family="Arial, sans-serif" font-size="14" fill="#DC382D" font-weight="bold">
+    Redis 적합한 경우:
+  </text>
+  <text x="80" y="450" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 세션 스토어 (복잡한 세션 데이터)
+  </text>
+  <text x="80" y="465" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 실시간 리더보드 (Sorted Set 활용)
+  </text>
+  <text x="80" y="480" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 채팅 시스템 (Pub/Sub 메시징)
+  </text>
+  <text x="80" y="495" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 큐 시스템 (List 데이터 구조)
+  </text>
+  <text x="80" y="510" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 지리공간 데이터 (GEO 명령어)
+  </text>
+  <text x="80" y="525" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 데이터 영속성이 필요한 경우
+  </text>
+  
+  <!-- Memcached Use Cases -->
+  <text x="420" y="430" font-family="Arial, sans-serif" font-size="14" fill="#4CAF50" font-weight="bold">
+    Memcached 적합한 경우:
+  </text>
+  <text x="420" y="450" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 단순한 캐싱 (데이터베이스 쿼리 결과)
+  </text>
+  <text x="420" y="465" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 웹 페이지 캐싱 (HTML 조각)
+  </text>
+  <text x="420" y="480" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • API 응답 캐싱
+  </text>
+  <text x="420" y="495" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 대용량 단순 데이터 캐싱
+  </text>
+  <text x="420" y="510" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 멀티스레드 성능이 중요한 경우
+  </text>
+  <text x="420" y="525" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 메모리 효율성이 중요한 경우
+  </text>
+  
+  <!-- Performance Comparison -->
+  <rect x="50" y="570" width="700" height="25" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1" rx="5"/>
+  <text x="400" y="587" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2C3E50">
+    성능: Redis (단일 스레드, 복잡한 연산) vs Memcached (멀티 스레드, 단순한 연산)
+  </text>
+</svg>

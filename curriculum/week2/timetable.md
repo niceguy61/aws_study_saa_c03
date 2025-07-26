@@ -5,6 +5,40 @@
 - **주요 도메인**: 복원력 아키텍처 (26%) + 고성능 아키텍처 (24%) = 50%
 - **실습 특징**: 성능 측정 및 부하 테스트 포함
 
+## 📚 주간 교재 목록
+
+### Day 1: EC2 & Auto Scaling
+- [EC2 인스턴스 최적화](day1/01-ec2-instance-optimization.md)
+- [EC2 스토리지 최적화](day1/02-ec2-storage-optimization.md)
+- [Auto Scaling 기초](day1/03-auto-scaling-basics.md)
+- [Auto Scaling 고급](day1/04-auto-scaling-advanced.md)
+- [부하 테스트](day1/05-load-testing.md)
+- [일일 정리](day1/06-daily-summary.md)
+
+### Day 2: 서버리스 & 컨테이너
+- [Lambda 서버리스 컴퓨팅](day2/01-lambda-serverless-computing.md)
+- [Lambda 성능 최적화](day2/02-lambda-performance-optimization.md)
+- [컨테이너 기초 ECS](day2/03-container-basics-ecs.md)
+- [Fargate vs EC2 Launch Type](day2/04-fargate-vs-ec2-launch-type.md)
+- [EKS 소개](day2/05-eks-introduction.md)
+
+### Day 3: 스토리지 최적화
+- [S3 성능 최적화](day3/01-s3-performance-optimization.md)
+- [S3 고급 기능](day3/02-s3-advanced-features.md)
+- [EBS 성능 튜닝](day3/03-ebs-performance-tuning.md)
+- [EFS 및 FSx](day3/04-efs-and-fsx.md)
+- [하이브리드 스토리지](day3/05-hybrid-storage.md)
+
+### Day 4: 데이터베이스 성능
+- [RDS 성능 최적화](day4/01-rds-performance-optimization.md)
+- [RDS 고가용성](day4/02-rds-high-availability.md)
+- [DynamoDB 성능 설계](day4/03-dynamodb-performance-design.md)
+- [DynamoDB 고급 기능](day4/04-dynamodb-advanced-features.md)
+- [ElastiCache 캐싱 전략](day4/05-elasticache-caching-strategies.md)
+
+### Day 5: 네트워크 & 로드 밸런싱
+- [로드 밸런서 최적화](day5/01-load-balancer-optimization.md)
+
 ---
 
 ## 📚 Day 1: EC2 & Auto Scaling
@@ -13,6 +47,7 @@
 - **강의**: 인스턴스 패밀리 및 유형 선택 (레스토랑 메뉴판)
 - **실습**: 다양한 인스턴스 유형 성능 비교
 - **실습**: 배치 그룹 설정 (클러스터, 파티션, 스프레드)
+- **📖 교재**: [EC2 인스턴스 최적화](day1/01-ec2-instance-optimization.md)
 
 ### 🕘 10:30 - 10:45 | 휴식
 
@@ -20,6 +55,7 @@
 - **강의**: EBS 볼륨 유형별 특성 (SSD vs HDD)
 - **실습**: EBS 최적화 인스턴스 구성
 - **실습**: 인스턴스 스토어 vs EBS 성능 테스트
+- **📖 교재**: [EC2 스토리지 최적화](day1/02-ec2-storage-optimization.md)
 
 ### 🕘 12:00 - 13:00 | 점심시간
 
@@ -27,6 +63,7 @@
 - **강의**: Auto Scaling 개념 (엘리베이터 운영 시스템)
 - **실습**: Auto Scaling Group 생성 및 정책 설정
 - **실습**: CloudWatch 메트릭 기반 스케일링
+- **📖 교재**: [Auto Scaling 기초](day1/03-auto-scaling-basics.md)
 
 ### 🕘 14:30 - 14:45 | 휴식
 
@@ -34,6 +71,7 @@
 - **강의**: 예측적 스케일링 vs 동적 스케일링
 - **실습**: 다중 메트릭 기반 스케일링 정책
 - **실습**: 스케일링 쿨다운 및 워밍업 설정
+- **📖 교재**: [Auto Scaling 고급](day1/04-auto-scaling-advanced.md)
 
 ### 🕘 16:00 - 16:15 | 휴식
 
@@ -41,10 +79,12 @@
 - **강의**: 성능 테스트 방법론
 - **실습**: Apache Bench를 활용한 부하 테스트
 - **실습**: Auto Scaling 동작 확인
+- **📖 교재**: [부하 테스트](day1/05-load-testing.md)
 
 ### 🕘 17:30 - 18:00 | 일일 정리 & Q&A
 - **퀴즈**: EC2 및 Auto Scaling 개념 확인 (15문항)
 - **과제**: 트래픽 패턴별 스케일링 전략 설계
+- **📖 교재**: [일일 정리](day1/06-daily-summary.md)
 
 ---
 
@@ -54,6 +94,7 @@
 - **강의**: 서버리스 개념 (택시 vs 자가용)
 - **실습**: Lambda 함수 생성 및 트리거 설정
 - **실습**: API Gateway + Lambda 연동
+- **📖 교재**: [Lambda 서버리스 컴퓨팅](day2/01-lambda-serverless-computing.md)
 
 ### 🕘 10:30 - 10:45 | 휴식
 
@@ -61,6 +102,7 @@
 - **강의**: 콜드 스타트 vs 웜 스타트 (커피머신 예열)
 - **실습**: 메모리 할당에 따른 성능 변화 측정
 - **실습**: Lambda Layer 활용
+- **📖 교재**: [Lambda 성능 최적화](day2/02-lambda-performance-optimization.md)
 
 ### 🕘 12:00 - 13:00 | 점심시간
 
@@ -68,6 +110,7 @@
 - **강의**: 컨테이너 개념 (배송 컨테이너)
 - **실습**: Docker 이미지 생성 및 ECR 업로드
 - **실습**: ECS 클러스터 및 서비스 구성
+- **📖 교재**: [컨테이너 기초 ECS](day2/03-container-basics-ecs.md)
 
 ### 🕘 14:30 - 14:45 | 휴식
 
@@ -75,6 +118,7 @@
 - **강의**: 관리형 vs 자체 관리 컨테이너 (호텔 vs 펜션)
 - **실습**: Fargate 서비스 배포
 - **실습**: 비용 및 성능 비교
+- **📖 교재**: [Fargate vs EC2 Launch Type](day2/04-fargate-vs-ec2-launch-type.md)
 
 ### 🕘 16:00 - 16:15 | 휴식
 
@@ -82,10 +126,12 @@
 - **강의**: Kubernetes 기본 개념
 - **실습**: EKS 클러스터 생성 (간단한 예제)
 - **사례**: 언제 ECS vs EKS를 선택할까?
+- **📖 교재**: [EKS 소개](day2/05-eks-introduction.md)
 
 ### 🕘 17:30 - 18:00 | 일일 정리 & Q&A
 - **퀴즈**: 서버리스 및 컨테이너 개념 확인 (15문항)
 - **과제**: 마이크로서비스 아키텍처 설계
+- **📖 교재**: [일일 정리](day2/06-daily-summary.md) *(예정)*
 
 ---
 
@@ -95,6 +141,7 @@
 - **강의**: S3 스토리지 클래스 (옷장 정리)
 - **실습**: 멀티파트 업로드 구현
 - **실습**: Transfer Acceleration 설정
+- **📖 교재**: [S3 성능 최적화](day3/01-s3-performance-optimization.md)
 
 ### 🕘 10:30 - 10:45 | 휴식
 
@@ -102,6 +149,7 @@
 - **강의**: S3 수명 주기 정책 (자동 정리 시스템)
 - **실습**: Intelligent Tiering 설정
 - **실습**: Cross-Region Replication 구성
+- **📖 교재**: [S3 고급 기능](day3/02-s3-advanced-features.md)
 
 ### 🕘 12:00 - 13:00 | 점심시간
 
@@ -109,6 +157,7 @@
 - **강의**: IOPS vs 처리량 (고속도로 차선)
 - **실습**: gp3 볼륨 성능 조정
 - **실습**: EBS 스냅샷 최적화
+- **📖 교재**: [EBS 성능 튜닝](day3/03-ebs-performance-tuning.md)
 
 ### 🕘 14:30 - 14:45 | 휴식
 
@@ -116,6 +165,7 @@
 - **강의**: 공유 파일 시스템 (공용 사물함)
 - **실습**: EFS 성능 모드 비교
 - **실습**: FSx for Lustre 구성
+- **📖 교재**: [EFS 및 FSx](day3/04-efs-and-fsx.md)
 
 ### 🕘 16:00 - 16:15 | 휴식
 
@@ -123,10 +173,12 @@
 - **강의**: Storage Gateway 유형별 특성
 - **실습**: File Gateway 구성
 - **사례**: 온프레미스 연동 시나리오
+- **📖 교재**: [하이브리드 스토리지](day3/05-hybrid-storage.md)
 
 ### 🕘 17:30 - 18:00 | 일일 정리 & Q&A
 - **퀴즈**: 스토리지 최적화 개념 확인 (15문항)
 - **과제**: 데이터 수명주기별 스토리지 전략
+- **📖 교재**: [일일 정리](day3/06-daily-summary.md) *(예정)*
 
 ---
 
@@ -136,6 +188,7 @@
 - **강의**: 관계형 DB 성능 요소 (도서관 검색 시스템)
 - **실습**: RDS 인스턴스 클래스 선택 및 튜닝
 - **실습**: Performance Insights 활용
+- **📖 교재**: [RDS 성능 최적화](day4/01-rds-performance-optimization.md)
 
 ### 🕘 10:30 - 10:45 | 휴식
 
@@ -143,6 +196,7 @@
 - **강의**: Multi-AZ vs 읽기 복제본 (백업 시스템)
 - **실습**: 읽기 복제본 생성 및 부하 분산
 - **실습**: 자동 장애 조치 테스트
+- **📖 교재**: [RDS 고가용성](day4/02-rds-high-availability.md)
 
 ### 🕘 12:00 - 13:00 | 점심시간
 
@@ -150,6 +204,7 @@
 - **강의**: NoSQL 파티션 키 설계 (우편번호 시스템)
 - **실습**: DynamoDB 테이블 생성 및 GSI 설정
 - **실습**: Auto Scaling 구성
+- **📖 교재**: [DynamoDB 성능 설계](day4/03-dynamodb-performance-design.md)
 
 ### 🕘 14:30 - 14:45 | 휴식
 
@@ -157,6 +212,7 @@
 - **강의**: DynamoDB Streams 및 Global Tables
 - **실습**: DAX 캐시 구성
 - **실습**: 트랜잭션 처리
+- **📖 교재**: [DynamoDB 고급 기능](day4/04-dynamodb-advanced-features.md)
 
 ### 🕘 16:00 - 16:15 | 휴식
 
@@ -164,10 +220,12 @@
 - **강의**: Redis vs Memcached (메모장 vs 화이트보드)
 - **실습**: ElastiCache 클러스터 구성
 - **실습**: 애플리케이션 캐싱 패턴 구현
+- **📖 교재**: [ElastiCache 캐싱 전략](day4/05-elasticache-caching-strategies.md)
 
 ### 🕘 17:30 - 18:00 | 일일 정리 & Q&A
 - **퀴즈**: 데이터베이스 성능 개념 확인 (15문항)
 - **과제**: 읽기 집약적 애플리케이션 DB 설계
+- **📖 교재**: [일일 정리](day4/06-daily-summary.md) *(예정)*
 
 ---
 
@@ -177,26 +235,29 @@
 - **강의**: ALB vs NLB vs GLB (교통 정리 시스템)
 - **실습**: Application Load Balancer 고급 라우팅
 - **실습**: 타겟 그룹 헬스 체크 최적화
+- **📖 교재**: [로드 밸런서 최적화](day5/01-load-balancer-optimization.md)
 
 ### 🕘 10:30 - 10:45 | 휴식
 
-### 🕘 10:45 - 12:00 | CloudFront CDN
-- **강의**: 글로벌 콘텐츠 배포 (피자 배달 네트워크)
-- **실습**: CloudFront 배포 생성 및 최적화
-- **실습**: 캐시 정책 및 오리진 설정
+### 🕘 10:45 - 12:00 | 로드 밸런서 고급 기능
+- **강의**: 타겟 그룹 헬스 체크 최적화
+- **실습**: 가중치 기반 라우팅 및 A/B 테스트
+- **실습**: 고정 세션 및 슬로우 스타트 구성
+- **📖 교재**: [로드 밸런서 최적화](day5/01-load-balancer-optimization.md) *(계속)*
 
 ### 🕘 12:00 - 13:00 | 점심시간
 
-### 🕘 13:00 - 14:30 | Global Accelerator
-- **강의**: 네트워크 가속화 원리 (고속도로 vs 일반도로)
-- **실습**: Global Accelerator 구성
-- **실습**: CloudFront vs Global Accelerator 비교
+### 🕘 13:00 - 14:30 | 네트워크 성능 최적화
+- **강의**: CloudFront vs Global Accelerator 비교
+- **실습**: 지연 시간 측정 및 최적화
+- **사례**: 글로벌 서비스 네트워크 전략
+- **📖 교재**: [로드 밸런서 최적화](day5/01-load-balancer-optimization.md) *(고급 내용)*
 
 ### 🕘 14:30 - 14:45 | 휴식
 
 ### 🕘 14:45 - 16:00 | 주간 과제 설명 및 시작
-- **과제**: "글로벌 미디어 스트리밍 플랫폼 구축"
-- **시나리오**: OTT 서비스 아키텍처 설계
+- **과제**: "고성능 웹 애플리케이션 아키텍처 설계"
+- **시나리오**: 대규모 트래픽 처리 시스템 구축
 - **가이드**: 성능 측정 및 모니터링 방법
 
 ### 🕘 16:00 - 16:15 | 휴식
@@ -204,12 +265,13 @@
 ### 🕘 16:15 - 17:30 | 2주차 종합 정리
 - **복습**: EC2부터 네트워크까지 통합 아키텍처
 - **실습**: 전체 시스템 성능 테스트
-- **토론**: 실제 기업 사례 분석 (Netflix, Airbnb)
+- **토론**: 실제 기업 사례 분석 (Netflix, 배달의민족, 카카오뱅크, 쿠팡)
 
 ### 🕘 17:30 - 18:00 | 주간 평가 & 다음 주 준비
 - **시험**: 2주차 종합 평가 (30문항)
 - **피드백**: 개별 성능 최적화 상담
 - **예고**: 3주차 비용 최적화 내용 소개
+- **📖 교재**: [주간 정리](day5/02-weekly-summary.md) *(예정)*
 
 ---
 

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="streamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498DB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980B9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="globalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E74C3C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C0392B;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="lambdaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F39C12;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E67E22;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    DynamoDB Streams &amp; Global Tables
+  </text>
+  
+  <!-- DynamoDB Streams Section -->
+  <text x="200" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    DynamoDB Streams (실시간 변경 추적)
+  </text>
+  
+  <!-- Main DynamoDB Table -->
+  <rect x="50" y="100" width="150" height="100" fill="url(#streamGrad)" stroke="#2980B9" stroke-width="2" rx="10"/>
+  <text x="125" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    DynamoDB
+  </text>
+  <text x="125" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    Table
+  </text>
+  <text x="125" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    (Primary)
+  </text>
+  
+  <!-- Stream -->
+  <rect x="250" y="120" width="100" height="60" fill="#E8F4FD" stroke="#3498DB" stroke-width="2" rx="5"/>
+  <text x="300" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2C3E50">
+    Stream
+  </text>
+  <text x="300" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    변경 로그
+  </text>
+  
+  <!-- Lambda Functions -->
+  <rect x="400" y="80" width="80" height="50" fill="url(#lambdaGrad)" stroke="#E67E22" stroke-width="2" rx="5"/>
+  <text x="440" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Lambda 1
+  </text>
+  <text x="440" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    알림 처리
+  </text>
+  
+  <rect x="400" y="140" width="80" height="50" fill="url(#lambdaGrad)" stroke="#E67E22" stroke-width="2" rx="5"/>
+  <text x="440" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Lambda 2
+  </text>
+  <text x="440" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    분석 처리
+  </text>
+  
+  <rect x="400" y="200" width="80" height="50" fill="url(#lambdaGrad)" stroke="#E67E22" stroke-width="2" rx="5"/>
+  <text x="440" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Lambda 3
+  </text>
+  <text x="440" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">
+    복제 처리
+  </text>
+  
+  <!-- Stream Arrows -->
+  <path d="M 200 150 L 250 150" stroke="#3498DB" stroke-width="3" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 350 140 L 400 105" stroke="#F39C12" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 350 150 L 400 165" stroke="#F39C12" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 350 160 L 400 225" stroke="#F39C12" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+  
+  <!-- Stream Records -->
+  <text x="300" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    • INSERT
+  </text>
+  <text x="300" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    • MODIFY
+  </text>
+  <text x="300" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    • REMOVE
+  </text>
+  
+  <!-- Global Tables Section -->
+  <text x="600" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    Global Tables (다중 리전 복제)
+  </text>
+  
+  <!-- Region 1 -->
+  <rect x="520" y="100" width="120" height="80" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="580" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2C3E50">
+    US-East-1
+  </text>
+  <rect x="540" y="135" width="80" height="35" fill="url(#globalGrad)" stroke="#C0392B" stroke-width="1" rx="3"/>
+  <text x="580" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Table A
+  </text>
+  
+  <!-- Region 2 -->
+  <rect x="660" y="100" width="120" height="80" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="720" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2C3E50">
+    EU-West-1
+  </text>
+  <rect x="680" y="135" width="80" height="35" fill="url(#globalGrad)" stroke="#C0392B" stroke-width="1" rx="3"/>
+  <text x="720" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Table B
+  </text>
+  
+  <!-- Region 3 -->
+  <rect x="590" y="200" width="120" height="80" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="650" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2C3E50">
+    AP-South-1
+  </text>
+  <rect x="610" y="235" width="80" height="35" fill="url(#globalGrad)" stroke="#C0392B" stroke-width="1" rx="3"/>
+  <text x="650" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">
+    Table C
+  </text>
+  
+  <!-- Bidirectional Arrows -->
+  <path d="M 640 140 L 660 140" stroke="#E74C3C" stroke-width="3" fill="none" marker-end="url(#arrowRed)"/>
+  <path d="M 660 160 L 640 160" stroke="#E74C3C" stroke-width="3" fill="none" marker-end="url(#arrowRed)"/>
+  
+  <path d="M 580 180 L 650 200" stroke="#E74C3C" stroke-width="3" fill="none" marker-end="url(#arrowRed)"/>
+  <path d="M 650 220 L 580 200" stroke="#E74C3C" stroke-width="3" fill="none" marker-end="url(#arrowRed)"/>
+  
+  <path d="M 720 180 L 650 200" stroke="#E74C3C" stroke-width="3" fill="none" marker-end="url(#arrowRed)"/>
+  <path d="M 650 220 L 720 200" stroke="#E74C3C" stroke-width="3" fill="none" marker-end="url(#arrowRed)"/>
+  
+  <!-- Use Cases -->
+  <rect x="50" y="320" width="700" height="240" fill="white" stroke="#BDC3C7" stroke-width="2" rx="10"/>
+  <text x="400" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    사용 사례 및 특징
+  </text>
+  
+  <!-- Streams Use Cases -->
+  <text x="80" y="370" font-family="Arial, sans-serif" font-size="14" fill="#3498DB" font-weight="bold">
+    DynamoDB Streams 사용 사례:
+  </text>
+  <text x="80" y="390" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 실시간 분석: 사용자 행동 패턴 분석
+  </text>
+  <text x="80" y="405" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 알림 시스템: 데이터 변경 시 즉시 알림 발송
+  </text>
+  <text x="80" y="420" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 데이터 복제: 다른 데이터베이스로 실시간 복제
+  </text>
+  <text x="80" y="435" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 감사 로그: 모든 변경 사항 추적 및 기록
+  </text>
+  <text x="80" y="450" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 검색 인덱스: ElasticSearch 인덱스 실시간 업데이트
+  </text>
+  
+  <!-- Global Tables Use Cases -->
+  <text x="420" y="370" font-family="Arial, sans-serif" font-size="14" fill="#E74C3C" font-weight="bold">
+    Global Tables 사용 사례:
+  </text>
+  <text x="420" y="390" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 글로벌 애플리케이션: 전 세계 사용자 대상 서비스
+  </text>
+  <text x="420" y="405" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 재해 복구: 리전 장애 시 자동 페일오버
+  </text>
+  <text x="420" y="420" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 지연 시간 최적화: 사용자와 가까운 리전에서 서비스
+  </text>
+  <text x="420" y="435" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 규정 준수: 데이터 주권 요구사항 충족
+  </text>
+  <text x="420" y="450" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 읽기 성능 향상: 지역별 읽기 부하 분산
+  </text>
+  
+  <!-- Key Features -->
+  <text x="80" y="480" font-family="Arial, sans-serif" font-size="14" fill="#27AE60" font-weight="bold">
+    주요 특징:
+  </text>
+  <text x="80" y="500" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • Streams: 24시간 보존, 순서 보장, 중복 제거
+  </text>
+  <text x="80" y="515" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • Global Tables: 최종 일관성, 자동 충돌 해결
+  </text>
+  <text x="80" y="530" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 통합: Streams + Global Tables 함께 사용 가능
+  </text>
+  <text x="80" y="545" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    • 비용: 추가 비용 없음 (읽기/쓰기 용량 단위만 소비)
+  </text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#3498DB"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#F39C12"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#E74C3C"/>
+    </marker>
+  </defs>
+</svg>
