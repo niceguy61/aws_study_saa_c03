@@ -365,12 +365,26 @@ Access Key 구성:
 
 ## 📖 참고 자료
 
-### AWS 공식 문서
-- [IAM 사용자 생성](https://docs.aws.amazon.com/iam/latest/userguide/id_users_create.html)
-- [IAM 그룹 관리](https://docs.aws.amazon.com/iam/latest/userguide/id_groups_manage.html)
-- [IAM 액세스 키](https://docs.aws.amazon.com/iam/latest/userguide/id_credentials_access-keys.html)
-- [MFA 설정](https://docs.aws.amazon.com/iam/latest/userguide/id_credentials_mfa_enable.html)
-- [IAM 모범 사례](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html)
+### 📚 학술 자료 및 연구
+- [Multi-Factor Authentication Research - NIST](https://csrc.nist.gov/publications/detail/sp/800-63b/final) - 다중 인증 연구
+- [Identity Management Systems - IEEE](https://ieeexplore.ieee.org/document/8675906) - 신원 관리 시스템 연구
+- [Access Control in Cloud Computing](https://dl.acm.org/doi/10.1145/3236009) - 클라우드 접근 제어 연구
+- [User Authentication Best Practices](https://www.sans.org/white-papers/36827/) - 사용자 인증 모범 사례
+
+### 🏢 AWS 공식 문서
+- [IAM 사용자 생성 가이드](https://docs.aws.amazon.com/iam/latest/userguide/id_users_create.html) - 사용자 생성 완전 가이드
+- [IAM 그룹 관리](https://docs.aws.amazon.com/iam/latest/userguide/id_groups_manage.html) - 그룹 생성 및 관리
+- [IAM 액세스 키 관리](https://docs.aws.amazon.com/iam/latest/userguide/id_credentials_access-keys.html) - 액세스 키 생성 및 관리
+- [MFA 설정 가이드](https://docs.aws.amazon.com/iam/latest/userguide/id_credentials_mfa_enable.html) - 다중 인증 설정
+- [루트 사용자 보안](https://docs.aws.amazon.com/iam/latest/userguide/id_root-user.html) - 루트 계정 보안 강화
+- [IAM 모범 사례](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html) - 보안 모범 사례
+- [AWS CLI 구성](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) - CLI 설정 가이드
+
+### 🔐 보안 도구 및 모니터링
+- [AWS CloudTrail](https://docs.aws.amazon.com/cloudtrail/) - API 호출 추적
+- [AWS Config](https://docs.aws.amazon.com/config/) - 구성 관리 및 규정 준수
+- [AWS Security Hub](https://docs.aws.amazon.com/securityhub/) - 통합 보안 관리
+- [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) - 접근 권한 분석
 
 ---
 

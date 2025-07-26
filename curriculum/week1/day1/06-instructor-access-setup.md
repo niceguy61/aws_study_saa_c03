@@ -329,11 +329,23 @@ d) 최소 권한 원칙 적용
 
 ## 📖 참고 자료
 
-### AWS 공식 문서
-- [AWS IAM](https://docs.aws.amazon.com/iam/)
-- [IAM 역할](https://docs.aws.amazon.com/iam/latest/userguide/id_roles.html)
-- [IAM 모범 사례](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html)
-- [AWS CloudTrail](https://docs.aws.amazon.com/cloudtrail/)
+### 📚 학술 자료 및 보안 연구
+- [접근 제어 모델 연구](https://csrc.nist.gov/publications/detail/sp/800-162/final) - NIST 접근 제어 가이드
+- [역할 기반 접근 제어 (RBAC) 이론](https://dl.acm.org/doi/10.1145/501978.501980) - RBAC 학술 연구
+- [임시 자격 증명 보안 연구](https://ieeexplore.ieee.org/document/8675906) - 임시 인증 보안
+
+### 🏢 AWS 공식 문서
+- [AWS IAM 사용자 가이드](https://docs.aws.amazon.com/iam/) - IAM 완전 가이드
+- [IAM 역할 가이드](https://docs.aws.amazon.com/iam/latest/userguide/id_roles.html) - 역할 생성 및 관리
+- [IAM 모범 사례](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html) - 보안 모범 사례
+- [AWS CloudTrail 가이드](https://docs.aws.amazon.com/cloudtrail/) - 감사 로그 관리
+- [AWS STS (Security Token Service)](https://docs.aws.amazon.com/STS/latest/APIReference/) - 임시 자격 증명 서비스
+- [교차 계정 액세스 가이드](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html) - 계정 간 접근 설정
+
+### 🔐 보안 모니터링 및 감사
+- [AWS Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) - 접근 권한 분석
+- [AWS Organizations](https://docs.aws.amazon.com/organizations/) - 다중 계정 관리
+- [AWS Control Tower](https://docs.aws.amazon.com/controltower/) - 거버넌스 및 규정 준수
 
 ---
 

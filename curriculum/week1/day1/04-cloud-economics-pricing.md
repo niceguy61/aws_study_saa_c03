@@ -441,13 +441,27 @@ Lambda 함수로 자동화:
 
 ## 📖 참고 자료
 
-### AWS 공식 문서
-- [AWS 요금](https://aws.amazon.com/pricing/)
-- [EC2 요금](https://aws.amazon.com/ec2/pricing/)
-- [EC2 예약 인스턴스](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html)
-- [EC2 스팟 인스턴스](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html)
-- [AWS 요금 계산기](https://calculator.aws/)
-- [AWS 비용 관리](https://docs.aws.amazon.com/awsaccountbilling/)
+### 📚 학술 자료 및 경제학 연구
+- [클라우드 경제학 연구 - MIT](https://economics.mit.edu/files/12774) - 클라우드 경제 모델 연구
+- [IT 비용 최적화 이론](https://www.jstor.org/stable/41703503) - IT 비용 관리 이론
+- [규모의 경제 이론](https://www.econlib.org/library/Enc/EconomiesofScale.html) - 경제학 기초 이론
+- [McKinsey Cloud Economics Report](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/cloud-adoption-to-accelerate-it-modernization) - 클라우드 경제성 분석
+
+### 🏢 AWS 공식 문서
+- [AWS 요금 개요](https://aws.amazon.com/pricing/) - 전체 요금 정책
+- [EC2 요금 상세](https://aws.amazon.com/ec2/pricing/) - EC2 요금 구조
+- [EC2 예약 인스턴스 가이드](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html) - 예약 인스턴스 완전 가이드
+- [EC2 스팟 인스턴스 가이드](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html) - 스팟 인스턴스 활용법
+- [AWS 요금 계산기](https://calculator.aws/) - 비용 계산 도구
+- [AWS 비용 관리 가이드](https://docs.aws.amazon.com/awsaccountbilling/) - 비용 관리 완전 가이드
+- [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) - 비용 분석 도구
+- [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) - 예산 관리 도구
+
+### 💰 비용 최적화 리소스
+- [AWS 비용 최적화 백서](https://docs.aws.amazon.com/whitepapers/latest/cost-optimization-pillar/cost-optimization-pillar.pdf) - 비용 최적화 전략
+- [AWS Trusted Advisor](https://aws.amazon.com/support/trusted-advisor/) - 비용 최적화 권장사항
+- [AWS 비용 최적화 모범 사례](https://aws.amazon.com/aws-cost-management/cost-optimization/) - 실무 가이드
+- [FinOps Foundation](https://www.finops.org/) - 클라우드 재무 관리 표준
 
 ---
 

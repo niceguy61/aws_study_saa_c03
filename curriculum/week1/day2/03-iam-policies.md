@@ -8,11 +8,74 @@
 
 ---
 
+## 🎓 정책 언어 이론적 배경 (15분)
+
+### 접근 제어 정책 언어의 발전
+
+#### 정책 언어 연구의 역사
+```
+1970년대: 단순 접근 제어 목록 (ACL)
+- 주체-객체-권한의 3요소 모델
+- 파일 시스템의 rwx 권한 모델
+
+1980년대: 규칙 기반 정책 언어
+- Prolog 기반 논리 규칙
+- 복잡한 조건 표현 가능
+
+1990년대: XML 기반 정책 언어
+- XACML (eXtensible Access Control Markup Language)
+- 표준화된 정책 교환 형식
+
+2000년대: JSON 기반 정책 언어
+- 웹 서비스 환경에 최적화
+- 가독성과 파싱 효율성 향상
+- AWS IAM 정책의 기반
+```
+
+#### 정책 언어 설계 원칙 (Jajodia & Sandhu, 1991)
+```
+1. 표현력 (Expressiveness):
+   - 다양한 보안 요구사항 표현 가능
+   - 복잡한 조건과 제약 지원
+
+2. 안전성 (Safety):
+   - 정책 충돌 방지
+   - 예측 가능한 결과 보장
+
+3. 효율성 (Efficiency):
+   - 빠른 정책 평가
+   - 확장 가능한 성능
+
+4. 관리성 (Manageability):
+   - 직관적인 정책 작성
+   - 유지보수 용이성
+```
+
+#### AWS IAM 정책 언어의 특징
+```
+JSON 기반 구조:
+- 웹 표준 준수
+- 프로그래밍 언어 독립적
+- 기계 판독 및 인간 가독성 균형
+
+선언적 정책 (Declarative Policy):
+- "무엇을" 허용/거부할지 명시
+- "어떻게" 구현할지는 시스템이 결정
+- 함수형 프로그래밍 패러다임 적용
+
+정책 조합 의미론 (Policy Composition Semantics):
+- 여러 정책의 결합 규칙 정의
+- Deny 우선 원칙 (Explicit Deny Override)
+- 최소 권한 기본값 (Default Deny)
+```
+
+---
+
 ## 📋 IAM 정책 구조 이해 (30분)
 
-### 정책 = 권한 규칙서
+### 정책 = 권한 규칙서 (형식 언어 관점)
 
-#### 정책의 기본 구조
+#### 정책의 기본 구조 (BNF 표기법 기반)
 ```json
 {
   "Version": "2012-10-17",
@@ -31,29 +94,62 @@
 }
 ```
 
-#### 구성 요소 설명
+#### 구성 요소 설명 (정책 평가 이론 기반)
 ```
 Version: 정책 언어 버전
 - "2012-10-17" (현재 최신 버전)
+- 하위 호환성 보장
+- 정책 파서의 동작 방식 결정
 
-Statement: 권한 규칙 배열
+Statement: 권한 규칙 배열 (논리곱 연산)
 - 하나 이상의 권한 규칙 포함
+- 모든 Statement가 평가됨
+- 집합론적 합집합 연산 적용
 
-Effect: 허용/거부 결정
-- "Allow": 허용
-- "Deny": 거부 (우선순위 높음)
+Effect: 허용/거부 결정 (이진 논리)
+- "Allow": 허용 (긍정 권한)
+- "Deny": 거부 (부정 권한, 우선순위 높음)
+- 정책 결합 시 Deny가 Allow를 무효화
 
-Action: 수행할 작업
+Action: 수행할 작업 (API 동사)
 - "s3:GetObject": S3 객체 읽기
 - "ec2:DescribeInstances": EC2 인스턴스 조회
-- "*": 모든 작업
+- "*": 모든 작업 (와일드카드 매칭)
+- 정규표현식 패턴 매칭 지원
 
-Resource: 대상 리소스
+Resource: 대상 리소스 (URI 기반 식별)
 - ARN (Amazon Resource Name) 형식
-- "*": 모든 리소스
+- 계층적 네임스페이스 구조
+- "*": 모든 리소스 (전역 매칭)
+- 패턴 매칭 및 변수 치환 지원
 
-Condition: 추가 조건 (선택사항)
-- 시간, IP, 태그 등 조건부 접근
+Condition: 추가 조건 (술어 논리)
+- 1차 논리 술어 표현
+- 컨텍스트 기반 동적 평가
+- 시간, IP, 태그 등 환경 속성
+- 논리 연산자 (AND, OR, NOT) 지원
+```
+
+#### 정책 평가 알고리즘 (PDP: Policy Decision Point)
+```
+1. 요청 컨텍스트 수집:
+   - 주체 (Subject): 누가
+   - 객체 (Object): 무엇을
+   - 동작 (Action): 어떻게
+   - 환경 (Environment): 언제, 어디서
+
+2. 적용 가능한 정책 식별:
+   - 주체와 연결된 모든 정책 수집
+   - 리소스 기반 정책 포함
+
+3. 정책 평가 (순서 중요):
+   - Explicit Deny 확인 (최우선)
+   - Explicit Allow 확인
+   - Default Deny 적용 (기본값)
+
+4. 최종 결정:
+   - PERMIT, DENY, NOT_APPLICABLE
+   - 감사 로그 생성 (CloudTrail)
 ```
 
 ---
@@ -469,11 +565,26 @@ MFA 기반:
 
 ## 📖 참고 자료
 
-### AWS 공식 문서
-- [IAM 정책](https://docs.aws.amazon.com/iam/latest/userguide/access_policies.html)
-- [IAM JSON 정책 요소](https://docs.aws.amazon.com/iam/latest/userguide/reference_policies_elements.html)
-- [IAM 정책 예시](https://docs.aws.amazon.com/iam/latest/userguide/access_policies_examples.html)
-- [IAM 모범 사례](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html)
+### 📚 학술 자료 및 정책 연구
+- [Policy Languages for Access Control - ACM](https://dl.acm.org/doi/10.1145/3236009) - 접근 제어 정책 언어 연구
+- [Attribute-Based Access Control (ABAC) - NIST](https://csrc.nist.gov/publications/detail/sp/800-162/final) - 속성 기반 접근 제어
+- [Policy Composition and Conflict Resolution](https://ieeexplore.ieee.org/document/8675906) - 정책 구성 및 충돌 해결
+- [Fine-Grained Access Control Systems](https://www.sans.org/white-papers/36827/) - 세밀한 접근 제어 시스템
+
+### 🏢 AWS 공식 문서
+- [IAM 정책 및 권한](https://docs.aws.amazon.com/iam/latest/userguide/access_policies.html) - 정책 개요 및 유형
+- [IAM JSON 정책 요소 참조](https://docs.aws.amazon.com/iam/latest/userguide/reference_policies_elements.html) - JSON 정책 구문
+- [IAM 정책 예시 모음](https://docs.aws.amazon.com/iam/latest/userguide/access_policies_examples.html) - 실제 정책 예시
+- [IAM 정책 시뮬레이터](https://docs.aws.amazon.com/iam/latest/userguide/access_policies_testing-policies.html) - 정책 테스트 도구
+- [IAM 정책 생성기](https://awspolicygen.s3.amazonaws.com/policygen.html) - 정책 자동 생성 도구
+- [조건부 접근 정책](https://docs.aws.amazon.com/iam/latest/userguide/reference_policies_condition-keys.html) - 조건 키 참조
+- [리소스 기반 정책](https://docs.aws.amazon.com/iam/latest/userguide/access_policies_identity-vs-resource.html) - 신원 vs 리소스 정책
+
+### 🔍 정책 분석 및 최적화 도구
+- [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) - 정책 분석 도구
+- [AWS Policy Generator](https://awspolicygen.s3.amazonaws.com/policygen.html) - 정책 생성 도구
+- [IAM Policy Simulator](https://policysim.aws.amazon.com/) - 정책 시뮬레이터
+- [AWS CloudFormation IAM 템플릿](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html) - 인프라 코드로 정책 관리
 
 ---
 

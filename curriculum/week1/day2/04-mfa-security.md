@@ -8,37 +8,120 @@
 
 ---
 
+## 🎓 다중 인증 이론적 배경 (15분)
+
+### 인증 이론의 발전사
+
+#### 인증 요소 분류 (NIST SP 800-63B 기준)
+```
+1940년대: 단일 요소 인증
+- 비밀번호만 사용
+- 군사 통신 시스템에서 시작
+
+1960년대: 물리적 토큰 도입
+- 자기 카드, 스마트카드
+- 은행 ATM 시스템 발전
+
+1990년대: 생체 인증 기술
+- 지문, 홍채, 음성 인식
+- 바이오메트릭 기술 상용화
+
+2000년대: 다중 인증 표준화
+- RFC 4226 (HOTP), RFC 6238 (TOTP)
+- 시간 기반 일회용 비밀번호 표준
+```
+
+#### 인증 강도 레벨 (NIST AAL: Authenticator Assurance Level)
+```
+AAL1 (단일 요소):
+- 비밀번호만 사용
+- 기본적인 보안 수준
+- 일반적인 웹 서비스
+
+AAL2 (다중 요소):
+- 두 개 이상의 인증 요소
+- 높은 보안 수준 요구
+- 금융, 의료 서비스
+
+AAL3 (하드웨어 기반):
+- 하드웨어 암호화 모듈 사용
+- 최고 보안 수준
+- 정부, 군사 시스템
+```
+
+#### 인증 요소 이론 (Schneier의 3요소 모델)
+```
+Something you know (지식 기반):
+- 비밀번호, PIN, 패스프레이즈
+- 장점: 구현 간단, 비용 저렴
+- 단점: 유출 위험, 추측 가능
+- 엔트로피: 일반적으로 낮음
+
+Something you have (소유 기반):
+- 스마트폰, 하드웨어 토큰, 스마트카드
+- 장점: 물리적 소유 필요
+- 단점: 분실, 도난 위험
+- 시간 동기화: TOTP (Time-based OTP)
+
+Something you are (생체 기반):
+- 지문, 홍채, 얼굴, 음성
+- 장점: 고유성, 복제 어려움
+- 단점: 프라이버시 우려, 변경 불가
+- 오류율: FAR (False Accept Rate), FRR (False Reject Rate)
+```
+
+---
+
 ## 🔐 MFA(다중 인증) 이해 (20분)
 
-### MFA = 이중 잠금 장치
+### MFA = 이중 잠금 장치 (보안 수학적 모델)
 
-#### MFA란?
+#### MFA의 보안 강도 계산
 ```
-정의: 두 개 이상의 인증 요소를 조합한 보안 방법
-비유: 은행 금고 (카드 + 비밀번호 + 지문)
+단일 인증 보안 강도:
+P(침해) = P(비밀번호 유출) ≈ 0.1 (10%)
 
-인증 요소:
-1. 알고 있는 것 (Something you know)
-   - 비밀번호, PIN
+다중 인증 보안 강도:
+P(침해) = P(비밀번호 유출) × P(토큰 탈취) × P(동시 접근)
+P(침해) = 0.1 × 0.01 × 0.001 = 0.000001 (0.0001%)
 
-2. 가지고 있는 것 (Something you have)
-   - 스마트폰, 하드웨어 토큰
-
-3. 자신의 것 (Something you are)
-   - 지문, 얼굴 인식
+보안 강화 효과: 99.9999% 침해 확률 감소
 ```
 
-#### MFA의 보안 효과
+#### TOTP 알고리즘 (RFC 6238)
 ```
-비밀번호만 사용:
-- 비밀번호 유출 시 계정 탈취
-- 무차별 대입 공격 취약
-- 피싱 공격 취약
+TOTP = HOTP(K, T)
+여기서:
+- K: 공유 비밀 키 (Shared Secret)
+- T: 시간 단계 (Time Step) = floor((현재시간 - T0) / X)
+- T0: 시작 시간 (일반적으로 Unix epoch)
+- X: 시간 간격 (일반적으로 30초)
 
-MFA 사용:
-- 비밀번호 + 추가 인증
-- 계정 탈취 확률 99.9% 감소
-- 실시간 인증 코드로 보안 강화
+HMAC-SHA1 해시 함수 사용:
+1. 시간 기반 카운터 생성
+2. HMAC-SHA1(K, T) 계산
+3. 동적 자르기로 6-8자리 숫자 생성
+4. 30초마다 새로운 코드 생성
+```
+
+#### 공격 벡터 및 대응 방안
+```
+일반적인 공격:
+1. 피싱 공격 (Phishing):
+   - 가짜 로그인 페이지로 자격 증명 탈취
+   - 대응: 사용자 교육, 도메인 검증
+
+2. 중간자 공격 (Man-in-the-Middle):
+   - 네트워크 트래픽 가로채기
+   - 대응: HTTPS, 인증서 고정
+
+3. SIM 스와핑 (SIM Swapping):
+   - 전화번호 탈취로 SMS 인증 우회
+   - 대응: 앱 기반 TOTP 사용
+
+4. 소셜 엔지니어링:
+   - 인간 심리 조작으로 정보 획득
+   - 대응: 보안 인식 교육, 검증 절차
 ```
 
 ---
@@ -369,6 +452,36 @@ IAM 사용자:
 - 임시 계정 관리 전략
 - 정기적 권한 검토 프로세스
 - 일일 정리 및 퀴즈
+
+---
+
+## 📖 참고 자료
+
+### 📚 학술 자료 및 보안 연구
+- [NIST SP 800-63B: Authentication Guidelines](https://csrc.nist.gov/publications/detail/sp/800-63b/final) - 인증 가이드라인
+- [Multi-Factor Authentication Security Research](https://www.sans.org/white-papers/36827/) - MFA 보안 연구
+- [Cryptographic Key Management - NIST SP 800-57](https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final) - 암호화 키 관리
+- [Identity and Access Management Research - IEEE](https://ieeexplore.ieee.org/document/8675906) - IAM 연구
+
+### 🏢 AWS 공식 문서
+- [AWS MFA 사용자 가이드](https://docs.aws.amazon.com/iam/latest/userguide/id_credentials_mfa.html) - MFA 완전 가이드
+- [Virtual MFA 디바이스 설정](https://docs.aws.amazon.com/iam/latest/userguide/id_credentials_mfa_enable_virtual.html) - 가상 MFA 설정
+- [하드웨어 MFA 디바이스](https://docs.aws.amazon.com/iam/latest/userguide/id_credentials_mfa_enable_physical.html) - 하드웨어 MFA 설정
+- [액세스 키 관리 모범 사례](https://docs.aws.amazon.com/general/latest/gr/aws-access-keys-best-practices.html) - 키 관리 가이드
+- [AWS CLI 보안 구성](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) - CLI 보안 설정
+- [IAM 보안 모범 사례](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html) - 전체 보안 가이드
+
+### 🔐 보안 모니터링 및 감사
+- [AWS CloudTrail 가이드](https://docs.aws.amazon.com/cloudtrail/) - API 호출 추적
+- [AWS Config 규칙](https://docs.aws.amazon.com/config/latest/developerguide/managed-rules-by-aws-config.html) - 규정 준수 모니터링
+- [AWS Security Hub](https://docs.aws.amazon.com/securityhub/) - 통합 보안 관리
+- [AWS Trusted Advisor](https://docs.aws.amazon.com/support/latest/user/trusted-advisor.html) - 보안 권장사항
+
+### 🛡️ 보안 표준 및 규정
+- [ISO 27001 정보보안 표준](https://www.iso.org/isoiec-27001-information-security.html) - 국제 보안 표준
+- [SOC 2 보안 감사](https://aws.amazon.com/compliance/soc/) - 서비스 조직 통제
+- [PCI DSS 준수](https://aws.amazon.com/compliance/pci-dss-level-1-faqs/) - 결제 보안 표준
+- [GDPR 개인정보보호](https://aws.amazon.com/compliance/gdpr-center/) - 개인정보 보호 규정
 
 ---
 

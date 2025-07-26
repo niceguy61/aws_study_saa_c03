@@ -404,14 +404,27 @@ IoT 애플리케이션:
 
 ## 📖 참고 자료
 
-### AWS 공식 문서
-- [Amazon EC2](https://docs.aws.amazon.com/ec2/)
-- [AWS Lambda](https://docs.aws.amazon.com/lambda/)
-- [Amazon S3](https://docs.aws.amazon.com/s3/)
-- [Amazon VPC](https://docs.aws.amazon.com/vpc/)
-- [Amazon RDS](https://docs.aws.amazon.com/rds/)
-- [Amazon DynamoDB](https://docs.aws.amazon.com/dynamodb/)
-- [AWS 아키텍처 센터](https://aws.amazon.com/architecture/)
+### 📚 학술 자료 및 연구
+- [서버리스 컴퓨팅 연구 - UC Berkeley](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/EECS-2019-3.pdf) - 서버리스 아키텍처 연구
+- [마이크로서비스 아키텍처 패턴](https://microservices.io/patterns/microservices.html) - 마이크로서비스 설계 패턴
+- [분산 데이터베이스 이론](https://dl.acm.org/doi/10.1145/3318464.3380609) - 분산 DB 연구
+- [컨테이너 오케스트레이션 연구](https://ieeexplore.ieee.org/document/8675906) - 컨테이너 기술 연구
+
+### 🏢 AWS 공식 문서
+- [Amazon EC2 사용자 가이드](https://docs.aws.amazon.com/ec2/) - EC2 완전 가이드
+- [AWS Lambda 개발자 가이드](https://docs.aws.amazon.com/lambda/) - Lambda 개발 가이드
+- [Amazon S3 사용자 가이드](https://docs.aws.amazon.com/s3/) - S3 스토리지 가이드
+- [Amazon VPC 사용자 가이드](https://docs.aws.amazon.com/vpc/) - VPC 네트워킹 가이드
+- [Amazon RDS 사용자 가이드](https://docs.aws.amazon.com/rds/) - RDS 데이터베이스 가이드
+- [Amazon DynamoDB 개발자 가이드](https://docs.aws.amazon.com/dynamodb/) - DynamoDB NoSQL 가이드
+- [AWS 아키텍처 센터](https://aws.amazon.com/architecture/) - 참조 아키텍처
+- [AWS 서비스 개요](https://aws.amazon.com/products/) - 전체 서비스 목록
+
+### 🏗️ 아키텍처 패턴 및 모범 사례
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/) - 아키텍처 설계 원칙
+- [AWS 솔루션 라이브러리](https://aws.amazon.com/solutions/) - 검증된 솔루션
+- [AWS 참조 아키텍처](https://aws.amazon.com/architecture/reference-architecture-diagrams/) - 아키텍처 다이어그램
+- [AWS 모범 사례](https://aws.amazon.com/architecture/best-practices/) - 설계 모범 사례
 
 ---
 

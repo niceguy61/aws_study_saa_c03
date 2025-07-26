@@ -351,12 +351,26 @@ AWS: IAM 서비스 정상 작동 ✅
 
 ## 📖 참고 자료
 
-### AWS 공식 문서
-- [AWS 공동 책임 모델](https://aws.amazon.com/compliance/shared-responsibility-model/)
-- [AWS 보안](https://aws.amazon.com/security/)
-- [AWS 보안 백서](https://aws.amazon.com/whitepapers/?whitepapers-main.sort-by=item.additionalFields.sortDate&whitepapers-main.sort-order=desc&awsf.whitepapers-category=categories%23security)
-- [AWS IAM](https://docs.aws.amazon.com/iam/)
-- [AWS CloudTrail](https://docs.aws.amazon.com/cloudtrail/)
+### 📚 학술 자료 및 보안 연구
+- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) - 사이버보안 프레임워크
+- [ISO 27001 표준](https://www.iso.org/isoiec-27001-information-security.html) - 정보보안 국제표준
+- [클라우드 보안 연구 - SANS](https://www.sans.org/white-papers/cloud-security/) - 클라우드 보안 백서
+- [CSA Cloud Security Guidance](https://cloudsecurityalliance.org/research/guidance/) - 클라우드 보안 가이드라인
+
+### 🏢 AWS 공식 문서
+- [AWS 공동 책임 모델](https://aws.amazon.com/compliance/shared-responsibility-model/) - 책임 분담 모델
+- [AWS 보안 센터](https://aws.amazon.com/security/) - 보안 개요
+- [AWS 보안 백서 모음](https://aws.amazon.com/whitepapers/?whitepapers-main.sort-by=item.additionalFields.sortDate&whitepapers-main.sort-order=desc&awsf.whitepapers-category=categories%23security) - 보안 백서
+- [AWS IAM 사용자 가이드](https://docs.aws.amazon.com/iam/) - IAM 완전 가이드
+- [AWS CloudTrail 사용자 가이드](https://docs.aws.amazon.com/cloudtrail/) - 감사 로그 가이드
+- [AWS Config](https://docs.aws.amazon.com/config/) - 구성 관리 및 규정 준수
+- [AWS Security Hub](https://docs.aws.amazon.com/securityhub/) - 통합 보안 관리
+
+### 🔒 보안 규정 준수 및 인증
+- [AWS 규정 준수 프로그램](https://aws.amazon.com/compliance/programs/) - 규정 준수 인증
+- [AWS Artifact](https://aws.amazon.com/artifact/) - 규정 준수 보고서
+- [AWS 보안 모범 사례](https://aws.amazon.com/architecture/security-identity-compliance/) - 보안 설계 가이드
+- [GDPR 준수 가이드](https://aws.amazon.com/compliance/gdpr-center/) - GDPR 규정 준수
 
 ---
 

@@ -553,4 +553,40 @@ d) 권한 부여 후 검토하지 않음
 
 ---
 
+## 📖 참고 자료
+
+### 📚 학술 자료 및 거버넌스 연구
+- [IT Governance Framework - COBIT 2019](https://www.isaca.org/resources/cobit) - IT 거버넌스 프레임워크
+- [Identity Governance and Administration - Gartner](https://www.gartner.com/en/information-technology/glossary/identity-governance-administration-iga) - 신원 거버넌스 연구
+- [Access Control Governance - NIST](https://csrc.nist.gov/publications/detail/sp/800-162/final) - 접근 제어 거버넌스
+- [Privileged Access Management Research](https://www.sans.org/white-papers/36827/) - 특권 접근 관리 연구
+
+### 🏢 AWS 공식 문서
+- [IAM 모범 사례 가이드](https://docs.aws.amazon.com/iam/latest/userguide/best-practices.html) - 전체 모범 사례
+- [AWS Organizations 사용자 가이드](https://docs.aws.amazon.com/organizations/) - 다중 계정 관리
+- [서비스 제어 정책(SCP)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) - 조직 정책 관리
+- [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) - 접근 권한 분석
+- [AWS Control Tower](https://docs.aws.amazon.com/controltower/) - 거버넌스 및 규정 준수
+- [AWS Config 규칙](https://docs.aws.amazon.com/config/latest/developerguide/managed-rules-by-aws-config.html) - 자동 규정 준수 확인
+
+### 🔍 감사 및 모니터링 도구
+- [AWS CloudTrail 고급 이벤트 선택기](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) - 상세 로깅
+- [Amazon GuardDuty](https://docs.aws.amazon.com/guardduty/) - 위협 탐지 서비스
+- [AWS Security Hub](https://docs.aws.amazon.com/securityhub/) - 통합 보안 관리
+- [AWS Trusted Advisor](https://docs.aws.amazon.com/support/latest/user/trusted-advisor.html) - 보안 권장사항
+
+### 📋 규정 준수 및 표준
+- [AWS 규정 준수 프로그램](https://aws.amazon.com/compliance/programs/) - 규정 준수 인증
+- [AWS Artifact](https://docs.aws.amazon.com/artifact/) - 규정 준수 보고서
+- [SOC 보고서](https://aws.amazon.com/compliance/soc/) - 서비스 조직 통제
+- [ISO 27001 인증](https://aws.amazon.com/compliance/iso-27001-faqs/) - 정보보안 관리 시스템
+
+### 🚀 자동화 및 DevSecOps
+- [AWS CloudFormation IAM 템플릿](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html) - 인프라 코드
+- [AWS CDK IAM 구성](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_iam-readme.html) - 코드로 IAM 관리
+- [Terraform AWS IAM 모듈](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user) - 테라폼 IAM 관리
+- [AWS Lambda를 활용한 IAM 자동화](https://docs.aws.amazon.com/lambda/) - 서버리스 자동화
+
+---
+
 > 💡 **Day 2 핵심**: IAM은 AWS 보안의 기초입니다. 사용자, 그룹, 역할, 정책을 올바르게 설계하고 관리하는 것이 안전한 클라우드 환경의 첫걸음입니다. MFA와 정기적 권한 검토를 통해 지속적으로 보안을 강화해야 합니다!

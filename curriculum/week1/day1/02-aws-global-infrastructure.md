@@ -404,11 +404,25 @@ KMS: Security, Identity & Compliance → Key Management Service
 
 ## 📖 참고 자료
 
-### AWS 공식 문서
-- [AWS 글로벌 인프라](https://aws.amazon.com/about-aws/global-infrastructure/)
-- [AWS 리전과 가용영역](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
-- [AWS 프리티어](https://aws.amazon.com/free/)
-- [AWS 비용 관리](https://docs.aws.amazon.com/awsaccountbilling/)
+### 📚 학술 자료 및 연구
+- [분산 시스템 이론 - MIT 6.824](https://pdos.csail.mit.edu/6.824/) - 분산 시스템 기초
+- [CAP 정리 논문](https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf) - 분산 시스템 이론
+- [IEEE 분산 컴퓨팅 표준](https://standards.ieee.org/ieee/1516/4502/) - 분산 컴퓨팅 표준
+- [ACM 클라우드 인프라 연구](https://dl.acm.org/doi/10.1145/3419111.3421301) - 클라우드 인프라 연구
+
+### 🏢 AWS 공식 문서
+- [AWS 글로벌 인프라](https://aws.amazon.com/about-aws/global-infrastructure/) - 인프라 개요
+- [AWS 리전과 가용영역](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) - 리전/AZ 가이드
+- [AWS 엣지 로케이션](https://aws.amazon.com/cloudfront/features/) - 엣지 네트워크
+- [AWS 프리티어](https://aws.amazon.com/free/) - 무료 사용량
+- [AWS 비용 관리](https://docs.aws.amazon.com/awsaccountbilling/) - 비용 관리 가이드
+- [AWS 계정 설정](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-creating.html) - 계정 생성 가이드
+- [AWS 콘솔 사용법](https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/getting-started.html) - 콘솔 가이드
+
+### 🌐 글로벌 인프라 실시간 정보
+- [AWS 서비스 상태](https://status.aws.amazon.com/) - 실시간 서비스 상태
+- [AWS 인프라 맵](https://infrastructure.aws/) - 인터랙티브 인프라 맵
+- [AWS 리전별 서비스](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/) - 리전별 서비스 현황
 
 ---
 

@@ -334,21 +334,32 @@ D) 보안
 
 ## 📖 참고 자료
 
-### 📚 학술 자료
-- [NIST Cloud Computing Definition](https://csrc.nist.gov/publications/detail/sp/800-145/final)
-- [IEEE Cloud Computing Standards](https://standards.ieee.org/)
-- [ACM Computing Surveys - Cloud Computing](https://dl.acm.org/)
+### 📚 학술 자료 및 연구 논문
+- [NIST Cloud Computing Definition (SP 800-145)](https://csrc.nist.gov/publications/detail/sp/800-145/final) - 클라우드 컴퓨팅 공식 정의
+- [IEEE Cloud Computing Standards](https://standards.ieee.org/ieee/1934/7106/) - 클라우드 컴퓨팅 표준
+- [ACM Computing Surveys - Cloud Computing](https://dl.acm.org/doi/10.1145/1721654.1721672) - 클라우드 컴퓨팅 종합 조사
+- [MIT Technology Review - Cloud Computing](https://www.technologyreview.com/2021/02/24/1017797/cloud-computing-amazon-microsoft-google/) - 클라우드 기술 동향
+- [Harvard Business Review - Cloud Strategy](https://hbr.org/2021/01/a-practical-guide-to-hybrid-cloud-strategy) - 클라우드 전략 가이드
 
 ### 🏢 AWS 공식 문서
-- [AWS 클라우드란?](https://aws.amazon.com/what-is-aws/)
-- [클라우드 컴퓨팅](https://aws.amazon.com/what-is-cloud-computing/)
-- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
-- [AWS 경제성](https://aws.amazon.com/economics/)
-- [AWS 백서](https://aws.amazon.com/whitepapers/)
+- [AWS 클라우드란?](https://aws.amazon.com/what-is-aws/) - AWS 소개
+- [클라우드 컴퓨팅이란?](https://aws.amazon.com/what-is-cloud-computing/) - 클라우드 컴퓨팅 기초
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/) - 아키텍처 설계 원칙
+- [AWS 경제성 백서](https://aws.amazon.com/economics/) - 클라우드 경제학
+- [AWS 백서 모음](https://aws.amazon.com/whitepapers/) - 기술 백서
+- [AWS 아키텍처 센터](https://aws.amazon.com/architecture/) - 참조 아키텍처
+- [AWS 고객 사례](https://aws.amazon.com/solutions/case-studies/) - 실제 도입 사례
 
 ### 📝 SAA-C03 시험 자료
-- [AWS Certified Solutions Architect Associate 시험 가이드](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
-- [AWS 샘플 문제](https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions.pdf)
+- [AWS Certified Solutions Architect Associate 시험 가이드](https://aws.amazon.com/certification/certified-solutions-architect-associate/) - 공식 시험 가이드
+- [AWS 샘플 문제](https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions.pdf) - 샘플 문제
+- [AWS 시험 준비 과정](https://aws.amazon.com/training/classroom/exam-readiness-aws-certified-solutions-architect-associate/) - 시험 준비 과정
+- [AWS Skill Builder](https://skillbuilder.aws/) - 무료 온라인 학습
+
+### 📊 시장 조사 및 통계
+- [Gartner Cloud Market Report 2024](https://www.gartner.com/en/newsroom/press-releases/2024-04-10-gartner-forecasts-worldwide-public-cloud-end-user-spending-to-reach-679-billion-in-2024) - 클라우드 시장 전망
+- [IDC Cloud Infrastructure Report](https://www.idc.com/getdoc.jsp?containerId=prUS51025823) - 클라우드 인프라 동향
+- [Flexera State of the Cloud Report 2024](https://info.flexera.com/CM-REPORT-State-of-the-Cloud) - 클라우드 현황 보고서
 
 ---
 
