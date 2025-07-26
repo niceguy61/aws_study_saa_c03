@@ -22,6 +22,7 @@
   <rect width="900" height="700" fill="#f8f9fa"/>
   
   <!-- Title -->
+  <rect x="250" y="15" width="400" height="35" rx="5" fill="white" fill-opacity="0.9" stroke="#ccc" stroke-width="1"/>
   <text x="450" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#333">
     AWS 핵심 서비스 = 레고 블록
   </text>
@@ -36,6 +37,7 @@
     <!-- EC2 -->
     <g transform="translate(15, 50)">
       <rect x="0" y="0" width="150" height="60" rx="5" fill="white" opacity="0.9"/>
+      <image x="10" y="5" width="25" height="25" href="../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Compute/32/Arch_Amazon-EC2_32.svg"/>
       <text x="75" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#F57C00">
         EC2
       </text>
@@ -50,6 +52,7 @@
     <!-- Lambda -->
     <g transform="translate(15, 120)">
       <rect x="0" y="0" width="150" height="60" rx="5" fill="white" opacity="0.9"/>
+      <image x="10" y="5" width="25" height="25" href="../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Compute/32/Arch_AWS-Lambda_32.svg"/>
       <text x="75" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#F57C00">
         Lambda
       </text>
@@ -83,6 +86,7 @@
     <!-- S3 -->
     <g transform="translate(15, 50)">
       <rect x="0" y="0" width="150" height="60" rx="5" fill="white" opacity="0.9"/>
+      <image x="10" y="5" width="25" height="25" href="../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-Simple-Storage-Service_32.svg"/>
       <text x="75" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2E7D32">
         S3
       </text>
@@ -177,6 +181,7 @@
     <!-- RDS -->
     <g transform="translate(15, 50)">
       <rect x="0" y="0" width="150" height="60" rx="5" fill="white" opacity="0.9"/>
+      <image x="10" y="5" width="25" height="25" href="../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Database/32/Arch_Amazon-RDS_32.svg"/>
       <text x="75" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#6A1B9A">
         RDS
       </text>

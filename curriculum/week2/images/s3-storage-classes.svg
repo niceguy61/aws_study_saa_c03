@@ -4,6 +4,7 @@
   <rect width="800" height="500" fill="#f5f5f5"/>
   
   <!-- Title -->
+  <rect x="200" y="15" width="400" height="35" rx="5" fill="white" fill-opacity="0.9" stroke="#ccc" stroke-width="1"/>
   <text x="400" y="40" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">S3 스토리지 클래스: 옷장 정리</text>
   
   <!-- Closet -->
@@ -129,13 +130,12 @@
   </g>
   
   <!-- AWS S3 Logo -->
-  <g transform="translate(475, 125)">
-    <rect x="-40" y="-30" width="80" height="60" rx="5" fill="#FF9900"/>
-    <text x="0" y="0" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="white">S3</text>
+  <g transform="translate(475, 115)">
+    <image x="-25" y="-25" width="50" height="50" href="../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-Simple-Storage-Service_32.svg"/>
   </g>
   
   <!-- Lifecycle Policy Arrow -->
-  <g transform="translate(475, 215)">
+  <g transform="translate(475, 225)">
     <path d="M-30,0 C-30,-50 30,-50 30,0 C30,50 -30,50 -30,0" stroke="#333" stroke-width="2" fill="none"/>
     <polygon points="30,0 25,-5 25,5" fill="#333"/>
     <text x="0" y="-35" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle" fill="#333">수명주기 정책</text>

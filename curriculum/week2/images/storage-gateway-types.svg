@@ -33,7 +33,7 @@
   <g transform="translate(600, 170)">
     <!-- S3 Bucket -->
     <rect x="-60" y="-40" width="120" height="80" rx="5" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
-    <text x="0" y="0" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#333">S3</text>
+    <image x="-20" y="-30" width="40" height="40" href="../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-Simple-Storage-Service_32.svg"/>
     <text x="0" y="25" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">객체 스토리지</text>
   </g>
   
@@ -73,7 +73,7 @@
   <g transform="translate(600, 370)">
     <!-- S3 Glacier -->
     <rect x="-60" y="-40" width="120" height="80" rx="5" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
-    <text x="0" y="-10" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#333">S3 Glacier</text>
+    <image x="-20" y="-30" width="40" height="40" href="../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-Simple-Storage-Service-Glacier_32.svg"/>
     <text x="0" y="15" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">아카이브</text>
     <text x="0" y="35" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">스토리지</text>
   </g>

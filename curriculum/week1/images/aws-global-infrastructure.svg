@@ -3,6 +3,7 @@
   <rect width="900" height="600" fill="#f8f9fa"/>
   
   <!-- 제목 -->
+  <rect x="300" y="5" width="300" height="35" rx="5" fill="white" fill-opacity="0.9" stroke="#ccc" stroke-width="1"/>
   <text x="450" y="30" text-anchor="middle" font-size="24" font-weight="bold" fill="#343a40">AWS 글로벌 인프라</text>
   
   <!-- 리전 1: 서울 -->
