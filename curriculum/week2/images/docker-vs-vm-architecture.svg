@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EE5A52;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="containerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4ECDC4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#44A08D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="osGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#45B7D1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3A9BC1;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="hwGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#96CEB4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#85B8A3;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    가상 머신 vs 컨테이너 아키텍처 비교
+  </text>
+  
+  <!-- VM Architecture (Left Side) -->
+  <text x="200" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#E74C3C">
+    가상 머신 (Virtual Machine)
+  </text>
+  
+  <!-- VM Hardware -->
+  <rect x="50" y="480" width="300" height="60" fill="url(#hwGrad)" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="200" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    물리적 하드웨어
+  </text>
+  <text x="200" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    CPU, 메모리, 디스크, 네트워크
+  </text>
+  
+  <!-- VM Host OS -->
+  <rect x="50" y="420" width="300" height="50" fill="url(#osGrad)" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="200" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    호스트 OS
+  </text>
+  <text x="200" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    Windows / Linux
+  </text>
+  
+  <!-- VM Hypervisor -->
+  <rect x="50" y="370" width="300" height="40" fill="#9B59B6" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="200" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    하이퍼바이저
+  </text>
+  <text x="200" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    VMware, VirtualBox, Hyper-V
+  </text>
+  
+  <!-- VM Guest OS 1 -->
+  <rect x="60" y="280" width="130" height="80" fill="url(#vmGrad)" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="125" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    게스트 OS 1
+  </text>
+  <text x="125" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    Ubuntu 18.04
+  </text>
+  <text x="125" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    2GB RAM
+  </text>
+  <rect x="70" y="340" width="110" height="15" fill="#FFF" stroke="#2C3E50" stroke-width="1" rx="2"/>
+  <text x="125" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    App A
+  </text>
+  
+  <!-- VM Guest OS 2 -->
+  <rect x="210" y="280" width="130" height="80" fill="url(#vmGrad)" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="275" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    게스트 OS 2
+  </text>
+  <text x="275" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    CentOS 7
+  </text>
+  <text x="275" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    2GB RAM
+  </text>
+  <rect x="220" y="340" width="110" height="15" fill="#FFF" stroke="#2C3E50" stroke-width="1" rx="2"/>
+  <text x="275" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    App B
+  </text>
+  
+  <!-- VM Characteristics -->
+  <rect x="50" y="90" width="300" height="180" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="200" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#C0392B">
+    특징
+  </text>
+  <text x="70" y="140" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    📊 크기: 수 GB (전체 OS 포함)
+  </text>
+  <text x="70" y="160" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ⏱️ 시작 시간: 30초 ~ 수 분
+  </text>
+  <text x="70" y="180" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    💾 메모리: 높음 (각각 독립 OS)
+  </text>
+  <text x="70" y="200" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    🔒 격리: 매우 높음 (하드웨어 수준)
+  </text>
+  <text x="70" y="220" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    🔄 이식성: 하이퍼바이저 종속적
+  </text>
+  <text x="70" y="240" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    💰 비용: 높음 (리소스 오버헤드)
+  </text>
+  <text x="70" y="260" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    🛠️ 관리: 복잡 (각 OS 개별 관리)
+  </text>
+  
+  <!-- Container Architecture (Right Side) -->
+  <text x="600" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#27AE60">
+    컨테이너 (Container)
+  </text>
+  
+  <!-- Container Hardware -->
+  <rect x="450" y="480" width="300" height="60" fill="url(#hwGrad)" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="600" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    물리적 하드웨어
+  </text>
+  <text x="600" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    CPU, 메모리, 디스크, 네트워크
+  </text>
+  
+  <!-- Container Host OS -->
+  <rect x="450" y="420" width="300" height="50" fill="url(#osGrad)" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="600" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    호스트 OS (Linux)
+  </text>
+  <text x="600" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    커널 공유
+  </text>
+  
+  <!-- Container Runtime -->
+  <rect x="450" y="370" width="300" height="40" fill="#F39C12" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="600" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    컨테이너 런타임
+  </text>
+  <text x="600" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    Docker Engine
+  </text>
+  
+  <!-- Container 1 -->
+  <rect x="460" y="280" width="130" height="80" fill="url(#containerGrad)" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="525" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    컨테이너 1
+  </text>
+  <text x="525" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    Node.js App
+  </text>
+  <text x="525" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    50MB
+  </text>
+  <rect x="470" y="340" width="110" height="15" fill="#FFF" stroke="#2C3E50" stroke-width="1" rx="2"/>
+  <text x="525" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    App A + 종속성
+  </text>
+  
+  <!-- Container 2 -->
+  <rect x="610" y="280" width="130" height="80" fill="url(#containerGrad)" stroke="#2C3E50" stroke-width="2" rx="5"/>
+  <text x="675" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    컨테이너 2
+  </text>
+  <text x="675" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    Python App
+  </text>
+  <text x="675" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+    80MB
+  </text>
+  <rect x="620" y="340" width="110" height="15" fill="#FFF" stroke="#2C3E50" stroke-width="1" rx="2"/>
+  <text x="675" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#2C3E50">
+    App B + 종속성
+  </text>
+  
+  <!-- Container Characteristics -->
+  <rect x="450" y="90" width="300" height="180" fill="#E8F8F5" stroke="#27AE60" stroke-width="2" rx="10"/>
+  <text x="600" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E8449">
+    특징
+  </text>
+  <text x="470" y="140" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    📊 크기: 수십 MB (앱 + 종속성만)
+  </text>
+  <text x="470" y="160" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ⏱️ 시작 시간: 1-3초
+  </text>
+  <text x="470" y="180" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    💾 메모리: 낮음 (OS 커널 공유)
+  </text>
+  <text x="470" y="200" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    🔒 격리: 높음 (프로세스 수준)
+  </text>
+  <text x="470" y="220" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    🔄 이식성: 어디서나 동일 실행
+  </text>
+  <text x="470" y="240" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    💰 비용: 낮음 (리소스 효율적)
+  </text>
+  <text x="470" y="260" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    🛠️ 관리: 간단 (컨테이너 단위)
+  </text>
+  
+  <!-- Comparison Arrow -->
+  <path d="M 370 320 L 430 320" stroke="#7F8C8D" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <text x="400" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#7F8C8D">
+    VS
+  </text>
+  
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#7F8C8D"/>
+    </marker>
+  </defs>
+  
+  <!-- Bottom Summary -->
+  <rect x="50" y="560" width="700" height="30" fill="#F4F6F7" stroke="#BDC3C7" stroke-width="1" rx="5"/>
+  <text x="400" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    💡 핵심: 컨테이너는 가상 머신보다 가볍고 빠르며, 리소스를 효율적으로 사용합니다!
+  </text>
+</svg>

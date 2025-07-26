@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="layer0Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498DB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980B9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="layer1Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E74C3C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C0392B;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="layer2Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F39C12;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E67E22;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="layer3Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#27AE60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="layer4Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#9B59B6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8E44AD;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    Docker 이미지 레이어 구조 - "케이크 층층이 쌓기"
+  </text>
+  
+  <!-- Dockerfile Section -->
+  <rect x="50" y="70" width="300" height="450" fill="#2C3E50" stroke="#34495E" stroke-width="2" rx="10"/>
+  <text x="200" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">
+    Dockerfile
+  </text>
+  
+  <!-- Dockerfile Commands -->
+  <rect x="70" y="120" width="260" height="30" fill="#34495E" stroke="#7F8C8D" stroke-width="1" rx="5"/>
+  <text x="80" y="135" font-family="Courier New, monospace" font-size="12" fill="#E74C3C" font-weight="bold">
+    FROM
+  </text>
+  <text x="120" y="135" font-family="Courier New, monospace" font-size="12" fill="white">
+    ubuntu:20.04
+  </text>
+  <text x="80" y="148" font-family="Arial, sans-serif" font-size="10" fill="#BDC3C7">
+    # 기본 OS 이미지
+  </text>
+  
+  <rect x="70" y="160" width="260" height="30" fill="#34495E" stroke="#7F8C8D" stroke-width="1" rx="5"/>
+  <text x="80" y="175" font-family="Courier New, monospace" font-size="12" fill="#E74C3C" font-weight="bold">
+    RUN
+  </text>
+  <text x="110" y="175" font-family="Courier New, monospace" font-size="12" fill="white">
+    apt-get update && apt-get install -y nodejs
+  </text>
+  <text x="80" y="188" font-family="Arial, sans-serif" font-size="10" fill="#BDC3C7">
+    # Node.js 런타임 설치
+  </text>
+  
+  <rect x="70" y="200" width="260" height="30" fill="#34495E" stroke="#7F8C8D" stroke-width="1" rx="5"/>
+  <text x="80" y="215" font-family="Courier New, monospace" font-size="12" fill="#E74C3C" font-weight="bold">
+    COPY
+  </text>
+  <text x="120" y="215" font-family="Courier New, monospace" font-size="12" fill="white">
+    package*.json ./
+  </text>
+  <text x="80" y="228" font-family="Arial, sans-serif" font-size="10" fill="#BDC3C7">
+    # 종속성 파일 복사
+  </text>
+  
+  <rect x="70" y="240" width="260" height="30" fill="#34495E" stroke="#7F8C8D" stroke-width="1" rx="5"/>
+  <text x="80" y="255" font-family="Courier New, monospace" font-size="12" fill="#E74C3C" font-weight="bold">
+    RUN
+  </text>
+  <text x="110" y="255" font-family="Courier New, monospace" font-size="12" fill="white">
+    npm install
+  </text>
+  <text x="80" y="268" font-family="Arial, sans-serif" font-size="10" fill="#BDC3C7">
+    # 종속성 설치
+  </text>
+  
+  <rect x="70" y="280" width="260" height="30" fill="#34495E" stroke="#7F8C8D" stroke-width="1" rx="5"/>
+  <text x="80" y="295" font-family="Courier New, monospace" font-size="12" fill="#E74C3C" font-weight="bold">
+    COPY
+  </text>
+  <text x="120" y="295" font-family="Courier New, monospace" font-size="12" fill="white">
+    . .
+  </text>
+  <text x="80" y="308" font-family="Arial, sans-serif" font-size="10" fill="#BDC3C7">
+    # 애플리케이션 코드 복사
+  </text>
+  
+  <!-- Build Arrow -->
+  <path d="M 350 280 L 420 280" stroke="#7F8C8D" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <text x="385" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7F8C8D">
+    docker build
+  </text>
+  
+  <!-- Image Layers Section -->
+  <rect x="450" y="70" width="300" height="450" fill="white" stroke="#BDC3C7" stroke-width="2" rx="10"/>
+  <text x="600" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C3E50">
+    Docker Image Layers
+  </text>
+  
+  <!-- Layer 4 (Top) - Application Code -->
+  <rect x="470" y="120" width="260" height="60" fill="url(#layer4Grad)" stroke="#2C3E50" stroke-width="2" rx="8"/>
+  <text x="600" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    Layer 4: Application Code
+  </text>
+  <text x="600" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    app.js, routes/, views/
+  </text>
+  <text x="600" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)">
+    Size: 2MB | SHA256: abc123...
+  </text>
+  
+  <!-- Layer 3 - Dependencies -->
+  <rect x="470" y="190" width="260" height="60" fill="url(#layer3Grad)" stroke="#2C3E50" stroke-width="2" rx="8"/>
+  <text x="600" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    Layer 3: Dependencies
+  </text>
+  <text x="600" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    node_modules/ (npm install)
+  </text>
+  <text x="600" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)">
+    Size: 50MB | SHA256: def456...
+  </text>
+  
+  <!-- Layer 2 - Package Files -->
+  <rect x="470" y="260" width="260" height="60" fill="url(#layer2Grad)" stroke="#2C3E50" stroke-width="2" rx="8"/>
+  <text x="600" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    Layer 2: Package Files
+  </text>
+  <text x="600" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    package.json, package-lock.json
+  </text>
+  <text x="600" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)">
+    Size: 1KB | SHA256: ghi789...
+  </text>
+  
+  <!-- Layer 1 - Runtime -->
+  <rect x="470" y="330" width="260" height="60" fill="url(#layer1Grad)" stroke="#2C3E50" stroke-width="2" rx="8"/>
+  <text x="600" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    Layer 1: Node.js Runtime
+  </text>
+  <text x="600" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    nodejs, npm, libraries
+  </text>
+  <text x="600" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)">
+    Size: 200MB | SHA256: jkl012...
+  </text>
+  
+  <!-- Layer 0 - Base OS -->
+  <rect x="470" y="400" width="260" height="60" fill="url(#layer0Grad)" stroke="#2C3E50" stroke-width="2" rx="8"/>
+  <text x="600" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+    Layer 0: Base OS
+  </text>
+  <text x="600" y="435" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+    Ubuntu 20.04 (minimal)
+  </text>
+  <text x="600" y="450" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.8)">
+    Size: 70MB | SHA256: mno345...
+  </text>
+  
+  <!-- Layer Benefits -->
+  <rect x="50" y="540" width="700" height="50" fill="#E8F6F3" stroke="#27AE60" stroke-width="2" rx="10"/>
+  <text x="400" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E8449">
+    🧱 레이어 구조의 장점
+  </text>
+  <text x="100" y="580" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ✅ 효율적 저장: 동일한 레이어는 재사용
+  </text>
+  <text x="300" y="580" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ✅ 빠른 빌드: 변경된 레이어만 다시 생성
+  </text>
+  <text x="550" y="580" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ✅ 네트워크 효율: 변경된 레이어만 전송
+  </text>
+  
+  <!-- Example Scenario -->
+  <rect x="50" y="350" width="300" height="170" fill="#FEF9E7" stroke="#F39C12" stroke-width="2" rx="10"/>
+  <text x="200" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#D68910">
+    💡 실제 시나리오
+  </text>
+  
+  <text x="70" y="400" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2C3E50">
+    코드 수정 후 재빌드 시:
+  </text>
+  
+  <text x="70" y="420" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    🔄 Layer 4만 새로 생성 (2MB)
+  </text>
+  <text x="70" y="435" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    ♻️ Layer 0-3은 캐시에서 재사용
+  </text>
+  <text x="70" y="450" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    ⚡ 빌드 시간: 30초 → 3초
+  </text>
+  <text x="70" y="465" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    📡 전송 용량: 323MB → 2MB
+  </text>
+  
+  <text x="70" y="490" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#E74C3C">
+    Best Practice:
+  </text>
+  <text x="70" y="505" font-family="Arial, sans-serif" font-size="11" fill="#2C3E50">
+    자주 변경되는 파일을 위쪽 레이어에!
+  </text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#7F8C8D"/>
+    </marker>
+  </defs>
+</svg>

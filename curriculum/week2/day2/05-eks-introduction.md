@@ -1,10 +1,9 @@
 # Day 2-2-5: EKS 소개
 
 ## 📚 학습 목표
-- Kubernetes의 기본 개념과 아키텍처 이해
-- Amazon EKS(Elastic Kubernetes Service)의 핵심 기능 및 이점 파악
-- EKS 클러스터 생성 및 기본 구성 방법 습득
-- ECS와 EKS의 차이점 및 적합한 사용 사례 분석
+- Kubernetes 기본 개념 이해 (SAA 시험 범위)
+- Amazon EKS의 핵심 특징 및 AWS 통합 이해
+- ECS vs EKS 비교 및 선택 기준 습득
 - **SAA-C03 시험 관련**: 복원력 아키텍처 설계 도메인 (26%) 핵심 개념
 
 ---
@@ -15,772 +14,437 @@
 
 ### Kubernetes 소개 - "Borg에서 Kubernetes까지의 여정"
 
-#### Kubernetes란? - 구글의 내부 시스템이 세상을 바꾸다
+#### Kubernetes란? - SAA 시험 관점에서
 ```
-역사적 배경:
-2003년 - Google Borg 시스템 개발
-- 구글 내부에서 수십억 개 컨테이너 관리
-- Gmail, YouTube, Search 등 모든 서비스 운영
-- 15년간 축적된 대규모 시스템 운영 노하우
-
-2014년 - Kubernetes 오픈소스 공개
-"우리가 15년간 배운 것을 세상과 공유하고 싶었습니다. 
-모든 회사가 구글처럼 인프라를 운영할 수 있도록 말이죠."
-- 조 베다(Joe Beda), Kubernetes 공동 창시자
-
 정의:
 - 컨테이너화된 애플리케이션의 배포, 확장, 관리를 자동화하는 오픈소스 플랫폼
 - Google에서 개발 및 오픈소스화 (2014년)
-- Cloud Native Computing Foundation(CNCF)의 대표 프로젝트
 - 컨테이너 오케스트레이션의 사실상 표준
 
-학술적 근거:
-- 분산 시스템 이론: "Distributed Systems: Principles and Paradigms" (Tanenbaum, 2016)
-- 컨테이너 오케스트레이션 논문: "Large-scale cluster management at Google with Borg" (2015)
-- 마이크로서비스 아키텍처: "Building Microservices" (Sam Newman, 2015)
-
-주요 특징:
-- 선언적 구성 (Declarative Configuration): "원하는 상태"만 정의
-- 자동 복구 (Self-healing): 장애 감지 및 자동 복구
-- 수평적 확장 (Horizontal Scaling): 트래픽에 따른 자동 확장
-- 서비스 디스커버리 및 로드 밸런싱: 동적 서비스 검색
-- 자동화된 롤아웃 및 롤백: 무중단 배포
-- 시크릿 및 구성 관리: 보안 정보 안전 관리
-- 스토리지 오케스트레이션: 다양한 스토리지 시스템 통합
-
-구글의 영향력:
-- 2015년: Docker와 함께 컨테이너 생태계 주도
-- 2016년: CNCF 설립, 중립적 거버넌스 구축
-- 2017년: 모든 주요 클라우드 제공업체가 관리형 Kubernetes 서비스 출시
-- 2018년: Fortune 500 기업의 70%가 Kubernetes 도입 검토
-- 2023년: 전 세계 컨테이너 오케스트레이션 시장의 88% 점유
+SAA 시험에서 중요한 특징:
+✅ 선언적 구성: "원하는 상태"만 정의하면 시스템이 자동 조정
+✅ 자동 복구: 장애 감지 및 자동 복구 (고가용성)
+✅ 수평적 확장: 트래픽에 따른 자동 확장 (확장성)
+✅ 서비스 디스커버리: 동적 서비스 검색 및 로드 밸런싱
+✅ 무중단 배포: 롤링 업데이트 및 롤백
+✅ 멀티 클라우드 지원: 클라우드 중립적 (이식성)
 ```
 
-#### Kubernetes vs Docker Swarm vs ECS
+#### Kubernetes 핵심 구성 요소 (SAA 필수)
+```
+컨트롤 플레인 (Control Plane):
+- API Server: 모든 요청의 진입점
+- etcd: 클러스터 상태 저장소
+- Scheduler: Pod 배치 결정
+- Controller Manager: 상태 관리
+
+워커 노드 (Worker Node):
+- kubelet: Pod 실행 관리
+- kube-proxy: 네트워크 관리
+- Container Runtime: 컨테이너 실행
+
+기본 객체:
+- Pod: 최소 배포 단위 (1개 이상 컨테이너)
+- Service: Pod 집합에 대한 접근점
+- Deployment: Pod 관리 및 업데이트
+- Namespace: 리소스 격리
+```
+
+### 📊 컨테이너 오케스트레이션 비교 (SAA 관점)
 ```
 Kubernetes:
-✅ 강력한 기능 세트
-✅ 대규모 확장성
+✅ 강력한 기능, 대규모 확장성
+✅ 멀티 클라우드 지원
 ✅ 풍부한 생태계
-✅ 높은 유연성
-❌ 상대적으로 복잡함
-❌ 학습 곡선이 가파름
+❌ 복잡한 설정, 높은 학습 곡선
 
 Docker Swarm:
 ✅ 간단한 설정
-✅ Docker와 통합
-✅ 낮은 학습 곡선
-❌ 제한된 기능
-❌ 대규모 확장성 부족
+❌ 제한된 기능, 확장성 부족
 
 Amazon ECS:
-✅ AWS 서비스와 통합
-✅ 상대적으로 간단함
-✅ 관리 오버헤드 낮음
-❌ AWS에 종속적
-❌ 제한된 커스터마이징
+✅ AWS 통합, 간단한 관리
+❌ AWS 종속적, 제한된 기능
 ```
 
-### Kubernetes 아키텍처
-
-#### 핵심 구성 요소
-```
-컨트롤 플레인 구성 요소:
-1. kube-apiserver
-   - API 요청 처리
-   - 인증 및 권한 부여
-   - RESTful API 제공
-
-2. etcd
-   - 분산 키-값 저장소
-   - 클러스터 상태 저장
-   - 고가용성 구성
-
-3. kube-scheduler
-   - 새로운 Pod 배치 결정
-   - 노드 리소스 고려
-   - 제약 조건 및 요구사항 평가
-
-4. kube-controller-manager
-   - 컨트롤러 프로세스 실행
-   - 상태 모니터링 및 조정
-   - 노드, 레플리케이션, 엔드포인트 관리
-
-5. cloud-controller-manager
-   - 클라우드 제공업체 API 연동
-   - 클라우드 특화 기능 관리
-   - AWS, GCP, Azure 등과 통합
-
-노드 구성 요소:
-1. kubelet
-   - 각 노드에서 실행
-   - Pod 실행 관리
-   - 컨테이너 상태 보고
-
-2. kube-proxy
-   - 네트워크 규칙 관리
-   - 서비스 추상화 구현
-   - 클러스터 내 통신 지원
-
-3. 컨테이너 런타임
-   - Docker, containerd, CRI-O 등
-   - 컨테이너 실행 환경
-```
-
-#### Kubernetes 객체 모델
-```
-기본 객체:
-1. Pod
-   - 최소 배포 단위
-   - 하나 이상의 컨테이너 그룹
-   - 공유 네트워크 및 스토리지
-
-2. Service
-   - Pod 집합에 대한 단일 접근점
-   - 내부/외부 트래픽 라우팅
-   - 로드 밸런싱 제공
-
-3. Volume
-   - 데이터 영속성 제공
-   - Pod 내 컨테이너 간 데이터 공유
-   - 다양한 스토리지 백엔드 지원
-
-4. Namespace
-   - 클러스터 내 가상 클러스터
-   - 리소스 격리 및 구분
-   - 멀티 테넌시 지원
-
-컨트롤러:
-1. Deployment
-   - Pod 및 ReplicaSet 관리
-   - 롤링 업데이트 및 롤백
-   - 선언적 업데이트
-
-2. StatefulSet
-   - 상태 유지 애플리케이션 관리
-   - 안정적인 네트워크 ID
-   - 순차적 배포 및 확장
-
-3. DaemonSet
-   - 모든 노드에 Pod 실행
-   - 노드 모니터링, 로깅 등에 활용
-   - 클러스터 인프라 서비스 제공
-
-4. Job/CronJob
-   - 일회성/반복 작업 실행
-   - 완료 보장
-   - 스케줄링 기능
-```
+> 📖 **더 자세한 Kubernetes 학습**: [Kubernetes 심화 가이드](./eks-advanced-guide.md)를 참고하세요.
 
 ---
 
-## 🚀 실제 기업 사례: Kubernetes가 바꾼 비즈니스 (25분)
-### Airbnb의 Kubernetes 대전환 - "10,000개 서비스를 관리하는 방법"
-#### 2016년: 급성장의 고통 - "성공이 만든 위기"
+## 🌐 Amazon EKS 개요 (20분)
+
+### EKS란? - AWS의 관리형 Kubernetes 서비스
+
+#### EKS 핵심 특징 (SAA 시험 관점)
 ```
-비즈니스 상황:
-- 전 세계 191개국 서비스 운영
-- 일일 예약 건수 200만 건 돌파
-- 개발자 1,000명, 엔지니어링 팀 100개
-- 연간 매출 26억 달러 달성
+EKS = Elastic Kubernetes Service
+- AWS에서 제공하는 완전 관리형 Kubernetes 서비스
+- 컨트롤 플레인을 AWS가 관리 (고가용성, 자동 업데이트)
+- 표준 Kubernetes API 제공 (멀티 클라우드 호환)
 
-기술적 위기:
-- 2,000개 마이크로서비스 운영 (2014년 200개에서 10배 증가)
-- 배포 시간: 평균 4시간 (복잡한 의존성)
-- 장애 복구 시간: 평균 2시간 (수동 프로세스)
-- 인프라 비용: 월 1억 달러 (비효율적 리소스 사용)
-- 개발자 생산성 저하: 새 서비스 배포까지 평균 2주
-
-위기의 순간 - 2017년 슈퍼볼 주말:
-- 예상 트래픽: 평소의 3배
-- 실제 트래픽: 평소의 8배 (예측 실패)
-- 시스템 과부하로 전 세계 서비스 3시간 중단
-- 예약 취소 급증, 고객 신뢰도 급락
-- 언론 헤드라인: "Airbnb, 가장 중요한 순간에 무너지다"
-
-CTO 마이크 커티스의 긴급 선언:
-"우리는 더 이상 이런 식으로 확장할 수 없다. 
-개발자들이 인프라 걱정 없이 혁신에 집중할 수 있는 
-플랫폼을 만들어야 한다."
+SAA 시험에서 중요한 특징:
+✅ 관리형 컨트롤 플레인: AWS가 마스터 노드 관리
+✅ 다중 AZ 배포: 고가용성 보장
+✅ AWS 서비스 통합: IAM, VPC, ELB, CloudWatch
+✅ 자동 업데이트: 보안 패치 및 버전 업그레이드
+✅ 표준 Kubernetes: 벤더 락인 없음
 ```
 
-#### 2017년: Kubernetes 도입 결정 - "구글의 15년 노하우를 빌리자"
+#### EKS 아키텍처 (간단 버전)
 ```
-도입 배경:
-- 기존 Mesos 기반 인프라의 한계
-- 복잡한 서비스 간 의존성 관리 필요
-- 글로벌 확장을 위한 표준화된 플랫폼 요구
-- 개발자 경험(DX) 개선 필요
+EKS 구성:
+1. 컨트롤 플레인 (AWS 관리)
+   - 다중 AZ에 분산 배치
+   - API Server, etcd, Scheduler 포함
+   - 고가용성 및 자동 복구
 
-Kubernetes 선택 이유:
-- 구글의 Borg 시스템 기반 (15년 운영 노하우)
-- 강력한 오케스트레이션 기능
-- 활발한 오픈소스 커뮤니티
-- 클라우드 중립적 접근 (멀티클라우드 전략)
-
-도입 과정의 도전:
-- 2,000개 서비스의 점진적 마이그레이션
-- 기존 개발자들의 학습 곡선
-- 레거시 시스템과의 호환성
-- 성능 및 안정성 검증
-
-Airbnb 플랫폼 엔지니어의 회고:
-"Kubernetes는 단순한 기술 도입이 아니었습니다. 
-우리의 개발 문화와 조직 구조까지 바꾼 
-디지털 트랜스포메이션이었죠."
-- Airbnb 인프라 팀 리드, 2019년
-```
-
-#### 혁신적 결과: "개발자 천국" 구현 (2018-2020년)
-```
-기술적 성과:
-- 배포 시간: 4시간 → 15분 (94% 단축)
-- 장애 복구 시간: 2시간 → 5분 (95% 단축)
-- 리소스 사용률: 30% → 70% (140% 향상)
-- 새 서비스 배포: 2주 → 1일 (93% 단축)
-
-비즈니스 임팩트:
-- 인프라 비용: 월 1억 달러 → 6,000만 달러 (40% 절감)
-- 개발자 생산성: 300% 향상 (설문 조사 결과)
-- 서비스 안정성: 99.9% → 99.99% (10배 향상)
-- 글로벌 확장 속도: 50% 빨라짐
-
-혁신적 기능 구현:
-1. 자동 스케일링: 트래픽에 따른 실시간 확장/축소
-2. 카나리 배포: 점진적 배포로 위험 최소화
-3. 서비스 메시: 마이크로서비스 간 안전한 통신
-4. 옵저버빌리티: 실시간 모니터링 및 알림
-
-개발자 경험 혁신:
-- 원클릭 배포: 복잡한 인프라 설정 자동화
-- 셀프 서비스 플랫폼: 개발자가 직접 리소스 관리
-- 통합 개발 환경: 로컬-스테이징-프로덕션 일관성
-
-2020년 코로나19 대응:
-- 트래픽 급변동 (여행 제한 → 장기 숙박 급증)
-- Kubernetes 자동 스케일링으로 무중단 대응
-- 경쟁사 대비 50% 빠른 시장 적응
-
-Airbnb CEO 브라이언 체스키의 평가:
-"Kubernetes 도입은 Airbnb 역사상 가장 중요한 
-기술적 결정 중 하나였습니다. 이를 통해 우리는 
-진정한 글로벌 플랫폼이 될 수 있었죠."
-- 2020년 IPO 로드쇼 발표
-```
-
----
-
-## 🌐 Amazon EKS 개요 (25분)
-
-### EKS 아키텍처 및 특징
-
-#### EKS 아키텍처
-```
-EKS 구성 요소:
-1. 컨트롤 플레인
-   - AWS 관리형 (다중 AZ)
-   - kube-apiserver, etcd, 컨트롤러 포함
-   - 고가용성 보장
-   - 자동 버전 업그레이드
-
-2. 데이터 플레인
-   - 고객 관리 노드
+2. 워커 노드 (고객 관리)
    - EC2 인스턴스 또는 Fargate
-   - 자체 관리 또는 관리형 노드 그룹
-   - 다양한 인스턴스 유형 지원
+   - 실제 애플리케이션 Pod 실행
+   - Auto Scaling 지원
 
 3. 네트워킹
-   - Amazon VPC CNI 플러그인
-   - Pod 네트워킹 (ENI 활용)
-   - 보안 그룹 통합
-   - VPC 내 통신
-
-4. 인증 및 권한 부여
-   - AWS IAM 통합
-   - RBAC(Role-Based Access Control)
-   - OIDC 제공자 지원
+   - VPC CNI: 각 Pod에 VPC IP 할당
+   - 보안 그룹을 Pod에 직접 적용 가능
+   - AWS Load Balancer 통합
 ```
 
-#### EKS 주요 특징
+#### EKS 배포 옵션 (SAA 필수)
 ```
-관리형 서비스 이점:
-✅ 컨트롤 플레인 관리 불필요
-✅ 자동 버전 업그레이드
-✅ 고가용성 보장
-✅ 보안 패치 자동 적용
-
-AWS 통합:
-✅ IAM 인증
-✅ VPC 네트워킹
-✅ ELB 통합
-✅ CloudWatch 모니터링
-✅ ECR 이미지 저장소
-
-배포 옵션:
-✅ EC2 노드 그룹
-✅ Fargate (서버리스)
-✅ 자체 관리 노드
-✅ 스팟 인스턴스 지원
-```
-
-### EKS 배포 옵션
-
-#### EC2 vs Fargate
-```
-EC2 노드:
-- 특징: 고객이 EC2 인스턴스 관리
-- 장점: 완전한 제어, 다양한 인스턴스 유형, 비용 최적화
-- 단점: 노드 관리 책임, 용량 계획 필요
-- 적합한 경우: 대규모 워크로드, 특수 인스턴스 필요, 비용 최적화 중요
+EC2 노드 그룹:
+✅ 완전한 제어권
+✅ 다양한 인스턴스 유형
+✅ 비용 최적화 (예약 인스턴스, 스팟)
+❌ 노드 관리 책임
 
 Fargate:
-- 특징: 서버리스 컨테이너 실행
-- 장점: 노드 관리 불필요, 간편한 운영, Pod 수준 격리
-- 단점: 제한된 커스터마이징, 상대적으로 높은 비용
-- 적합한 경우: 관리 오버헤드 최소화, 변동성 워크로드, 빠른 시작
+✅ 서버리스 (노드 관리 불필요)
+✅ Pod 수준 격리
+✅ 간편한 운영
+❌ 제한된 커스터마이징
+❌ 상대적으로 높은 비용
 ```
 
-#### 관리형 노드 그룹 vs 자체 관리 노드
-```
-관리형 노드 그룹:
-- 특징: AWS가 노드 수명주기 관리
-- 장점: 자동 확장, 자동 업데이트, 간편한 관리
-- 단점: 제한된 커스터마이징
-- 적합한 경우: 대부분의 표준 워크로드
-
-자체 관리 노드:
-- 특징: 고객이 노드 완전 제어
-- 장점: 최대 유연성, 커스텀 AMI, 특수 구성
-- 단점: 관리 복잡성 증가
-- 적합한 경우: 특수 요구사항, 커스텀 커널, 특수 드라이버
-```
+> 📖 **EKS 심화 학습**: [EKS 상세 가이드](./eks-advanced-guide.md)에서 클러스터 생성, 네트워킹, 보안 등을 자세히 다룹니다.
 
 ---
 
-## 🛠️ EKS 클러스터 생성 실습 (45분)
+## 🛠️ EKS 기본 개념 실습 (15분)
 
-### 사전 준비
+### EKS 클러스터 구성 요소 확인
 
-#### 필요한 도구 설치
-```bash
-# AWS CLI 설치 (이미 설치되어 있다면 생략)
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-unzip awscliv2.zip
-sudo ./aws/install
+#### AWS 콘솔에서 EKS 둘러보기
+```
+1. AWS 콘솔 → EKS 서비스 접속
+2. 기존 클러스터 확인 (있는 경우)
+3. 클러스터 생성 화면 둘러보기:
+   - 클러스터 구성 옵션
+   - 네트워킹 설정
+   - 로깅 옵션
+   - 노드 그룹 vs Fargate 선택
 
-# kubectl 설치
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-chmod +x kubectl
-sudo mv kubectl /usr/local/bin/
-
-# eksctl 설치
-curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" | tar xz -C /tmp
-sudo mv /tmp/eksctl /usr/local/bin
-
-# 버전 확인
-aws --version
-kubectl version --client
-eksctl version
+주요 확인 사항:
+✅ 컨트롤 플레인은 AWS가 관리
+✅ 다중 AZ 배포 옵션
+✅ VPC 및 서브넷 선택
+✅ IAM 역할 연결 필요
+✅ 노드 그룹 구성 옵션
 ```
 
-#### IAM 권한 설정
+#### EKS 비용 구조 이해
 ```
-필요한 IAM 권한:
-- AmazonEKSClusterPolicy
-- AmazonEKSServicePolicy
-- AmazonEKSVPCResourceController
-- AmazonEKSWorkerNodePolicy
-- AmazonEKS_CNI_Policy
-- AmazonEC2ContainerRegistryReadOnly
+EKS 비용 구성:
+1. 컨트롤 플레인: $0.10/시간 ($73/월)
+2. 워커 노드:
+   - EC2: 인스턴스 비용
+   - Fargate: vCPU/메모리 사용량 기준
+3. 추가 비용:
+   - EBS 볼륨 (노드 스토리지)
+   - 로드 밸런서
+   - 데이터 전송
 
-IAM 역할 생성:
-1. EKS 클러스터 역할
-2. EKS 노드 그룹 역할
-```
-
-### EKS 클러스터 생성
-
-#### eksctl로 클러스터 생성
-```bash
-# 기본 클러스터 생성
-eksctl create cluster \
-  --name saa-demo-cluster \
-  --version 1.24 \
-  --region us-east-1 \
-  --nodegroup-name standard-workers \
-  --node-type t3.medium \
-  --nodes 2 \
-  --nodes-min 1 \
-  --nodes-max 3 \
-  --managed
-
-# 클러스터 생성 상태 확인
-eksctl get cluster --name saa-demo-cluster --region us-east-1
-
-# kubectl 구성
-aws eks update-kubeconfig --name saa-demo-cluster --region us-east-1
-
-# 노드 확인
-kubectl get nodes
+비용 최적화 팁:
+✅ 스팟 인스턴스 활용
+✅ 적절한 인스턴스 크기 선택
+✅ 불필요한 노드 그룹 정리
+✅ Fargate vs EC2 비용 비교
 ```
 
-#### AWS 콘솔로 클러스터 생성
-```
-1. AWS 콘솔 → EKS → 클러스터
-2. "클러스터 생성" 클릭
-3. 클러스터 구성:
-   - 이름: saa-demo-cluster
-   - Kubernetes 버전: 1.24
-   - 클러스터 서비스 역할: 새 역할 생성 또는 기존 역할 선택
-4. 네트워킹:
-   - VPC: 기본 VPC 또는 새 VPC
-   - 서브넷: 여러 AZ 선택
-   - 보안 그룹: 기본 또는 새로 생성
-   - 클러스터 엔드포인트 액세스: 퍼블릭
-5. 로깅:
-   - 컨트롤 플레인 로깅 활성화 (API 서버, 감사, 인증자 등)
-6. "다음" 클릭
-7. 추가 기능 구성 (선택사항)
-8. "생성" 클릭
-```
-
-### 노드 그룹 추가 및 관리
-
-#### 관리형 노드 그룹 생성
-```
-1. AWS 콘솔 → EKS → 클러스터 → saa-demo-cluster
-2. "컴퓨팅" 탭 → "노드 그룹 추가" 클릭
-3. 노드 그룹 구성:
-   - 이름: standard-workers
-   - 노드 IAM 역할: 새 역할 생성 또는 기존 역할 선택
-   - AMI 유형: Amazon Linux 2
-   - 인스턴스 유형: t3.medium
-   - 디스크 크기: 20GB
-4. 노드 그룹 크기:
-   - 최소 크기: 1
-   - 최대 크기: 3
-   - 원하는 크기: 2
-5. 네트워킹:
-   - 서브넷: 여러 AZ 선택
-6. "생성" 클릭
-```
-
-#### Fargate 프로필 생성
-```
-1. AWS 콘솔 → EKS → 클러스터 → saa-demo-cluster
-2. "컴퓨팅" 탭 → "Fargate 프로필 추가" 클릭
-3. Fargate 프로필 구성:
-   - 이름: serverless-apps
-   - Pod 실행 역할: 새 역할 생성 또는 기존 역할 선택
-4. Pod 선택기:
-   - 네임스페이스: serverless
-   - 레이블: (선택사항) environment=prod
-5. 서브넷: 프라이빗 서브넷 선택
-6. "생성" 클릭
-```
-
-### 기본 애플리케이션 배포
-
-#### 샘플 애플리케이션 배포
-```bash
-# 네임스페이스 생성
-kubectl create namespace demo
-
-# 샘플 애플리케이션 배포
-cat <<EOF | kubectl apply -f -
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx-deployment
-  namespace: demo
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: nginx
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      containers:
-      - name: nginx
-        image: nginx:1.21
-        ports:
-        - containerPort: 80
-EOF
-
-# 서비스 생성
-cat <<EOF | kubectl apply -f -
-apiVersion: v1
-kind: Service
-metadata:
-  name: nginx-service
-  namespace: demo
-spec:
-  selector:
-    app: nginx
-  ports:
-  - port: 80
-    targetPort: 80
-  type: LoadBalancer
-EOF
-
-# 배포 확인
-kubectl get pods -n demo
-kubectl get services -n demo
-```
-
-#### 로드 밸런서 접근
-```bash
-# 서비스 상태 확인
-kubectl get service nginx-service -n demo
-
-# 로드 밸런서 DNS 이름 확인
-LOADBALANCER_DNS=$(kubectl get service nginx-service -n demo -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
-echo $LOADBALANCER_DNS
-
-# 브라우저에서 접속
-# http://$LOADBALANCER_DNS
-```
+> 📖 **EKS 실습 가이드**: [EKS 클러스터 생성 및 관리](./eks-advanced-guide.md#실습)에서 단계별 실습을 진행할 수 있습니다.
 
 ---
 
-## 🔄 ECS vs EKS: 언제 무엇을 선택할까? (20분)
+## 🔄 ECS vs EKS: 언제 무엇을 선택할까? (30분)
 
-### 서비스 비교 분석
+### 📊 상세 비교 분석 - SAA 시험 핵심
 
-#### 기능 및 복잡성 비교
+#### 1. 관리 복잡성 비교
 ```
-ECS:
-✅ 간단한 설정 및 사용
-✅ AWS 서비스와 긴밀한 통합
-✅ 낮은 학습 곡선
-✅ 제한된 커스터마이징
-✅ AWS 생태계 중심
+ECS (간단함):
+✅ AWS 콘솔에서 직관적 설정
+✅ 작업 정의만 작성하면 됨
+✅ AWS 서비스와 자동 통합
+✅ 학습 곡선 낮음 (1-2주)
+❌ 제한된 고급 기능
 
-EKS:
+EKS (복잡함):
 ✅ 강력한 오케스트레이션 기능
-✅ 높은 이식성 및 표준 준수
-✅ 풍부한 생태계 및 도구
-✅ 상대적으로 복잡한 설정
-✅ 클라우드 중립적 접근
+✅ 풍부한 생태계 (Helm, Istio 등)
+✅ 세밀한 제어 가능
+❌ 높은 학습 곡선 (2-3개월)
+❌ Kubernetes 전문 지식 필요
 ```
 
-#### 비용 구조 비교
+#### 2. 비용 구조 상세 비교
 ```
-ECS 비용:
-- EC2 시작 유형: EC2 인스턴스 비용만 지불
-- Fargate: 사용한 vCPU 및 메모리에 대해 지불
-- 추가 ECS 서비스 비용 없음
+💰 ECS 비용 구조:
+- 서비스 비용: $0 (무료)
+- EC2 시작 유형: EC2 인스턴스 비용만
+- Fargate: vCPU $0.04048/시간, 메모리 $0.004445/GB/시간
+- 예시: t3.medium 2대 = 월 $60
 
-EKS 비용:
-- 클러스터 비용: $0.10/시간 ($73/월)
-- 노드 비용: EC2 인스턴스 또는 Fargate 비용
-- 추가 비용: EBS 볼륨, 로드 밸런서, 데이터 전송
-```
+💰 EKS 비용 구조:
+- 클러스터 비용: $0.10/시간 = 월 $73
+- 노드 비용: EC2 또는 Fargate 동일
+- 추가 비용: EBS, ALB, 데이터 전송
+- 예시: t3.medium 2대 + 클러스터 = 월 $133
 
-### 사용 사례별 권장 서비스
-
-#### ECS 적합한 사례
-```
-ECS 권장 시나리오:
-1. AWS 중심 아키텍처
-   - 이유: AWS 서비스와 긴밀한 통합
-   - 예: AWS 서비스 활용 마이크로서비스
-
-2. 간단한 컨테이너 워크로드
-   - 이유: 낮은 복잡성, 쉬운 설정
-   - 예: 웹 애플리케이션, 간단한 API
-
-3. AWS 전문 팀
-   - 이유: AWS 특화 지식 활용
-   - 예: AWS 서비스 경험이 많은 팀
-
-4. 비용 민감 프로젝트
-   - 이유: 클러스터 관리 비용 없음
-   - 예: 스타트업, 비용 최적화 중요 프로젝트
+💡 비용 분기점:
+- 소규모 (1-5 서비스): ECS가 저렴
+- 대규모 (20+ 서비스): EKS가 효율적
 ```
 
-#### EKS 적합한 사례
+#### 3. 확장성 및 성능 비교
 ```
-EKS 권장 시나리오:
+📈 ECS 확장성:
+- 서비스당 최대 1,000개 작업
+- 클러스터당 최대 5,000개 인스턴스
+- Auto Scaling 지원 (기본적)
+- 적합: 중소규모 애플리케이션
+
+📈 EKS 확장성:
+- 클러스터당 최대 5,000개 노드
+- 노드당 최대 110개 Pod
+- 고급 스케줄링 및 리소스 관리
+- 적합: 대규모 마이크로서비스
+```
+
+#### 4. 이식성 및 벤더 락인
+```
+🔒 ECS (AWS 종속):
+- AWS 전용 API 및 도구
+- 다른 클라우드로 이전 어려움
+- AWS 서비스와 긴밀한 통합
+- 장점: 깊은 AWS 통합
+- 단점: 벤더 락인 위험
+
+🌐 EKS (클라우드 중립):
+- 표준 Kubernetes API
+- 다른 클라우드로 이전 용이
+- 멀티 클라우드 전략 지원
+- 장점: 이식성, 표준 준수
+- 단점: AWS 특화 기능 제한적
+```
+
+### 🎯 선택 기준 매트릭스 (SAA 시험 필수)
+
+#### ECS 선택 시나리오
+```
+✅ ECS를 선택해야 하는 경우:
+
+1. 비용 최적화가 최우선
+   - 예: 스타트업, 소규모 프로젝트
+   - 클러스터 관리 비용 $73/월 절약
+
+2. AWS 중심 아키텍처
+   - 예: RDS, S3, Lambda와 긴밀한 통합 필요
+   - AWS 서비스 간 네이티브 통합 활용
+
+3. 간단한 컨테이너 워크로드
+   - 예: 웹 애플리케이션, REST API
+   - 복잡한 오케스트레이션 불필요
+
+4. 빠른 시작이 중요
+   - 예: MVP, 프로토타입
+   - 학습 곡선 최소화
+
+5. AWS 전문 팀
+   - 예: AWS 인증 보유 팀
+   - Kubernetes 경험 부족
+```
+
+#### EKS 선택 시나리오
+```
+✅ EKS를 선택해야 하는 경우:
+
 1. 멀티 클라우드/하이브리드 전략
-   - 이유: 표준 Kubernetes API
-   - 예: AWS, Azure, GCP 간 워크로드 이동
+   - 예: AWS + Azure + GCP 사용
+   - 벤더 락인 회피 필요
 
 2. 복잡한 마이크로서비스 아키텍처
-   - 이유: 강력한 오케스트레이션 기능
-   - 예: 수십/수백 개 마이크로서비스
+   - 예: 50+ 마이크로서비스
+   - 서비스 메시, 복잡한 네트워킹 필요
 
-3. Kubernetes 전문 팀
-   - 이유: 기존 Kubernetes 지식 활용
-   - 예: Kubernetes 경험이 많은 DevOps 팀
+3. 기존 Kubernetes 투자
+   - 예: 온프레미스 Kubernetes 운영 중
+   - 기존 YAML, Helm 차트 재사용
 
 4. 고급 배포 전략 필요
-   - 이유: Canary, Blue/Green, A/B 테스팅
-   - 예: 복잡한 배포 요구사항이 있는 애플리케이션
+   - 예: Canary, Blue/Green, A/B 테스팅
+   - GitOps 워크플로우
+
+5. 규제 준수 요구사항
+   - 예: 금융, 의료 분야
+   - 세밀한 보안 제어 필요
+
+6. 오픈소스 생태계 활용
+   - 예: Prometheus, Grafana, Istio
+   - CNCF 도구 체인 사용
 ```
 
-#### 마이그레이션 고려사항
-```
-ECS에서 EKS로 마이그레이션:
-- 컨테이너 이미지는 재사용 가능
-- 작업 정의 → Kubernetes 매니페스트 변환 필요
-- 서비스 디스커버리 메커니즘 변경
-- IAM 역할 및 권한 재구성
-- 모니터링 및 로깅 접근 방식 변경
+### 🔄 마이그레이션 전략
 
-EKS에서 ECS로 마이그레이션:
-- 컨테이너 이미지는 재사용 가능
-- Kubernetes 매니페스트 → 작업 정의 변환 필요
-- 일부 고급 기능 손실 가능성
-- AWS 특화 서비스로 대체 필요
+#### ECS → EKS 마이그레이션
+```
+단계별 접근:
+1. 컨테이너 이미지 재사용 (변경 없음)
+2. ECS 작업 정의 → Kubernetes Deployment 변환
+3. ECS 서비스 → Kubernetes Service 변환
+4. ALB → Kubernetes Ingress 변환
+5. IAM 역할 → Kubernetes ServiceAccount 변환
+
+예상 기간: 3-6개월 (서비스 규모에 따라)
+비용 증가: 초기 20-30% (학습 곡선 포함)
+```
+
+#### EKS → ECS 마이그레이션
+```
+고려사항:
+✅ 가능: 기본적인 컨테이너 워크로드
+❌ 어려움: 복잡한 Kubernetes 기능 사용 시
+- StatefulSet, DaemonSet
+- 커스텀 리소스 (CRD)
+- 서비스 메시 (Istio)
+- 고급 네트워킹 정책
+
+권장: 신규 서비스만 ECS로 개발
+```
+
+### 📋 의사결정 체크리스트
+
+#### 프로젝트 평가 질문
+```
+1. 예산 제약이 있는가?
+   - Yes → ECS 고려
+   - No → 다음 질문
+
+2. 멀티 클라우드 전략인가?
+   - Yes → EKS 선택
+   - No → 다음 질문
+
+3. 마이크로서비스 개수는?
+   - 10개 미만 → ECS 고려
+   - 20개 이상 → EKS 고려
+
+4. 팀의 Kubernetes 경험은?
+   - 없음 → ECS 고려
+   - 있음 → EKS 고려
+
+5. 고급 배포 전략이 필요한가?
+   - Yes → EKS 선택
+   - No → ECS 고려
 ```
 
 ---
 
 ## 🎯 SAA-C03 시험 포인트
 
-### ✅ 시험에서 자주 나오는 개념
+### ✅ 시험에서 자주 나오는 개념 (필수 암기)
 
-#### ECS vs EKS 선택 기준 (필수 암기)
+#### ECS vs EKS 선택 기준
 ```
-선택 기준:
-🚢 ECS 선택 이유:
-- AWS 서비스와 긴밀한 통합 필요
+🚢 ECS 선택 시나리오:
+- AWS 중심 아키텍처
 - 간단한 컨테이너 워크로드
-- 낮은 운영 오버헤드 선호
-- 비용 최적화 중요
+- 비용 최적화 우선
+- 빠른 시작 필요
+- AWS 전문 팀
 
-🚢 EKS 선택 이유:
+🚢 EKS 선택 시나리오:
 - 멀티 클라우드/하이브리드 전략
-- 기존 Kubernetes 투자/경험
-- 복잡한 오케스트레이션 요구사항
-- 풍부한 생태계 활용 필요
+- 복잡한 마이크로서비스 아키텍처
+- 기존 Kubernetes 경험
+- 고급 배포 전략 필요
+- 오픈소스 생태계 활용
 ```
 
-#### EKS 네트워킹 (시험 빈출)
+#### EKS 핵심 특징 (시험 출제)
 ```
-EKS 네트워킹 특징:
-✅ Amazon VPC CNI 플러그인 사용
-✅ 각 Pod에 VPC IP 주소 할당
-✅ 보안 그룹을 Pod에 직접 적용 가능
-✅ AWS 네트워크 서비스와 통합 (NLB, ALB)
-✅ 클러스터 내/외부 통신 지원
-```
-
-#### EKS 보안 (시험 출제)
-```
-EKS 보안 메커니즘:
-- IAM 인증: AWS IAM으로 Kubernetes API 접근 제어
-- RBAC: Kubernetes 내부 권한 관리
-- 네트워크 정책: Pod 간 통신 제어
-- 보안 그룹: Pod 수준 네트워크 격리
-- 암호화: etcd 데이터 암호화
-- 비밀 관리: Kubernetes Secrets 또는 AWS Secrets Manager
+✅ 관리형 컨트롤 플레인: AWS가 마스터 노드 관리
+✅ 다중 AZ 고가용성: 자동 장애 조치
+✅ VPC CNI: Pod에 VPC IP 직접 할당
+✅ IAM 통합: AWS IAM으로 인증
+✅ 표준 Kubernetes API: 벤더 락인 없음
+✅ 자동 업데이트: 보안 패치 자동 적용
 ```
 
 ### 🔍 시험 문제 유형 예시
 
-**문제 1**: 회사에서 컨테이너화된 마이크로서비스 아키텍처를 AWS로 마이그레이션하려고 합니다. 회사는 멀티 클라우드 전략을 채택하고 있으며 개발 팀은 이미 Kubernetes에 익숙합니다. 가장 적합한 AWS 서비스는?
+**문제**: 회사에서 온프레미스 Kubernetes 클러스터를 AWS로 마이그레이션하려고 합니다. 기존 Kubernetes 매니페스트와 Helm 차트를 최대한 재사용하면서 AWS 서비스와 통합하려고 합니다. 가장 적합한 솔루션은?
 
-A) Amazon ECS  
-B) Amazon EKS  
-C) AWS Fargate  
-D) Amazon EC2 + Docker  
+A) Amazon ECS with Fargate  
+B) Amazon EKS with EC2 노드  
+C) AWS Batch  
+D) Amazon EC2 with Docker Swarm  
 
-**정답**: B) Amazon EKS  
-**해설**: 멀티 클라우드 전략과 기존 Kubernetes 경험을 고려할 때 EKS가 가장 적합함. EKS는 표준 Kubernetes API를 제공하여 다른 클라우드 제공업체와의 이식성을 보장하고, 팀의 기존 Kubernetes 지식을 활용할 수 있음
+**정답**: B) Amazon EKS with EC2 노드  
+**해설**: 기존 Kubernetes 자산을 재사용하려면 표준 Kubernetes API를 제공하는 EKS가 적합. ECS는 AWS 전용 API를 사용하므로 기존 매니페스트를 재사용할 수 없음
 
-**문제 2**: EKS 클러스터에서 실행 중인 애플리케이션이 AWS RDS 데이터베이스에 안전하게 접근해야 합니다. 가장 안전한 접근 방법은?
-
-A) 데이터베이스 사용자 이름과 비밀번호를 환경 변수로 설정  
-B) IAM 역할을 EKS Pod에 연결하고 IAM 인증 사용  
-C) 데이터베이스 자격 증명을 컨테이너 이미지에 하드코딩  
-D) 퍼블릭 엔드포인트를 통해 RDS에 접근  
-
-**정답**: B) IAM 역할을 EKS Pod에 연결하고 IAM 인증 사용  
-**해설**: EKS Pod에 IAM 역할을 연결하면 자격 증명을 관리할 필요 없이 안전하게 RDS에 접근할 수 있음. AWS IAM과 Kubernetes 서비스 계정을 통합하여 최소 권한 원칙을 적용할 수 있음
-
-### 📊 시험 대비 체크리스트
-- [ ] Kubernetes 기본 개념 및 아키텍처 이해
-- [ ] EKS 컨트롤 플레인 및 데이터 플레인 구성 요소 파악
-- [ ] ECS와 EKS의 주요 차이점 및 선택 기준
-- [ ] EKS 네트워킹 모델 및 VPC CNI 플러그인 이해
-- [ ] EKS 보안 메커니즘 (IAM, RBAC, 네트워크 정책)
-- [ ] EKS 배포 옵션 (EC2 vs Fargate)
-- [ ] EKS 비용 구조 및 최적화 전략
+### 📊 SAA 시험 대비 체크리스트
+- [ ] ECS vs EKS 선택 기준 숙지
+- [ ] EKS 관리형 컨트롤 플레인 개념
+- [ ] EKS 네트워킹 (VPC CNI) 이해
+- [ ] EKS 보안 (IAM + RBAC) 개념
+- [ ] EKS 비용 구조 ($73/월 + 노드 비용)
+- [ ] Kubernetes 기본 객체 (Pod, Service, Deployment)
 
 ---
 
 ## 📝 핵심 정리
 
-### Kubernetes 핵심 개념
-1. **선언적 구성**: 원하는 상태 정의, 시스템이 실제 상태 조정
-2. **자동 복구**: 장애 감지 및 자동 복구 메커니즘
-3. **확장성**: 수평적/수직적 확장 지원
-4. **서비스 디스커버리**: 동적 환경에서 서비스 검색
-5. **롤링 업데이트**: 무중단 배포 및 롤백
+### SAA 관점에서의 핵심 개념
+1. **EKS = 관리형 Kubernetes**: AWS가 컨트롤 플레인 관리
+2. **표준 호환성**: 표준 Kubernetes API 제공
+3. **AWS 통합**: IAM, VPC, ELB 등과 네이티브 통합
+4. **선택 기준**: 멀티 클라우드 vs AWS 중심, 복잡성 vs 단순성
 
-### EKS 활용 시나리오
-- **멀티 클라우드 전략**: 클라우드 간 이식성
-- **복잡한 마이크로서비스**: 고급 오케스트레이션
-- **하이브리드 클라우드**: 온프레미스-클라우드 통합
-- **CI/CD 파이프라인**: GitOps 워크플로우
-
-### ECS vs EKS 선택 가이드
-- **ECS 선택**: AWS 중심, 간단한 워크로드, 낮은 운영 부담
-- **EKS 선택**: 멀티 클라우드, 복잡한 워크로드, Kubernetes 경험
+### 실무 적용 포인트
+- **마이그레이션**: 온프레미스 Kubernetes → EKS
+- **하이브리드**: 온프레미스 + AWS EKS 연동
+- **멀티 클라우드**: AWS EKS + GKE + AKS 통합 관리
 
 ---
 
-## 📊 학습 성과 측정
+## 📖 추가 학습 자료
 
-### 즉석 퀴즈 (5분)
-1. Kubernetes의 최소 배포 단위는?
-2. EKS 클러스터의 컨트롤 플레인은 누가 관리하나요?
-3. EKS와 ECS 중 멀티 클라우드 전략에 더 적합한 것은?
-
-### 오늘의 학습 목표 달성도
-- [ ] Kubernetes의 기본 개념과 아키텍처 이해
-- [ ] Amazon EKS의 핵심 기능 및 이점 파악
-- [ ] EKS 클러스터 생성 및 기본 구성 방법 습득
-- [ ] ECS와 EKS의 차이점 및 적합한 사용 사례 분석
-- [ ] SAA 시험 관련 핵심 개념 정리
-
----
-
-## 📖 참고 자료
-
-### 🏢 AWS 공식 문서
-- [Amazon EKS 사용자 가이드](https://docs.aws.amazon.com/eks/)
-- [EKS 워크숍](https://www.eksworkshop.com/)
-- [EKS 모범 사례](https://aws.github.io/aws-eks-best-practices/)
+### 🏢 AWS 공식 문서 (SAA 범위)
+- [Amazon EKS 개요](https://aws.amazon.com/eks/)
 - [EKS vs ECS 비교](https://aws.amazon.com/blogs/containers/amazon-ecs-vs-amazon-eks-making-sense-of-aws-container-services/)
 
-### 📝 SAA-C03 시험 자료
-- [AWS 컨테이너 서비스 개요](https://aws.amazon.com/containers/)
-- [Kubernetes 문서](https://kubernetes.io/docs/home/)
-- [CNCF 클라우드 네이티브 트레일 맵](https://landscape.cncf.io/)
+### 📚 심화 학습
+> 📖 **더 자세한 학습**: [EKS 심화 가이드](./eks-advanced-guide.md)에서 클러스터 생성, 네트워킹, 보안, 모니터링 등을 상세히 다룹니다.
 
 ---
 
 ## 🏠 과제 (선택사항)
 
-### EKS 탐색 실습
-1. **EKS 클러스터 배포**:
-   - eksctl로 클러스터 생성
-   - 관리형 노드 그룹 구성
-   - 기본 모니터링 설정
-
-2. **샘플 애플리케이션 배포**:
-   - 간단한 마이크로서비스 아키텍처 배포
-   - 서비스 및 인그레스 구성
-   - 스케일링 테스트
+### EKS 개념 정리
+1. **비교 분석**: ECS vs EKS 장단점 정리
+2. **시나리오 분석**: 주어진 요구사항에 따른 서비스 선택
+3. **비용 계산**: ECS vs EKS 비용 비교 (동일한 워크로드 기준)
 
 ---
 
-> 💡 **오늘의 핵심**: Kubernetes는 컨테이너 오케스트레이션의 사실상 표준이며, Amazon EKS는 AWS에서 완전 관리형 Kubernetes 서비스를 제공합니다. ECS는 AWS에 특화된 간단한 컨테이너 서비스인 반면, EKS는 멀티 클라우드 전략과 복잡한 마이크로서비스 아키텍처에 더 적합합니다!
+> 💡 **SAA 핵심**: EKS는 표준 Kubernetes를 AWS에서 관리형으로 제공하는 서비스입니다. 멀티 클라우드 전략이나 기존 Kubernetes 경험이 있을 때 선택하며, 단순한 컨테이너 워크로드라면 ECS가 더 적합합니다.
 
-> 🎯 **SAA 시험 TIP**: ECS와 EKS의 선택 기준을 명확히 이해하세요. 특히 "어떤 상황에서 어떤 서비스가 더 적합한지"는 시험에서 자주 출제되는 핵심 개념입니다. 멀티 클라우드 전략, 기존 Kubernetes 경험, 운영 복잡성, 비용 구조를 고려한 선택이 중요합니다!
+> 🎯 **시험 TIP**: "멀티 클라우드", "기존 Kubernetes", "표준 API"가 나오면 EKS를, "AWS 통합", "간단한 설정", "비용 최적화"가 나오면 ECS를 선택하세요!

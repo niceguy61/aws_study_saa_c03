@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="devGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498DB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980B9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="testGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F39C12;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E67E22;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#27AE60;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="registryGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#9B59B6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8E44AD;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2C3E50">
+    Docker 워크플로우 - "개발부터 배포까지"
+  </text>
+  <text x="400" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#7F8C8D">
+    "한 번 만들면 어디서나 동일하게 실행"
+  </text>
+  
+  <!-- Development Environment -->
+  <rect x="50" y="90" width="200" height="180" fill="url(#devGrad)" stroke="#2C3E50" stroke-width="2" rx="15"/>
+  <text x="150" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">
+    🖥️ 개발 환경
+  </text>
+  <text x="150" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="white">
+    Developer Laptop
+  </text>
+  
+  <!-- Dev Environment Details -->
+  <rect x="70" y="155" width="160" height="100" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1" rx="8"/>
+  <text x="150" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    환경 정보
+  </text>
+  <text x="80" y="195" font-family="Arial, sans-serif" font-size="11" fill="white">
+    OS: Windows 11
+  </text>
+  <text x="80" y="210" font-family="Arial, sans-serif" font-size="11" fill="white">
+    IDE: VS Code
+  </text>
+  <text x="80" y="225" font-family="Arial, sans-serif" font-size="11" fill="white">
+    Docker: 20.10.17
+  </text>
+  <text x="80" y="240" font-family="Arial, sans-serif" font-size="11" fill="white">
+    Node.js: v18.16.0
+  </text>
+  
+  <!-- Docker Registry -->
+  <rect x="300" y="90" width="200" height="180" fill="url(#registryGrad)" stroke="#2C3E50" stroke-width="2" rx="15"/>
+  <text x="400" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">
+    🏪 Docker Registry
+  </text>
+  <text x="400" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="white">
+    AWS ECR / Docker Hub
+  </text>
+  
+  <!-- Registry Images -->
+  <rect x="320" y="155" width="160" height="100" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1" rx="8"/>
+  <text x="400" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    저장된 이미지
+  </text>
+  <text x="330" y="195" font-family="Arial, sans-serif" font-size="11" fill="white">
+    📦 myapp:v1.0
+  </text>
+  <text x="330" y="210" font-family="Arial, sans-serif" font-size="11" fill="white">
+    📦 myapp:v1.1
+  </text>
+  <text x="330" y="225" font-family="Arial, sans-serif" font-size="11" fill="white">
+    📦 myapp:latest
+  </text>
+  <text x="330" y="240" font-family="Arial, sans-serif" font-size="11" fill="white">
+    🔒 Private Access
+  </text>
+  
+  <!-- Production Environment -->
+  <rect x="550" y="90" width="200" height="180" fill="url(#prodGrad)" stroke="#2C3E50" stroke-width="2" rx="15"/>
+  <text x="650" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">
+    🚀 운영 환경
+  </text>
+  <text x="650" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="white">
+    AWS ECS / EKS
+  </text>
+  
+  <!-- Prod Environment Details -->
+  <rect x="570" y="155" width="160" height="100" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1" rx="8"/>
+  <text x="650" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+    환경 정보
+  </text>
+  <text x="580" y="195" font-family="Arial, sans-serif" font-size="11" fill="white">
+    OS: Amazon Linux 2
+  </text>
+  <text x="580" y="210" font-family="Arial, sans-serif" font-size="11" fill="white">
+    Container: Fargate
+  </text>
+  <text x="580" y="225" font-family="Arial, sans-serif" font-size="11" fill="white">
+    Scale: Auto Scaling
+  </text>
+  <text x="580" y="240" font-family="Arial, sans-serif" font-size="11" fill="white">
+    Load Balancer: ALB
+  </text>
+  
+  <!-- Workflow Steps -->
+  <rect x="50" y="300" width="700" height="250" fill="white" stroke="#BDC3C7" stroke-width="2" rx="15"/>
+  <text x="400" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#2C3E50">
+    🔄 Docker 워크플로우 단계
+  </text>
+  
+  <!-- Step 1: Code & Dockerfile -->
+  <rect x="80" y="350" width="120" height="80" fill="#EBF5FB" stroke="#3498DB" stroke-width="2" rx="10"/>
+  <text x="140" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    1️⃣ 코드 작성
+  </text>
+  <text x="140" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    app.js 개발
+  </text>
+  <text x="140" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    Dockerfile 작성
+  </text>
+  <text x="140" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    로컬 테스트
+  </text>
+  
+  <!-- Step 2: Build Image -->
+  <rect x="220" y="350" width="120" height="80" fill="#FDF2E9" stroke="#F39C12" stroke-width="2" rx="10"/>
+  <text x="280" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    2️⃣ 이미지 빌드
+  </text>
+  <text x="280" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    docker build
+  </text>
+  <text x="280" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    레이어 생성
+  </text>
+  <text x="280" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    태그 지정
+  </text>
+  
+  <!-- Step 3: Push to Registry -->
+  <rect x="360" y="350" width="120" height="80" fill="#F4ECF7" stroke="#9B59B6" stroke-width="2" rx="10"/>
+  <text x="420" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    3️⃣ 레지스트리 푸시
+  </text>
+  <text x="420" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    docker push
+  </text>
+  <text x="420" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    ECR 업로드
+  </text>
+  <text x="420" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    버전 관리
+  </text>
+  
+  <!-- Step 4: Deploy -->
+  <rect x="500" y="350" width="120" height="80" fill="#E8F8F5" stroke="#27AE60" stroke-width="2" rx="10"/>
+  <text x="560" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    4️⃣ 배포 실행
+  </text>
+  <text x="560" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    docker pull
+  </text>
+  <text x="560" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    ECS 배포
+  </text>
+  <text x="560" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    서비스 실행
+  </text>
+  
+  <!-- Step 5: Monitor -->
+  <rect x="640" y="350" width="120" height="80" fill="#FDEDEC" stroke="#E74C3C" stroke-width="2" rx="10"/>
+  <text x="700" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C3E50">
+    5️⃣ 모니터링
+  </text>
+  <text x="700" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    CloudWatch
+  </text>
+  <text x="700" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    로그 확인
+  </text>
+  <text x="700" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7F8C8D">
+    성능 분석
+  </text>
+  
+  <!-- Workflow Arrows -->
+  <path d="M 200 390 L 220 390" stroke="#7F8C8D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 340 390 L 360 390" stroke="#7F8C8D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 480 390 L 500 390" stroke="#7F8C8D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 620 390 L 640 390" stroke="#7F8C8D" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  
+  <!-- Environment Connections -->
+  <path d="M 150 270 L 140 350" stroke="#3498DB" stroke-width="3" fill="none" marker-end="url(#arrowBlue)" stroke-dasharray="5,5"/>
+  <path d="M 400 270 L 420 350" stroke="#9B59B6" stroke-width="3" fill="none" marker-end="url(#arrowPurple)" stroke-dasharray="5,5"/>
+  <path d="M 650 270 L 560 350" stroke="#27AE60" stroke-width="3" fill="none" marker-end="url(#arrowGreen)" stroke-dasharray="5,5"/>
+  
+  <!-- Key Benefits -->
+  <rect x="80" y="450" width="640" height="80" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1" rx="10"/>
+  <text x="400" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2C3E50">
+    🎯 Docker 워크플로우의 핵심 장점
+  </text>
+  
+  <text x="120" y="500" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ✅ <tspan font-weight="bold">일관성</tspan>: 모든 환경에서 동일한 실행
+  </text>
+  <text x="120" y="515" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ✅ <tspan font-weight="bold">격리성</tspan>: 애플리케이션 간 충돌 방지
+  </text>
+  
+  <text x="420" y="500" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ✅ <tspan font-weight="bold">이식성</tspan>: 어떤 플랫폼에서도 실행 가능
+  </text>
+  <text x="420" y="515" font-family="Arial, sans-serif" font-size="12" fill="#2C3E50">
+    ✅ <tspan font-weight="bold">확장성</tspan>: 쉬운 스케일링과 배포
+  </text>
+  
+  <!-- Problem Solved -->
+  <rect x="50" y="560" width="700" height="30" fill="#E8F6F3" stroke="#27AE60" stroke-width="2" rx="10"/>
+  <text x="400" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E8449">
+    💡 해결된 문제: "내 컴퓨터에서는 잘 되는데..." → "어디서나 동일하게 실행됩니다!"
+  </text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#7F8C8D"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#3498DB"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#9B59B6"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 9,3" fill="#27AE60"/>
+    </marker>
+  </defs>
+</svg>
