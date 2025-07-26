@@ -1,4 +1,4 @@
-# Day 2-1: IAM 개념 및 구성 요소
+# ![IAM](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Security-Identity-Compliance/32/Arch_AWS-Identity-and-Access-Management_32.svg) Day 2-1: IAM 개념 및 구성 요소
 
 ## 📚 학습 목표
 - IAM(Identity and Access Management)의 핵심 개념 이해

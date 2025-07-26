@@ -1,4 +1,4 @@
-# Day 2-4-5: ElastiCache 캐싱 전략
+# ![ElastiCache](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Database/32/Arch_Amazon-ElastiCache_32.svg) Day 2-4-5: ElastiCache 캐싱 전략
 
 ## 📚 학습 목표
 - Redis와 Memcached의 차이점 및 적합한 사용 사례 이해

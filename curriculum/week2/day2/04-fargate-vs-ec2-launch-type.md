@@ -1,4 +1,4 @@
-# Day 2-2-4: Fargate vs EC2 Launch Type
+# ![Fargate](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Containers/32/Arch_AWS-Fargate_32.svg) Day 2-2-4: Fargate vs EC2 Launch Type
 
 ## 📚 학습 목표
 - 관리형 vs 자체 관리 컨테이너 실행 환경의 차이점 이해

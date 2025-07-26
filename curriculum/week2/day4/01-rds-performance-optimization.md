@@ -1,4 +1,4 @@
-# Day 2-4-1: RDS 성능 최적화
+# ![RDS](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Database/32/Arch_Amazon-RDS_32.svg) Day 2-4-1: RDS 성능 최적화
 
 ## 📚 학습 목표
 - 관계형 데이터베이스 성능에 영향을 미치는 주요 요소 이해

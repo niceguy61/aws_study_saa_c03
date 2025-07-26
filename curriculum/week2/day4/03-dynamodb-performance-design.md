@@ -1,4 +1,4 @@
-# Day 2-4-3: DynamoDB 성능 설계
+# ![DynamoDB](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Database/32/Arch_Amazon-DynamoDB_32.svg) Day 2-4-3: DynamoDB 성능 설계
 
 ## 📚 학습 목표
 - NoSQL 데이터베이스의 파티션 키 설계 원칙 이해

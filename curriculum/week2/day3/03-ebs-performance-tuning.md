@@ -1,4 +1,4 @@
-# Day 2-3-3: EBS 성능 튜닝
+# ![EBS](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-Elastic-Block-Store_32.svg) Day 2-3-3: EBS 성능 튜닝
 
 ## 📚 학습 목표
 - IOPS와 처리량의 개념 및 차이점 이해

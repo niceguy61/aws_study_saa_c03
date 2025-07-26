@@ -1,4 +1,4 @@
-# Day 4-1: VPC 개념 및 구성 요소
+# ![VPC](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Networking-Content-Delivery/32/Arch_Amazon-Virtual-Private-Cloud_32.svg) Day 4-1: VPC 개념 및 구성 요소
 
 ## 📚 학습 목표
 - VPC(Virtual Private Cloud)의 개념과 필요성 이해

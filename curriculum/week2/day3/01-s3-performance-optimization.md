@@ -1,4 +1,4 @@
-# Day 2-3-1: S3 성능 최적화
+# ![S3](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-Simple-Storage-Service_32.svg) Day 2-3-1: S3 성능 최적화
 
 ## 📚 학습 목표
 - S3 스토리지 클래스의 특성과 적합한 사용 사례 이해

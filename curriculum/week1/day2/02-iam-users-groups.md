@@ -1,4 +1,4 @@
-# Day 2-2: IAM 사용자 및 그룹 관리
+# ![IAM](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Security-Identity-Compliance/32/Arch_AWS-Identity-and-Access-Management_32.svg) Day 2-2: IAM 사용자 및 그룹 관리
 
 ## 📚 학습 목표
 - IAM 사용자 생성 및 권한 설정 실습

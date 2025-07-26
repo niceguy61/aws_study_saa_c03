@@ -1,4 +1,4 @@
-# Day 2-2-1: Lambda 서버리스 컴퓨팅
+# ![Lambda](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Compute/32/Arch_AWS-Lambda_32.svg) Day 2-2-1: Lambda 서버리스 컴퓨팅
 
 ## 📚 학습 목표
 - 서버리스 컴퓨팅의 개념과 장점 이해

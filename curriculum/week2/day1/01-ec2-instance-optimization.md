@@ -1,4 +1,4 @@
-# Day 2-1-1: EC2 인스턴스 최적화
+# ![EC2](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Compute/32/Arch_Amazon-EC2_32.svg) Day 2-1-1: EC2 인스턴스 최적화
 
 ## 📚 학습 목표
 - EC2 인스턴스 패밀리 및 유형별 특성 완전 이해

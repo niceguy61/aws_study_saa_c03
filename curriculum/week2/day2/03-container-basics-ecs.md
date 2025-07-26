@@ -1,4 +1,4 @@
-# Day 2-2-3: 컨테이너 기초 (ECS)
+# ![ECS](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Containers/32/Arch_Amazon-Elastic-Container-Service_32.svg) Day 2-2-3: 컨테이너 기초 (ECS)
 
 ## 📚 학습 목표
 - 컨테이너 기술의 기본 개념과 이점 이해

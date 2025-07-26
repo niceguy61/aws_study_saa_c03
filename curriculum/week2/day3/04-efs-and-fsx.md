@@ -1,4 +1,4 @@
-# Day 2-3-4: EFS 및 FSx
+# ![EFS](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-EFS_32.svg) Day 2-3-4: EFS 및 FSx
 
 ## 📚 학습 목표
 - 공유 파일 시스템의 개념과 사용 사례 이해

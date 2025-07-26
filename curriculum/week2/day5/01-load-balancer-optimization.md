@@ -1,4 +1,4 @@
-# Day 2-5-1: 로드 밸런서 최적화
+# ![ELB](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Networking-Content-Delivery/32/Arch_Elastic-Load-Balancing_32.svg) Day 2-5-1: 로드 밸런서 최적화
 
 ## 📚 학습 목표
 - ALB, NLB, GLB의 차이점 및 적합한 사용 사례 이해

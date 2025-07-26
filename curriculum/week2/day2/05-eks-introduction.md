@@ -1,4 +1,4 @@
-# Day 2-2-5: EKS 소개
+# ![EKS](../../../aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Containers/32/Arch_Amazon-Elastic-Kubernetes-Service_32.svg) Day 2-2-5: EKS 소개
 
 ## 📚 학습 목표
 - Kubernetes 기본 개념 이해 (SAA 시험 범위)
