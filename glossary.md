@@ -80,7 +80,7 @@
 ### EC2 및 컴퓨팅
 | 용어 | 설명 | 관련 서비스 |
 |------|------|------------|
-| EC2 | Elastic Compute Cloud. 가상 서버 서비스 | EC2 |
+| ![EC2](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Compute/32/Arch_Amazon-EC2_32.svg) EC2 | Elastic Compute Cloud. 가상 서버 서비스 | EC2 |
 | AMI | Amazon Machine Image. EC2 인스턴스 생성을 위한 템플릿 | EC2 |
 | 인스턴스 유형 | EC2 인스턴스의 CPU, 메모리, 스토리지, 네트워킹 용량 조합 | EC2 |
 | 인스턴스 패밀리 | 특정 워크로드에 최적화된 인스턴스 그룹 (예: C5, M5, R5) | EC2 |
@@ -94,7 +94,7 @@
 ### Auto Scaling 및 로드 밸런싱
 | 용어 | 설명 | 관련 서비스 |
 |------|------|------------|
-| Auto Scaling | 수요에 따라 EC2 인스턴스 수를 자동으로 조정 | EC2 Auto Scaling |
+| ![Auto Scaling](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Compute/32/Arch_Amazon-EC2-Auto-Scaling_32.svg) Auto Scaling | 수요에 따라 EC2 인스턴스 수를 자동으로 조정 | EC2 Auto Scaling |
 | Auto Scaling 그룹 | Auto Scaling으로 관리되는 EC2 인스턴스 집합 | EC2 Auto Scaling |
 | 시작 템플릿 | Auto Scaling 그룹에서 인스턴스 생성 시 사용하는 설정 | EC2 Auto Scaling |
 | 스케일링 정책 | Auto Scaling 그룹의 확장/축소 규칙 | EC2 Auto Scaling |
@@ -112,7 +112,7 @@
 | 용어 | 설명 | 관련 서비스 |
 |------|------|------------|
 | 서버리스 컴퓨팅 | 서버 관리 없이 코드를 실행하는 컴퓨팅 모델 | Lambda |
-| Lambda | 서버리스 컴퓨팅 서비스 | Lambda |
+| ![Lambda](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Compute/32/Arch_AWS-Lambda_32.svg) Lambda | 서버리스 컴퓨팅 서비스 | Lambda |
 | 콜드 스타트 | Lambda 함수의 첫 실행 시 발생하는 지연 시간 | Lambda |
 | 웜 스타트 | 이미 초기화된 Lambda 함수의 빠른 실행 | Lambda |
 | Lambda Layer | Lambda 함수 간 코드 공유를 위한 패키징 메커니즘 | Lambda |
@@ -135,16 +135,16 @@
 ### AWS 컨테이너 서비스
 | 용어 | 설명 | 관련 서비스 |
 |------|------|------------|
-| ECR | Elastic Container Registry. AWS의 완전 관리형 컨테이너 이미지 레지스트리 | ECR |
-| ECS | Elastic Container Service. 완전 관리형 컨테이너 오케스트레이션 | ECS |
-| Fargate | 서버리스 컨테이너 실행 엔진 | ECS, EKS |
-| EKS | Elastic Kubernetes Service. 관리형 Kubernetes 서비스 | EKS |
+| ![ECR](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Containers/32/Arch_Amazon-Elastic-Container-Registry_32.svg) ECR | Elastic Container Registry. AWS의 완전 관리형 컨테이너 이미지 레지스트리 | ECR |
+| ![ECS](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Containers/32/Arch_Amazon-Elastic-Container-Service_32.svg) ECS | Elastic Container Service. 완전 관리형 컨테이너 오케스트레이션 | ECS |
+| ![Fargate](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Containers/32/Arch_AWS-Fargate_32.svg) Fargate | 서버리스 컨테이너 실행 엔진 | ECS, EKS |
+| ![EKS](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Containers/32/Arch_Amazon-Elastic-Kubernetes-Service_32.svg) EKS | Elastic Kubernetes Service. 관리형 Kubernetes 서비스 | EKS |
 | Kubernetes | 컨테이너 오케스트레이션 플랫폼 | EKS |
 
 ### 스토리지
 | 용어 | 설명 | 관련 서비스 |
 |------|------|------------|
-| S3 | Simple Storage Service. 객체 스토리지 서비스 | S3 |
+| ![S3](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-Simple-Storage-Service_32.svg) S3 | Simple Storage Service. 객체 스토리지 서비스 | S3 |
 | S3 스토리지 클래스 | 데이터 접근 빈도와 중요도에 따른 스토리지 옵션 | S3 |
 | S3 Standard | 자주 접근하는 데이터를 위한 기본 스토리지 클래스 | S3 |
 | S3 Standard-IA | 자주 접근하지 않는 데이터를 위한 스토리지 클래스 | S3 |
@@ -155,7 +155,7 @@
 | S3 수명 주기 정책 | 객체의 스토리지 클래스를 자동으로 전환하는 규칙 | S3 |
 | 멀티파트 업로드 | 대용량 파일을 여러 부분으로 나누어 병렬 업로드 | S3 |
 | Transfer Acceleration | CloudFront 엣지 로케이션을 통한 S3 업로드 가속화 | S3 |
-| EBS | Elastic Block Store. EC2용 블록 스토리지 | EBS |
+| ![EBS](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-Elastic-Block-Store_32.svg) EBS | Elastic Block Store. EC2용 블록 스토리지 | EBS |
 | EBS 볼륨 유형 | 성능과 비용에 따른 EBS 스토리지 옵션 | EBS |
 | gp3 | 범용 SSD 볼륨 (최신 세대) | EBS |
 | io2 | 프로비저닝된 IOPS SSD 볼륨 | EBS |
@@ -163,25 +163,25 @@
 | sc1 | 콜드 HDD 볼륨 | EBS |
 | IOPS | Input/Output Operations Per Second. 스토리지 성능 지표 | EBS |
 | 처리량 | 단위 시간당 전송할 수 있는 데이터량 | EBS |
-| EFS | Elastic File System. 완전 관리형 NFS 파일 시스템 | EFS |
-| FSx | 고성능 파일 시스템 서비스 | FSx |
-| Storage Gateway | 온프레미스와 AWS 스토리지 간의 하이브리드 연결 | Storage Gateway |
+| ![EFS](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-EFS_32.svg) EFS | Elastic File System. 완전 관리형 NFS 파일 시스템 | EFS |
+| ![FSx](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_Amazon-FSx_32.svg) FSx | 고성능 파일 시스템 서비스 | FSx |
+| ![Storage Gateway](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Storage/32/Arch_AWS-Storage-Gateway_32.svg) Storage Gateway | 온프레미스와 AWS 스토리지 간의 하이브리드 연결 | Storage Gateway |
 
 ### 데이터베이스
 | 용어 | 설명 | 관련 서비스 |
 |------|------|------------|
-| RDS | Relational Database Service. 관리형 관계형 데이터베이스 | RDS |
+| ![RDS](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Database/32/Arch_Amazon-RDS_32.svg) RDS | Relational Database Service. 관리형 관계형 데이터베이스 | RDS |
 | Multi-AZ | 고가용성을 위한 다중 가용 영역 배포 | RDS |
 | 읽기 복제본 | 읽기 성능 향상을 위한 데이터베이스 복제본 | RDS |
 | Performance Insights | RDS 성능 모니터링 및 분석 도구 | RDS |
-| DynamoDB | 완전 관리형 NoSQL 데이터베이스 서비스 | DynamoDB |
+| ![DynamoDB](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Database/32/Arch_Amazon-DynamoDB_32.svg) DynamoDB | 완전 관리형 NoSQL 데이터베이스 서비스 | DynamoDB |
 | 파티션 키 | DynamoDB 테이블에서 데이터 분산을 위한 기본 키 | DynamoDB |
 | 정렬 키 | DynamoDB에서 파티션 내 데이터 정렬을 위한 키 | DynamoDB |
 | GSI | Global Secondary Index. DynamoDB의 대체 쿼리 패턴 지원 | DynamoDB |
 | LSI | Local Secondary Index. 파티션 내 대체 정렬 키 | DynamoDB |
 | DynamoDB Streams | DynamoDB 테이블의 데이터 변경 사항을 캡처하는 기능 | DynamoDB |
 | Global Tables | DynamoDB의 다중 리전 복제 기능 | DynamoDB |
-| ElastiCache | 인메모리 캐싱 서비스 | ElastiCache |
+| ![ElastiCache](aws-asset-icon/Architecture-Service-Icons_02072025/Arch_Database/32/Arch_Amazon-ElastiCache_32.svg) ElastiCache | 인메모리 캐싱 서비스 | ElastiCache |
 | Redis | 고급 데이터 구조를 지원하는 인메모리 데이터베이스 | ElastiCache |
 | Memcached | 단순한 키-값 인메모리 캐시 | ElastiCache |
 
