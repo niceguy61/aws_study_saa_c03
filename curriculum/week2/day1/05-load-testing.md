@@ -151,22 +151,139 @@ Apache Bench (ab) 소개:
 - 결과 상세 보고서
 ```
 
-#### EC2 인스턴스에 설치 및 구성
+#### 테스트 웹 서버 구성 (Amazon Linux 2023)
+
+**1단계: 간단한 웹 서버 설치 및 구성**
+```bash
+#!/bin/bash
+# setup-webserver.sh - Amazon Linux 2023용 웹 서버 설정 스크립트
+
+# 시스템 업데이트
+sudo dnf update -y
+
+# Apache 웹 서버 설치
+sudo dnf install -y httpd
+
+# 웹 서버 시작 및 부팅 시 자동 시작 설정
+sudo systemctl start httpd
+sudo systemctl enable httpd
+
+# 방화벽 설정 (80 포트 허용)
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --reload
+
+# 간단한 테스트 페이지 생성
+sudo tee /var/www/html/index.html > /dev/null <<EOF
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Load Test Server</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .info { background: #f0f0f0; padding: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Load Test Server</h1>
+        <div class="info">
+            <p><strong>Server Time:</strong> $(date)</p>
+            <p><strong>Hostname:</strong> $(hostname)</p>
+            <p><strong>Instance ID:</strong> $(curl -s http://169.254.169.254/latest/meta-data/instance-id)</p>
+            <p><strong>Availability Zone:</strong> $(curl -s http://169.254.169.254/latest/meta-data/placement/availability-zone)</p>
+        </div>
+        <h2>Test Endpoints</h2>
+        <ul>
+            <li><a href="/">/</a> - Main page</li>
+            <li><a href="/health">/health</a> - Health check</li>
+            <li><a href="/load">/load</a> - CPU load simulation</li>
+            <li><a href="/memory">/memory</a> - Memory usage simulation</li>
+        </ul>
+    </div>
+</body>
+</html>
+EOF
+
+# 헬스 체크 엔드포인트
+sudo tee /var/www/html/health.html > /dev/null <<EOF
+{"status": "healthy", "timestamp": "$(date -Iseconds)", "server": "$(hostname)"}
+EOF
+
+# CPU 부하 시뮬레이션 페이지
+sudo tee /var/www/html/load.html > /dev/null <<EOF
+<!DOCTYPE html>
+<html>
+<head><title>CPU Load Test</title></head>
+<body>
+    <h1>CPU Load Simulation</h1>
+    <p>This page simulates CPU load for testing purposes.</p>
+    <script>
+        // CPU 집약적 작업 시뮬레이션
+        function cpuIntensiveTask() {
+            const start = Date.now();
+            let result = 0;
+            for (let i = 0; i < 1000000; i++) {
+                result += Math.sqrt(i) * Math.random();
+            }
+            return result;
+        }
+        
+        const loadResult = cpuIntensiveTask();
+        document.write('<p>Load test completed. Result: ' + loadResult.toFixed(2) + '</p>');
+        document.write('<p>Processing time: ' + (Date.now() - performance.now()).toFixed(2) + 'ms</p>');
+    </script>
+</body>
+</html>
+EOF
+
+# 메모리 사용 시뮬레이션 페이지
+sudo tee /var/www/html/memory.html > /dev/null <<EOF
+<!DOCTYPE html>
+<html>
+<head><title>Memory Usage Test</title></head>
+<body>
+    <h1>Memory Usage Simulation</h1>
+    <p>This page simulates memory usage for testing purposes.</p>
+    <script>
+        // 메모리 사용 시뮬레이션
+        const memoryArray = [];
+        for (let i = 0; i < 100000; i++) {
+            memoryArray.push(new Array(100).fill(Math.random()));
+        }
+        document.write('<p>Memory test completed. Array length: ' + memoryArray.length + '</p>');
+        document.write('<p>Estimated memory usage: ~' + (memoryArray.length * 100 * 8 / 1024 / 1024).toFixed(2) + ' MB</p>');
+    </script>
+</body>
+</html>
+EOF
+
+# 서버 상태 확인
+sudo systemctl status httpd
+
+echo "✅ 웹 서버 설정 완료!"
+echo "🌐 브라우저에서 http://$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4) 접속 가능"
+echo "🔧 부하 테스트 준비 완료"
 ```
-Amazon Linux 2에 설치:
+
+**2단계: 스크립트 실행**
+```bash
+# 스크립트 파일 생성
+vim setup-webserver.sh
+
+# 실행 권한 부여
+chmod +x setup-webserver.sh
+
+# 스크립트 실행
+./setup-webserver.sh
+```
+
+#### Apache Bench 설치 및 구성
+```
+Amazon Linux 2023에 설치:
 ```bash
 # Apache Bench 설치
-sudo yum install -y httpd-tools
-
-# 버전 확인
-ab -V
-```
-
-Ubuntu에 설치:
-```bash
-# Apache Bench 설치
-sudo apt-get update
-sudo apt-get install -y apache2-utils
+sudo dnf install -y httpd-tools
 
 # 버전 확인
 ab -V
