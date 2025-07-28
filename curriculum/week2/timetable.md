@@ -21,6 +21,7 @@
 - [컨테이너 기초 ECS](day2/03-container-basics-ecs.md)
 - [Fargate vs EC2 Launch Type](day2/04-fargate-vs-ec2-launch-type.md)
 - [EKS 소개](day2/05-eks-introduction.md)
+- [ECS vs EKS 상세 비교](day2/06-ecs-vs-eks-detailed-comparison.md)
 
 ### Day 3: 스토리지 최적화
 - [S3 성능 최적화](day3/01-s3-performance-optimization.md)
@@ -36,8 +37,12 @@
 - [DynamoDB 고급 기능](day4/04-dynamodb-advanced-features.md)
 - [ElastiCache 캐싱 전략](day4/05-elasticache-caching-strategies.md)
 
-### Day 5: 네트워크 & 로드 밸런싱
-- [로드 밸런서 최적화](day5/01-load-balancer-optimization.md)
+### Day 5: 로드 밸런서 & CDN + Week2 종합 정리
+- [로드 밸런서 기초](day5/01-load-balancer-optimization.md)
+- [CloudFront 기초](day5/02-cloudfront-basics.md)
+- [Week2 통합 실습](day5/03-week2-integration-lab.md)
+- [Week2 복습 및 평가](day5/04-week2-review-and-exam.md)
+- [일일 정리](day5/05-daily-summary.md)
 
 ---
 
@@ -128,10 +133,11 @@
 - **사례**: 언제 ECS vs EKS를 선택할까?
 - **📖 교재**: [EKS 소개](day2/05-eks-introduction.md)
 
-### 🕘 17:30 - 18:00 | 일일 정리 & Q&A
+### 🕘 17:30 - 18:00 | ECS vs EKS 상세 비교 & 일일 정리
+- **강의**: ECS와 EKS 선택 기준 및 실무 고려사항
 - **퀴즈**: 서버리스 및 컨테이너 개념 확인 (15문항)
 - **과제**: 마이크로서비스 아키텍처 설계
-- **📖 교재**: [일일 정리](day2/06-daily-summary.md) *(예정)*
+- **📖 교재**: [ECS vs EKS 상세 비교](day2/06-ecs-vs-eks-detailed-comparison.md)
 
 ---
 
@@ -229,49 +235,51 @@
 
 ---
 
-## 📚 Day 5: 네트워크 & CDN
+## � Day 5: 로트드 밸런서 & CDN 기초 + Week2 종합 정리
 
-### 🕘 09:00 - 10:30 | 로드 밸런서 최적화
-- **강의**: ALB vs NLB vs GLB (교통 정리 시스템)
-- **실습**: Application Load Balancer 고급 라우팅
-- **실습**: 타겟 그룹 헬스 체크 최적화
-- **📖 교재**: [로드 밸런서 최적화](day5/01-load-balancer-optimization.md)
+### 🕘 09:00 - 10:30 | 로드 밸런서 기초
+- **강의**: ALB vs NLB 차이점 (교통 정리 vs 고속도로 분기점)
+- **사례**: 넷플릭스 글로벌 스트리밍 + 대학교 식당 줄서기
+- **실습**: 경로 기반 라우팅 및 헬스 체크 설정
+- **📖 교재**: [로드 밸런서 기초](day5/01-load-balancer-optimization.md)
 
 ### 🕘 10:30 - 10:45 | 휴식
 
-### 🕘 10:45 - 12:00 | 로드 밸런서 고급 기능
-- **강의**: 타겟 그룹 헬스 체크 최적화
-- **실습**: 가중치 기반 라우팅 및 A/B 테스트
-- **실습**: 고정 세션 및 슬로우 스타트 구성
-- **📖 교재**: [로드 밸런서 최적화](day5/01-load-balancer-optimization.md) *(계속)*
+### 🕘 10:45 - 12:00 | CloudFront 기초
+- **강의**: CDN 개념 (전국 편의점 체인 비유)
+- **실습**: CloudFront 배포 생성 및 캐싱 설정
+- **실습**: 성능 테스트 및 캐시 히트율 확인
+- **📖 교재**: [CloudFront 기초](day5/02-cloudfront-basics.md)
 
 ### 🕘 12:00 - 13:00 | 점심시간
 
-### 🕘 13:00 - 14:30 | 네트워크 성능 최적화
-- **강의**: CloudFront vs Global Accelerator 비교
-- **실습**: 지연 시간 측정 및 최적화
-- **사례**: 글로벌 서비스 네트워크 전략
-- **📖 교재**: [로드 밸런서 최적화](day5/01-load-balancer-optimization.md) *(고급 내용)*
+### 🕘 13:00 - 14:30 | Week2 통합 실습
+- **프로젝트**: 대학교 온라인 수강신청 시스템 구축
+- **실습**: EC2 + Auto Scaling + ALB + CloudFront 연동
+- **실습**: 3-tier 아키텍처 구현 및 부하 테스트
+- **📖 교재**: [Week2 통합 실습](day5/03-week2-integration-lab.md)
 
 ### 🕘 14:30 - 14:45 | 휴식
 
-### 🕘 14:45 - 16:00 | 주간 과제 설명 및 시작
-- **과제**: "고성능 웹 애플리케이션 아키텍처 설계"
-- **시나리오**: 대규모 트래픽 처리 시스템 구축
-- **가이드**: 성능 측정 및 모니터링 방법
+### 🕘 14:45 - 16:00 | Week2 복습 및 평가 (1부)
+- **정리**: Week2 핵심 내용 종합 정리
+- **모의고사**: SAA-C03 형식 문제 15문항
+- **해설**: 문제별 상세 해설 및 학습 포인트
+- **📖 교재**: [Week2 복습 및 평가](day5/04-week2-review-and-exam.md)
 
 ### 🕘 16:00 - 16:15 | 휴식
 
-### 🕘 16:15 - 17:30 | 2주차 종합 정리
-- **복습**: EC2부터 네트워크까지 통합 아키텍처
-- **실습**: 전체 시스템 성능 테스트
-- **토론**: 실제 기업 사례 분석 (Netflix, 배달의민족, 카카오뱅크, 쿠팡)
+### 🕘 16:15 - 17:30 | Week2 복습 및 평가 (2부)
+- **시나리오**: 실무 문제 해결 (성능 저하, 서비스 중단, 비용 급증)
+- **분석**: 개인별 취약점 분석 및 보완 방법
+- **토론**: 실제 기업 사례 분석 및 적용 방안
+- **�  교재**: [Week2 복습 및 평가](day5/04-week2-review-and-exam.md) *(계속)*
 
-### 🕘 17:30 - 18:00 | 주간 평가 & 다음 주 준비
-- **시험**: 2주차 종합 평가 (30문항)
-- **피드백**: 개별 성능 최적화 상담
-- **예고**: 3주차 비용 최적화 내용 소개
-- **📖 교재**: [주간 정리](day5/02-weekly-summary.md) *(예정)*
+### 🕘 17:30 - 18:00 | 일일 정리 & Week3 준비
+- **퀴즈**: Day 5 이해도 점검 (15문항)
+- **정리**: Week2 최종 성과 정리 및 SAA 시험 준비도 확인
+- **예고**: Week3 비용 최적화 아키텍처 미리보기
+- **📖 교재**: [일일 정리](day5/05-daily-summary.md)
 
 ---
 
