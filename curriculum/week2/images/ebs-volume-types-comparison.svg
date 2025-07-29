@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #34495e; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #2c3e50; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #7f8c8d; }
+      .gp3 { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .io2 { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .st1 { fill: #f39c12; stroke: #e67e22; stroke-width: 2; }
+      .sc1 { fill: #95a5a6; stroke: #7f8c8d; stroke-width: 2; }
+      .header { fill: #34495e; }
+    </style>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" class="title">EBS 볼륨 유형별 성능 및 특성 비교</text>
+  
+  <!-- Table Header -->
+  <rect x="50" y="60" width="800" height="40" class="header" rx="5"/>
+  <text x="100" y="85" text-anchor="middle" class="text" fill="white">볼륨 유형</text>
+  <text x="200" y="85" text-anchor="middle" class="text" fill="white">최대 IOPS</text>
+  <text x="300" y="85" text-anchor="middle" class="text" fill="white">최대 처리량</text>
+  <text x="420" y="85" text-anchor="middle" class="text" fill="white">지연 시간</text>
+  <text x="540" y="85" text-anchor="middle" class="text" fill="white">내구성</text>
+  <text x="680" y="85" text-anchor="middle" class="text" fill="white">적합한 워크로드</text>
+  <text x="800" y="85" text-anchor="middle" class="text" fill="white">비용</text>
+  
+  <!-- gp3 Row -->
+  <rect x="50" y="100" width="800" height="60" class="gp3" rx="3"/>
+  <text x="100" y="125" text-anchor="middle" class="text" fill="white">gp3</text>
+  <text x="100" y="140" text-anchor="middle" class="small-text" fill="white">(범용 SSD)</text>
+  <text x="200" y="130" text-anchor="middle" class="text" fill="white">16,000</text>
+  <text x="300" y="130" text-anchor="middle" class="text" fill="white">1,000 MB/s</text>
+  <text x="420" y="130" text-anchor="middle" class="text" fill="white">밀리초</text>
+  <text x="540" y="130" text-anchor="middle" class="text" fill="white">99.8-99.9%</text>
+  <text x="680" y="120" text-anchor="middle" class="small-text" fill="white">웹 서버, 개발환경</text>
+  <text x="680" y="135" text-anchor="middle" class="small-text" fill="white">중간 규모 DB</text>
+  <text x="800" y="130" text-anchor="middle" class="text" fill="white">$$</text>
+  
+  <!-- io2 Row -->
+  <rect x="50" y="160" width="800" height="60" class="io2" rx="3"/>
+  <text x="100" y="185" text-anchor="middle" class="text" fill="white">io2</text>
+  <text x="100" y="200" text-anchor="middle" class="small-text" fill="white">(프로비저닝 IOPS)</text>
+  <text x="200" y="190" text-anchor="middle" class="text" fill="white">64,000</text>
+  <text x="300" y="190" text-anchor="middle" class="text" fill="white">1,000 MB/s</text>
+  <text x="420" y="190" text-anchor="middle" class="text" fill="white">밀리초 미만</text>
+  <text x="540" y="190" text-anchor="middle" class="text" fill="white">99.999%</text>
+  <text x="680" y="180" text-anchor="middle" class="small-text" fill="white">고성능 DB</text>
+  <text x="680" y="195" text-anchor="middle" class="small-text" fill="white">미션 크리티컬</text>
+  <text x="800" y="190" text-anchor="middle" class="text" fill="white">$$$$</text>
+  
+  <!-- st1 Row -->
+  <rect x="50" y="220" width="800" height="60" class="st1" rx="3"/>
+  <text x="100" y="245" text-anchor="middle" class="text" fill="white">st1</text>
+  <text x="100" y="260" text-anchor="middle" class="small-text" fill="white">(처리량 최적화)</text>
+  <text x="200" y="250" text-anchor="middle" class="text" fill="white">500</text>
+  <text x="300" y="250" text-anchor="middle" class="text" fill="white">500 MB/s</text>
+  <text x="420" y="250" text-anchor="middle" class="text" fill="white">수십 밀리초</text>
+  <text x="540" y="250" text-anchor="middle" class="text" fill="white">99.8-99.9%</text>
+  <text x="680" y="240" text-anchor="middle" class="small-text" fill="white">빅데이터 분석</text>
+  <text x="680" y="255" text-anchor="middle" class="small-text" fill="white">로그 처리</text>
+  <text x="800" y="250" text-anchor="middle" class="text" fill="white">$</text>
+  
+  <!-- sc1 Row -->
+  <rect x="50" y="280" width="800" height="60" class="sc1" rx="3"/>
+  <text x="100" y="305" text-anchor="middle" class="text" fill="white">sc1</text>
+  <text x="100" y="320" text-anchor="middle" class="small-text" fill="white">(콜드 HDD)</text>
+  <text x="200" y="310" text-anchor="middle" class="text" fill="white">250</text>
+  <text x="300" y="310" text-anchor="middle" class="text" fill="white">250 MB/s</text>
+  <text x="420" y="310" text-anchor="middle" class="text" fill="white">수십 밀리초</text>
+  <text x="540" y="310" text-anchor="middle" class="text" fill="white">99.8-99.9%</text>
+  <text x="680" y="300" text-anchor="middle" class="small-text" fill="white">콜드 데이터</text>
+  <text x="680" y="315" text-anchor="middle" class="small-text" fill="white">아카이브</text>
+  <text x="800" y="310" text-anchor="middle" class="text" fill="white">$</text>
+  
+  <!-- Performance Chart -->
+  <text x="450" y="380" text-anchor="middle" class="subtitle">성능 비교 차트</text>
+  
+  <!-- IOPS Chart -->
+  <text x="150" y="410" text-anchor="middle" class="text">IOPS 성능</text>
+  <rect x="100" y="420" width="100" height="20" fill="#ecf0f1" stroke="#bdc3c7"/>
+  
+  <!-- gp3 bar -->
+  <rect x="100" y="420" width="40" height="20" class="gp3"/>
+  <text x="120" y="435" text-anchor="middle" class="small-text" fill="white">gp3</text>
+  
+  <!-- io2 bar -->
+  <rect x="100" y="445" width="80" height="20" class="io2"/>
+  <text x="140" y="460" text-anchor="middle" class="small-text" fill="white">io2</text>
+  
+  <!-- st1 bar -->
+  <rect x="100" y="470" width="5" height="20" class="st1"/>
+  <text x="110" y="485" text-anchor="middle" class="small-text" fill="white">st1</text>
+  
+  <!-- sc1 bar -->
+  <rect x="100" y="495" width="3" height="20" class="sc1"/>
+  <text x="108" y="510" text-anchor="middle" class="small-text" fill="white">sc1</text>
+  
+  <!-- Throughput Chart -->
+  <text x="350" y="410" text-anchor="middle" class="text">처리량 성능</text>
+  <rect x="300" y="420" width="100" height="20" fill="#ecf0f1" stroke="#bdc3c7"/>
+  
+  <!-- gp3 bar -->
+  <rect x="300" y="420" width="50" height="20" class="gp3"/>
+  <text x="325" y="435" text-anchor="middle" class="small-text" fill="white">gp3</text>
+  
+  <!-- io2 bar -->
+  <rect x="300" y="445" width="50" height="20" class="io2"/>
+  <text x="325" y="460" text-anchor="middle" class="small-text" fill="white">io2</text>
+  
+  <!-- st1 bar -->
+  <rect x="300" y="470" width="60" height="20" class="st1"/>
+  <text x="330" y="485" text-anchor="middle" class="small-text" fill="white">st1</text>
+  
+  <!-- sc1 bar -->
+  <rect x="300" y="495" width="30" height="20" class="sc1"/>
+  <text x="315" y="510" text-anchor="middle" class="small-text" fill="white">sc1</text>
+  
+  <!-- Cost Chart -->
+  <text x="550" y="410" text-anchor="middle" class="text">비용 (상대적)</text>
+  <rect x="500" y="420" width="100" height="20" fill="#ecf0f1" stroke="#bdc3c7"/>
+  
+  <!-- gp3 bar -->
+  <rect x="500" y="420" width="30" height="20" class="gp3"/>
+  <text x="515" y="435" text-anchor="middle" class="small-text" fill="white">gp3</text>
+  
+  <!-- io2 bar -->
+  <rect x="500" y="445" width="80" height="20" class="io2"/>
+  <text x="540" y="460" text-anchor="middle" class="small-text" fill="white">io2</text>
+  
+  <!-- st1 bar -->
+  <rect x="500" y="470" width="20" height="20" class="st1"/>
+  <text x="510" y="485" text-anchor="middle" class="small-text" fill="white">st1</text>
+  
+  <!-- sc1 bar -->
+  <rect x="500" y="495" width="15" height="20" class="sc1"/>
+  <text x="507" y="510" text-anchor="middle" class="small-text" fill="white">sc1</text>
+  
+  <!-- Selection Guide -->
+  <rect x="50" y="540" width="800" height="120" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" rx="5"/>
+  <text x="450" y="565" text-anchor="middle" class="subtitle">워크로드별 선택 가이드</text>
+  
+  <text x="80" y="590" class="text">🎯 데이터베이스 (OLTP):</text>
+  <text x="250" y="590" class="small-text">io2 (일관된 고성능) 또는 고성능 gp3</text>
+  
+  <text x="80" y="610" class="text">🌐 웹 서버/애플리케이션:</text>
+  <text x="250" y="610" class="small-text">gp3 (균형잡힌 성능과 비용)</text>
+  
+  <text x="80" y="630" class="text">📊 빅데이터/분석:</text>
+  <text x="250" y="630" class="small-text">st1 (순차 읽기/쓰기 최적화)</text>
+  
+  <text x="450" y="590" class="text">💾 백업/아카이브:</text>
+  <text x="580" y="590" class="small-text">sc1 (최저 비용)</text>
+  
+  <text x="450" y="610" class="text">🚀 부팅 볼륨:</text>
+  <text x="580" y="610" class="small-text">gp3 (SSD 필수, 비용 효율적)</text>
+  
+  <text x="450" y="630" class="text">⚡ 고성능 컴퓨팅:</text>
+  <text x="580" y="630" class="small-text">io2 (극저지연, 고IOPS)</text>
+</svg>

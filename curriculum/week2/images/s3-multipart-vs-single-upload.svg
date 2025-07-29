@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #34495e; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #2c3e50; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #7f8c8d; }
+      .single-upload { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .multipart-upload { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .arrow { fill: none; stroke: #2c3e50; stroke-width: 2; marker-end: url(#arrowhead); }
+      .success { fill: #27ae60; }
+      .failure { fill: #e74c3c; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">S3 업로드 방식 비교: 단일 업로드 vs 멀티파트 업로드</text>
+  
+  <!-- Single Upload Section -->
+  <text x="200" y="70" text-anchor="middle" class="subtitle">단일 업로드 (Single Upload)</text>
+  
+  <!-- Single upload visualization -->
+  <rect x="50" y="90" width="300" height="40" class="single-upload" rx="5"/>
+  <text x="200" y="115" text-anchor="middle" class="text" fill="white">1GB 파일 (단일 요청)</text>
+  
+  <line x1="200" y1="140" x2="200" y2="180" class="arrow"/>
+  
+  <!-- S3 bucket -->
+  <rect x="150" y="190" width="100" height="60" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="5"/>
+  <text x="200" y="215" text-anchor="middle" class="text">S3 버킷</text>
+  <text x="200" y="235" text-anchor="middle" class="small-text">85초 소요</text>
+  
+  <!-- Single upload characteristics -->
+  <text x="50" y="280" class="text">특징:</text>
+  <text x="50" y="300" class="small-text">• 네트워크 오류 시 전체 재시도</text>
+  <text x="50" y="315" class="small-text">• 단일 스레드 처리</text>
+  <text x="50" y="330" class="small-text">• 처리량: 12MB/s</text>
+  <text x="50" y="345" class="small-text">• 메모리 사용: 120MB</text>
+  
+  <!-- Multipart Upload Section -->
+  <text x="600" y="70" text-anchor="middle" class="subtitle">멀티파트 업로드 (Multipart Upload)</text>
+  
+  <!-- Multipart upload visualization -->
+  <rect x="450" y="90" width="60" height="25" class="multipart-upload" rx="3"/>
+  <text x="480" y="107" text-anchor="middle" class="small-text" fill="white">Part 1</text>
+  
+  <rect x="520" y="90" width="60" height="25" class="multipart-upload" rx="3"/>
+  <text x="550" y="107" text-anchor="middle" class="small-text" fill="white">Part 2</text>
+  
+  <rect x="590" y="90" width="60" height="25" class="multipart-upload" rx="3"/>
+  <text x="620" y="107" text-anchor="middle" class="small-text" fill="white">Part 3</text>
+  
+  <rect x="660" y="90" width="60" height="25" class="multipart-upload" rx="3"/>
+  <text x="690" y="107" text-anchor="middle" class="small-text" fill="white">Part 4</text>
+  
+  <text x="600" y="135" text-anchor="middle" class="small-text">각 25MB씩 병렬 업로드</text>
+  
+  <!-- Arrows from parts to S3 -->
+  <line x1="480" y1="125" x2="580" y2="180" class="arrow"/>
+  <line x1="550" y1="125" x2="590" y2="180" class="arrow"/>
+  <line x1="620" y1="125" x2="610" y2="180" class="arrow"/>
+  <line x1="690" y1="125" x2="620" y2="180" class="arrow"/>
+  
+  <!-- S3 bucket for multipart -->
+  <rect x="550" y="190" width="100" height="60" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="5"/>
+  <text x="600" y="215" text-anchor="middle" class="text">S3 버킷</text>
+  <text x="600" y="235" text-anchor="middle" class="small-text">35초 소요</text>
+  
+  <!-- Multipart characteristics -->
+  <text x="450" y="280" class="text">특징:</text>
+  <text x="450" y="300" class="small-text">• 부분 실패 시 해당 파트만 재시도</text>
+  <text x="450" y="315" class="small-text">• 병렬 처리 (5개 스레드)</text>
+  <text x="450" y="330" class="small-text">• 처리량: 29MB/s (2.4배 향상)</text>
+  <text x="450" y="345" class="small-text">• 메모리 사용: 220MB</text>
+  
+  <!-- Comparison -->
+  <rect x="300" y="380" width="200" height="80" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="5"/>
+  <text x="400" y="400" text-anchor="middle" class="subtitle">성능 비교</text>
+  <text x="320" y="420" class="small-text">• 업로드 시간: 85초 → 35초 (59% 단축)</text>
+  <text x="320" y="435" class="small-text">• 처리량: 12MB/s → 29MB/s (2.4배 향상)</text>
+  <text x="320" y="450" class="small-text">• 안정성: 전체 재시도 → 부분 재시도</text>
+</svg>

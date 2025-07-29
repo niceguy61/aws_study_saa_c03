@@ -251,6 +251,8 @@ Pixar 사장 짐 모리스의 평가:
 
 ## 🚀 Amazon EFS 성능 모드 (30분)
 
+![EFS Performance Modes](../images/efs-performance-modes.svg)
+
 ### EFS 성능 모드 비교
 
 #### 범용 vs 최대 I/O

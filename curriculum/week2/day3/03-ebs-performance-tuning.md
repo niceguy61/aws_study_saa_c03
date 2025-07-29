@@ -238,6 +238,8 @@ Pinterest CEO 벤 실버만의 평가:
 
 ## 🧩 EBS 볼륨 유형별 성능 특성 (30분)
 
+![EBS Volume Types Comparison](../images/ebs-volume-types-comparison.svg)
+
 ### SSD 기반 볼륨
 
 #### 범용 SSD (gp2/gp3)
@@ -326,6 +328,8 @@ io1 (이전 세대):
 ---
 
 ## 🛠️ gp3 볼륨 성능 조정 (40분)
+
+![gp2 vs gp3 Performance](../images/gp2-vs-gp3-performance.svg)
 
 ### gp3 성능 모델 이해
 

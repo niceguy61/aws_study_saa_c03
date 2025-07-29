@@ -206,6 +206,9 @@ S3 접두사 개념:
 ### 업로드 성능 최적화
 
 #### 멀티파트 업로드
+
+![S3 Multipart vs Single Upload](../images/s3-multipart-vs-single-upload.svg)
+
 ```
 멀티파트 업로드 개념:
 - 대용량 객체를 여러 부분으로 나누어 병렬 업로드
@@ -579,6 +582,8 @@ uploadFileWithMultipart(
 ---
 
 ## 🚄 Transfer Acceleration 설정 (25분)
+
+![S3 Transfer Acceleration](../images/s3-transfer-acceleration.svg)
 
 ### Transfer Acceleration 개념
 

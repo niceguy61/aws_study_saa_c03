@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #34495e; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #2c3e50; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #7f8c8d; }
+      .general { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .maxio { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .bursting { fill: #f39c12; stroke: #e67e22; stroke-width: 2; }
+      .provisioned { fill: #27ae60; stroke: #229954; stroke-width: 2; }
+      .elastic { fill: #9b59b6; stroke: #8e44ad; stroke-width: 2; }
+    </style>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">EFS 성능 모드 및 처리량 모드 비교</text>
+  
+  <!-- Performance Modes Section -->
+  <text x="400" y="70" text-anchor="middle" class="subtitle">성능 모드 (Performance Mode)</text>
+  
+  <!-- General Purpose Mode -->
+  <rect x="50" y="90" width="300" height="120" class="general" rx="5"/>
+  <text x="200" y="115" text-anchor="middle" class="text" fill="white">범용 모드 (General Purpose)</text>
+  
+  <text x="70" y="140" class="small-text" fill="white">• 최대 IOPS: 35,000</text>
+  <text x="70" y="155" class="small-text" fill="white">• 지연 시간: 1-2ms (낮음)</text>
+  <text x="70" y="170" class="small-text" fill="white">• 동시 연결: 수백 개</text>
+  <text x="70" y="185" class="small-text" fill="white">• 권장: 대부분의 워크로드</text>
+  <text x="70" y="200" class="small-text" fill="white">• 기본 선택</text>
+  
+  <!-- Max I/O Mode -->
+  <rect x="450" y="90" width="300" height="120" class="maxio" rx="5"/>
+  <text x="600" y="115" text-anchor="middle" class="text" fill="white">최대 I/O 모드 (Max I/O)</text>
+  
+  <text x="470" y="140" class="small-text" fill="white">• 최대 IOPS: 35,000+ (무제한)</text>
+  <text x="470" y="155" class="small-text" fill="white">• 지연 시간: 범용보다 높음</text>
+  <text x="470" y="170" class="small-text" fill="white">• 동시 연결: 수천 개</text>
+  <text x="470" y="185" class="small-text" fill="white">• 권장: 대규모 병렬 워크로드</text>
+  <text x="470" y="200" class="small-text" fill="white">• 생성 시에만 설정 가능</text>
+  
+  <!-- Throughput Modes Section -->
+  <text x="400" y="250" text-anchor="middle" class="subtitle">처리량 모드 (Throughput Mode)</text>
+  
+  <!-- Bursting Mode -->
+  <rect x="50" y="270" width="220" height="140" class="bursting" rx="5"/>
+  <text x="160" y="295" text-anchor="middle" class="text" fill="white">버스팅 모드</text>
+  <text x="160" y="310" text-anchor="middle" class="small-text" fill="white">(Bursting)</text>
+  
+  <text x="70" y="330" class="small-text" fill="white">• 기본 처리량:</text>
+  <text x="70" y="345" class="small-text" fill="white">  50MB/s/TB</text>
+  <text x="70" y="360" class="small-text" fill="white">• 버스트 처리량:</text>
+  <text x="70" y="375" class="small-text" fill="white">  100MB/s/TB</text>
+  <text x="70" y="390" class="small-text" fill="white">• 크레딧 기반</text>
+  <text x="70" y="405" class="small-text" fill="white">• 비용: 기본 요금만</text>
+  
+  <!-- Provisioned Mode -->
+  <rect x="290" y="270" width="220" height="140" class="provisioned" rx="5"/>
+  <text x="400" y="295" text-anchor="middle" class="text" fill="white">프로비저닝 모드</text>
+  <text x="400" y="310" text-anchor="middle" class="small-text" fill="white">(Provisioned)</text>
+  
+  <text x="310" y="330" class="small-text" fill="white">• 지정된 처리량:</text>
+  <text x="310" y="345" class="small-text" fill="white">  1MB/s부터 설정</text>
+  <text x="310" y="360" class="small-text" fill="white">• 크기와 무관:</text>
+  <text x="310" y="375" class="small-text" fill="white">  작은 FS도 고성능</text>
+  <text x="310" y="390" class="small-text" fill="white">• 일관된 성능</text>
+  <text x="310" y="405" class="small-text" fill="white">• 비용: 기본 + 처리량</text>
+  
+  <!-- Elastic Mode -->
+  <rect x="530" y="270" width="220" height="140" class="elastic" rx="5"/>
+  <text x="640" y="295" text-anchor="middle" class="text" fill="white">탄력적 모드</text>
+  <text x="640" y="310" text-anchor="middle" class="small-text" fill="white">(Elastic)</text>
+  
+  <text x="550" y="330" class="small-text" fill="white">• 자동 확장/축소:</text>
+  <text x="550" y="345" class="small-text" fill="white">  워크로드에 따라</text>
+  <text x="550" y="360" class="small-text" fill="white">• 최대 처리량:</text>
+  <text x="550" y="375" class="small-text" fill="white">  읽기 3GB/s, 쓰기 1GB/s</text>
+  <text x="550" y="390" class="small-text" fill="white">• 용량 계획 불필요</text>
+  <text x="550" y="405" class="small-text" fill="white">• 비용: 사용량 기반</text>
+  
+  <!-- Selection Guide -->
+  <rect x="50" y="440" width="700" height="130" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" rx="5"/>
+  <text x="400" y="465" text-anchor="middle" class="subtitle">선택 가이드</text>
+  
+  <text x="80" y="490" class="text">성능 모드 선택:</text>
+  <text x="80" y="505" class="small-text">• 범용 모드: 99%의 워크로드에 적합 (기본 권장)</text>
+  <text x="80" y="520" class="small-text">• 최대 I/O 모드: 1,000개 이상 동시 연결 또는 35,000 IOPS 초과 시</text>
+  
+  <text x="80" y="540" class="text">처리량 모드 선택:</text>
+  <text x="80" y="555" class="small-text">• 버스팅: 파일 시스템이 크고(>1TB) 일정한 워크로드</text>
+  <text x="450" y="505" class="small-text">• 프로비저닝: 작은 FS에 높은 성능 필요</text>
+  <text x="450" y="520" class="small-text">• 탄력적: 예측 불가능한 워크로드 (권장)</text>
+  <text x="450" y="555" class="small-text">• 탄력적: 관리 부담 최소화, 비용 최적화</text>
+</svg>

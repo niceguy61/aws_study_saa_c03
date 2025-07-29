@@ -11,7 +11,7 @@
 
 ## 🌉 Storage Gateway 유형별 특성 - "하이브리드 클라우드의 진화" (30분)
 
-![Storage Gateway Types](../images/storage-gateway-types.svg)
+![Storage Gateway Architecture](../images/storage-gateway-architecture.svg)
 
 ### Storage Gateway 개요 - 학술적 배경
 

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #34495e; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #2c3e50; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #7f8c8d; }
+      .gp2 { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .gp3 { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .burst { fill: #f39c12; stroke: #e67e22; stroke-width: 2; }
+      .baseline { fill: #95a5a6; stroke: #7f8c8d; stroke-width: 2; }
+      .grid { stroke: #ecf0f1; stroke-width: 1; }
+      .axis { stroke: #2c3e50; stroke-width: 2; }
+    </style>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">gp2 vs gp3 성능 모델 비교</text>
+  
+  <!-- gp2 Section -->
+  <text x="200" y="70" text-anchor="middle" class="subtitle">gp2 (이전 세대)</text>
+  
+  <!-- gp2 Performance Model -->
+  <rect x="50" y="90" width="300" height="200" fill="#fff5f5" stroke="#e74c3c" stroke-width="2" rx="5"/>
+  
+  <!-- Volume size axis -->
+  <line x1="70" y1="270" x2="330" y2="270" class="axis"/>
+  <text x="200" y="290" text-anchor="middle" class="small-text">볼륨 크기 (GB)</text>
+  
+  <!-- IOPS axis -->
+  <line x1="70" y1="270" x2="70" y2="110" class="axis"/>
+  <text x="40" y="190" text-anchor="middle" class="small-text" transform="rotate(-90 40 190)">IOPS</text>
+  
+  <!-- Grid lines -->
+  <line x1="70" y1="250" x2="330" y2="250" class="grid"/>
+  <line x1="70" y1="230" x2="330" y2="230" class="grid"/>
+  <line x1="70" y1="210" x2="330" y2="210" class="grid"/>
+  <line x1="70" y1="190" x2="330" y2="190" class="grid"/>
+  <line x1="70" y1="170" x2="330" y2="170" class="grid"/>
+  <line x1="70" y1="150" x2="330" y2="150" class="grid"/>
+  <line x1="70" y1="130" x2="330" y2="130" class="grid"/>
+  
+  <line x1="130" y1="270" x2="130" y2="110" class="grid"/>
+  <line x1="200" y1="270" x2="200" y2="110" class="grid"/>
+  <line x1="270" y1="270" x2="270" y2="110" class="grid"/>
+  
+  <!-- gp2 performance line (3 IOPS/GB) -->
+  <path d="M 70 270 L 200 190 L 270 150 L 330 130" fill="none" stroke="#e74c3c" stroke-width="3"/>
+  
+  <!-- Burst line -->
+  <line x1="70" y1="210" x2="200" y2="210" stroke="#f39c12" stroke-width="3" stroke-dasharray="5,5"/>
+  <text x="135" y="205" text-anchor="middle" class="small-text" fill="#f39c12">버스트 (3,000 IOPS)</text>
+  
+  <!-- Labels -->
+  <text x="80" y="285" class="small-text">100GB</text>
+  <text x="130" y="285" class="small-text">1TB</text>
+  <text x="200" y="285" class="small-text">3TB</text>
+  <text x="270" y="285" class="small-text">5TB</text>
+  
+  <text x="50" y="275" class="small-text">100</text>
+  <text x="50" y="215" class="small-text">3,000</text>
+  <text x="50" y="155" class="small-text">15,000</text>
+  <text x="50" y="135" class="small-text">16,000</text>
+  
+  <!-- gp2 characteristics -->
+  <text x="200" y="320" text-anchor="middle" class="text">특징:</text>
+  <text x="70" y="340" class="small-text">• 성능 = 볼륨 크기 × 3 IOPS/GB</text>
+  <text x="70" y="355" class="small-text">• 버스트 크레딧 시스템</text>
+  <text x="70" y="370" class="small-text">• 최대 16,000 IOPS (5,334GB 이상)</text>
+  <text x="70" y="385" class="small-text">• 크레딧 소진 시 기본 성능으로 제한</text>
+  
+  <!-- gp3 Section -->
+  <text x="600" y="70" text-anchor="middle" class="subtitle">gp3 (최신 세대)</text>
+  
+  <!-- gp3 Performance Model -->
+  <rect x="450" y="90" width="300" height="200" fill="#f0f8ff" stroke="#3498db" stroke-width="2" rx="5"/>
+  
+  <!-- Volume size axis -->
+  <line x1="470" y1="270" x2="730" y2="270" class="axis"/>
+  <text x="600" y="290" text-anchor="middle" class="small-text">볼륨 크기 (GB)</text>
+  
+  <!-- IOPS axis -->
+  <line x1="470" y1="270" x2="470" y2="110" class="axis"/>
+  <text x="440" y="190" text-anchor="middle" class="small-text" transform="rotate(-90 440 190)">IOPS</text>
+  
+  <!-- Grid lines -->
+  <line x1="470" y1="250" x2="730" y2="250" class="grid"/>
+  <line x1="470" y1="230" x2="730" y2="230" class="grid"/>
+  <line x1="470" y1="210" x2="730" y2="210" class="grid"/>
+  <line x1="470" y1="190" x2="730" y2="190" class="grid"/>
+  <line x1="470" y1="170" x2="730" y2="170" class="grid"/>
+  <line x1="470" y1="150" x2="730" y2="150" class="grid"/>
+  <line x1="470" y1="130" x2="730" y2="130" class="grid"/>
+  
+  <line x1="530" y1="270" x2="530" y2="110" class="grid"/>
+  <line x1="600" y1="270" x2="600" y2="110" class="grid"/>
+  <line x1="670" y1="270" x2="670" y2="110" class="grid"/>
+  
+  <!-- gp3 baseline performance (3,000 IOPS) -->
+  <line x1="470" y1="210" x2="730" y2="210" stroke="#3498db" stroke-width="3"/>
+  <text x="600" y="205" text-anchor="middle" class="small-text" fill="#3498db">기본 성능 (3,000 IOPS)</text>
+  
+  <!-- Provisioned IOPS line -->
+  <line x1="470" y1="130" x2="730" y2="130" stroke="#27ae60" stroke-width="3" stroke-dasharray="5,5"/>
+  <text x="600" y="125" text-anchor="middle" class="small-text" fill="#27ae60">프로비저닝 가능 (최대 16,000 IOPS)</text>
+  
+  <!-- Labels -->
+  <text x="480" y="285" class="small-text">100GB</text>
+  <text x="530" y="285" class="small-text">1TB</text>
+  <text x="600" y="285" class="small-text">3TB</text>
+  <text x="670" y="285" class="small-text">5TB</text>
+  
+  <text x="450" y="275" class="small-text">100</text>
+  <text x="450" y="215" class="small-text">3,000</text>
+  <text x="450" y="155" class="small-text">15,000</text>
+  <text x="450" y="135" class="small-text">16,000</text>
+  
+  <!-- gp3 characteristics -->
+  <text x="600" y="320" text-anchor="middle" class="text">특징:</text>
+  <text x="470" y="340" class="small-text">• 기본 성능: 3,000 IOPS (크기 무관)</text>
+  <text x="470" y="355" class="small-text">• 독립적 IOPS/처리량 프로비저닝</text>
+  <text x="470" y="370" class="small-text">• 최대 16,000 IOPS, 1,000 MB/s</text>
+  <text x="470" y="385" class="small-text">• 크레딧 시스템 없음 (일관된 성능)</text>
+  
+  <!-- Comparison -->
+  <rect x="200" y="420" width="400" height="150" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" rx="5"/>
+  <text x="400" y="445" text-anchor="middle" class="subtitle">주요 차이점</text>
+  
+  <text x="220" y="470" class="text">성능 모델:</text>
+  <text x="220" y="485" class="small-text">• gp2: 볼륨 크기에 비례 (3 IOPS/GB)</text>
+  <text x="220" y="500" class="small-text">• gp3: 크기와 무관한 기본 성능 + 독립 프로비저닝</text>
+  
+  <text x="220" y="520" class="text">비용 효율성:</text>
+  <text x="220" y="535" class="small-text">• gp3가 gp2 대비 20% 저렴</text>
+  <text x="220" y="550" class="small-text">• 작은 볼륨에서 높은 성능 필요 시 gp3가 훨씬 유리</text>
+</svg>

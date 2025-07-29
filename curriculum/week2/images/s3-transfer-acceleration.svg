@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #2c3e50; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #34495e; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #2c3e50; }
+      .small-text { font-family: Arial, sans-serif; font-size: 10px; fill: #7f8c8d; }
+      .user { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .edge { fill: #e67e22; stroke: #d35400; stroke-width: 2; }
+      .s3 { fill: #27ae60; stroke: #229954; stroke-width: 2; }
+      .slow-path { fill: none; stroke: #e74c3c; stroke-width: 3; stroke-dasharray: 5,5; }
+      .fast-path { fill: none; stroke: #27ae60; stroke-width: 3; }
+      .arrow { fill: none; stroke: #2c3e50; stroke-width: 2; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">S3 Transfer Acceleration 작동 원리</text>
+  
+  <!-- Standard Upload (Top) -->
+  <text x="400" y="70" text-anchor="middle" class="subtitle">표준 업로드 (느린 경로)</text>
+  
+  <!-- User in Asia -->
+  <circle cx="100" cy="120" r="30" class="user"/>
+  <text x="100" y="125" text-anchor="middle" class="text" fill="white">사용자</text>
+  <text x="100" y="160" text-anchor="middle" class="small-text">아시아 (서울)</text>
+  
+  <!-- Direct path to S3 -->
+  <path d="M 130 120 Q 400 80 670 120" class="slow-path"/>
+  <text x="400" y="90" text-anchor="middle" class="small-text" fill="#e74c3c">인터넷 경유 (느림, 불안정)</text>
+  
+  <!-- S3 Bucket in US -->
+  <rect x="650" y="90" width="80" height="60" class="s3" rx="5"/>
+  <text x="690" y="115" text-anchor="middle" class="text" fill="white">S3 버킷</text>
+  <text x="690" y="130" text-anchor="middle" class="small-text" fill="white">미국 동부</text>
+  <text x="690" y="170" text-anchor="middle" class="small-text">업로드 시간: 120초</text>
+  
+  <!-- Transfer Acceleration (Bottom) -->
+  <text x="400" y="250" text-anchor="middle" class="subtitle">Transfer Acceleration (빠른 경로)</text>
+  
+  <!-- User in Asia -->
+  <circle cx="100" cy="300" r="30" class="user"/>
+  <text x="100" y="305" text-anchor="middle" class="text" fill="white">사용자</text>
+  <text x="100" y="340" text-anchor="middle" class="small-text">아시아 (서울)</text>
+  
+  <!-- Edge Location -->
+  <rect x="250" y="270" width="80" height="60" class="edge" rx="5"/>
+  <text x="290" y="295" text-anchor="middle" class="text" fill="white">엣지</text>
+  <text x="290" y="310" text-anchor="middle" class="text" fill="white">로케이션</text>
+  <text x="290" y="350" text-anchor="middle" class="small-text">아시아 태평양</text>
+  
+  <!-- S3 Bucket -->
+  <rect x="650" y="270" width="80" height="60" class="s3" rx="5"/>
+  <text x="690" y="295" text-anchor="middle" class="text" fill="white">S3 버킷</text>
+  <text x="690" y="310" text-anchor="middle" class="small-text" fill="white">미국 동부</text>
+  <text x="690" y="350" text-anchor="middle" class="small-text">업로드 시간: 45초</text>
+  
+  <!-- Fast paths -->
+  <line x1="130" y1="300" x2="250" y2="300" class="fast-path"/>
+  <text x="190" y="290" text-anchor="middle" class="small-text" fill="#27ae60">빠른 로컬 연결</text>
+  
+  <line x1="330" y1="300" x2="650" y2="300" class="fast-path"/>
+  <text x="490" y="290" text-anchor="middle" class="small-text" fill="#27ae60">AWS 백본 네트워크</text>
+  
+  <!-- Performance Comparison -->
+  <rect x="50" y="400" width="700" height="150" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="5"/>
+  <text x="400" y="430" text-anchor="middle" class="subtitle">성능 비교</text>
+  
+  <!-- Standard upload stats -->
+  <rect x="80" y="450" width="300" height="80" fill="#ffebee" stroke="#e74c3c" stroke-width="1" rx="3"/>
+  <text x="230" y="470" text-anchor="middle" class="text">표준 업로드</text>
+  <text x="100" y="490" class="small-text">• 업로드 시간: 120초</text>
+  <text x="100" y="505" class="small-text">• 평균 속도: 8.5MB/s</text>
+  <text x="100" y="520" class="small-text">• 패킷 손실률: 2-5%</text>
+  
+  <!-- Transfer Acceleration stats -->
+  <rect x="420" y="450" width="300" height="80" fill="#e8f5e8" stroke="#27ae60" stroke-width="1" rx="3"/>
+  <text x="570" y="470" text-anchor="middle" class="text">Transfer Acceleration</text>
+  <text x="440" y="490" class="small-text">• 업로드 시간: 45초 (62% 단축)</text>
+  <text x="440" y="505" class="small-text">• 평균 속도: 22.8MB/s (2.7배 향상)</text>
+  <text x="440" y="520" class="small-text">• 패킷 손실률: 0.1% 미만</text>
+  
+  <!-- Key Benefits -->
+  <text x="400" y="580" text-anchor="middle" class="subtitle">주요 이점</text>
+  <text x="400" y="600" text-anchor="middle" class="small-text">✓ 전 세계 300+ 엣지 로케이션 활용  ✓ AWS 백본 네트워크 최적화  ✓ 자동 경로 선택</text>
+</svg>
