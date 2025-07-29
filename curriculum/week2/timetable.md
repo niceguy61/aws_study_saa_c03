@@ -23,12 +23,13 @@
 - [EKS 소개](day2/05-eks-introduction.md)
 - [ECS vs EKS 상세 비교](day2/06-ecs-vs-eks-detailed-comparison.md)
 
-### Day 3: 스토리지 최적화
+### Day 3: 스토리지 성능 최적화
 - [S3 성능 최적화](day3/01-s3-performance-optimization.md)
 - [S3 고급 기능](day3/02-s3-advanced-features.md)
 - [EBS 성능 튜닝](day3/03-ebs-performance-tuning.md)
 - [EFS 및 FSx](day3/04-efs-and-fsx.md)
 - [하이브리드 스토리지](day3/05-hybrid-storage.md)
+- [일일 정리](day3/06-daily-summary.md)
 
 ### Day 4: 데이터베이스 성능
 - [RDS 성능 최적화](day4/01-rds-performance-optimization.md)
@@ -184,7 +185,7 @@
 ### 🕘 17:30 - 18:00 | 일일 정리 & Q&A
 - **퀴즈**: 스토리지 최적화 개념 확인 (15문항)
 - **과제**: 데이터 수명주기별 스토리지 전략
-- **📖 교재**: [일일 정리](day3/06-daily-summary.md) *(예정)*
+- **📖 교재**: [일일 정리](day3/06-daily-summary.md)
 
 ---
 
