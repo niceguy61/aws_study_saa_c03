@@ -1,4 +1,4 @@
-# Day 2-2-6: ECS vs EKS 상세 비교
+# Day 2-2-5: ECS vs EKS 상세 비교
 
 ## 📚 학습 목표
 - ECS와 EKS의 상세한 기능 비교 및 분석
