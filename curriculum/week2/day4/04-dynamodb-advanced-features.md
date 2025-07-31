@@ -170,6 +170,7 @@ aws dynamodb update-table \
 ```
 
 모니터링 지표:
+```
 - ReplicationLatency
 - PendingReplicationCount
 - FailedReplicationCount
