@@ -1,0 +1,117 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#2c3e50">Gateway Load Balancer (GLB) 아키텍처</text>
+  
+  <!-- Internet -->
+  <circle cx="100" cy="100" r="40" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+  <text x="100" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">인터넷</text>
+  
+  <!-- User -->
+  <rect x="50" y="180" width="100" height="60" rx="10" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+  <text x="100" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">사용자</text>
+  <text x="100" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">요청</text>
+  
+  <!-- Gateway Load Balancer -->
+  <rect x="250" y="160" width="120" height="100" rx="10" fill="#9b59b6" stroke="#8e44ad" stroke-width="3"/>
+  <text x="310" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Gateway</text>
+  <text x="310" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Load</text>
+  <text x="310" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Balancer</text>
+  <text x="310" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">투명한 처리</text>
+  <text x="310" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">GENEVE 캡슐화</text>
+  
+  <!-- Security Appliances -->
+  <g id="security-appliances">
+    <!-- Firewall -->
+    <rect x="450" y="80" width="80" height="60" rx="5" fill="#e67e22" stroke="#d35400" stroke-width="2"/>
+    <text x="490" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">방화벽</text>
+    <text x="490" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Firewall</text>
+    
+    <!-- IPS/IDS -->
+    <rect x="450" y="160" width="80" height="60" rx="5" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+    <text x="490" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">IPS/IDS</text>
+    <text x="490" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">침입탐지</text>
+    
+    <!-- WAF -->
+    <rect x="450" y="240" width="80" height="60" rx="5" fill="#8e44ad" stroke="#7d3c98" stroke-width="2"/>
+    <text x="490" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">WAF</text>
+    <text x="490" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">웹방화벽</text>
+  </g>
+  
+  <!-- Application Servers -->
+  <rect x="600" y="160" width="120" height="100" rx="10" fill="#2ecc71" stroke="#27ae60" stroke-width="2"/>
+  <text x="660" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">애플리케이션</text>
+  <text x="660" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">서버</text>
+  <text x="660" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">웹서버</text>
+  <text x="660" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">API 서버</text>
+  <text x="660" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">데이터베이스</text>
+  
+  <!-- Traffic Flow Arrows -->
+  <!-- User to Internet -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+  </defs>
+  
+  <!-- User to GLB -->
+  <line x1="150" y1="210" x2="250" y2="210" stroke="#34495e" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="200" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#34495e">1. 요청</text>
+  
+  <!-- GLB to Security Appliances -->
+  <line x1="370" y1="190" x2="450" y2="110" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="370" y1="210" x2="450" y2="190" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="370" y1="230" x2="450" y2="270" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="410" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#e74c3c">2. 보안검사</text>
+  
+  <!-- Security Appliances back to GLB -->
+  <line x1="450" y1="120" x2="370" y2="200" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowhead)" stroke-dasharray="5,5"/>
+  <line x1="450" y1="200" x2="370" y2="220" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowhead)" stroke-dasharray="5,5"/>
+  <line x1="450" y1="280" x2="370" y2="240" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowhead)" stroke-dasharray="5,5"/>
+  <text x="410" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#27ae60">3. 검사완료</text>
+  
+  <!-- GLB to Application -->
+  <line x1="370" y1="210" x2="600" y2="210" stroke="#3498db" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="485" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3498db">4. 전달</text>
+  
+  <!-- Key Features Box -->
+  <rect x="50" y="350" width="700" height="200" rx="10" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+  <text x="400" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c3e50">GLB 핵심 특징</text>
+  
+  <!-- Feature 1: Transparent -->
+  <circle cx="80" cy="410" r="15" fill="#3498db"/>
+  <text x="80" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">1</text>
+  <text x="110" y="415" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50">투명한 처리: 사용자는 보안 검사를 인식하지 못함</text>
+  
+  <!-- Feature 2: Scalable -->
+  <circle cx="80" cy="440" r="15" fill="#e74c3c"/>
+  <text x="80" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">2</text>
+  <text x="110" y="445" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50">확장성: 보안 어플라이언스 자동 확장 및 부하 분산</text>
+  
+  <!-- Feature 3: High Availability -->
+  <circle cx="80" cy="470" r="15" fill="#27ae60"/>
+  <text x="80" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">3</text>
+  <text x="110" y="475" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50">고가용성: 보안 장비 장애 시 자동 우회 및 복구</text>
+  
+  <!-- Feature 4: Multi-vendor -->
+  <circle cx="80" cy="500" r="15" fill="#9b59b6"/>
+  <text x="80" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">4</text>
+  <text x="110" y="505" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50">다중 벤더: 여러 보안 솔루션 통합 운영 가능</text>
+  
+  <!-- Feature 5: GENEVE Protocol -->
+  <circle cx="400" cy="410" r="15" fill="#f39c12"/>
+  <text x="400" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">5</text>
+  <text x="430" y="415" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50">GENEVE 프로토콜: 네트워크 캡슐화로 투명한 전달</text>
+  
+  <!-- Feature 6: Layer 3 -->
+  <circle cx="400" cy="440" r="15" fill="#e67e22"/>
+  <text x="400" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">6</text>
+  <text x="430" y="445" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50">Layer 3 처리: 네트워크 레벨에서 투명하게 동작</text>
+  
+  <!-- Use Cases -->
+  <text x="400" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2c3e50">주요 사용 사례</text>
+  <text x="400" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">금융권 보안 규정 준수 • 멀티 클라우드 보안 통합 • 기존 보안 투자 활용</text>
+  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">Zero Trust 아키텍처 • 하이브리드 보안 환경 • 타사 보안 솔루션 연동</text>
+</svg>
