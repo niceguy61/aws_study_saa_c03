@@ -532,7 +532,6 @@ DNS 캐싱 고려사항:
 - 클라이언트 라이브러리 캐싱
 
 JVM DNS TTL 설정:
-```java
 // 애플리케이션 시작 시
 java.security.Security.setProperty("networkaddress.cache.ttl", "10");
 java.security.Security.setProperty("networkaddress.cache.negative.ttl", "2");
