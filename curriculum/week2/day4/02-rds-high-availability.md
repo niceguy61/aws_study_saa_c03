@@ -541,7 +541,6 @@ java.security.Security.setProperty("networkaddress.cache.negative.ttl", "2");
 - DNS 캐시 TTL 낮게 설정 (10-30초)
 - 연결 오류 즉시 DNS 재확인
 - 연결 풀에서 오래된 연결 제거
-```
 
 ---
 
