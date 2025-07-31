@@ -591,7 +591,6 @@ public OrderResult processOrder(String productId, int quantity, String userId) {
 ```
 
 #### 오류 처리 및 재시도 전략
-```
 오류 유형 및 처리:
 1. 조건부 검사 실패:
    - 비즈니스 로직 오류로 처리
@@ -609,7 +608,7 @@ public OrderResult processOrder(String productId, int quantity, String userId) {
    - Auto Scaling 검토
 
 재시도 구현 (Python):
-```python
+```
 import boto3
 import time
 import random
