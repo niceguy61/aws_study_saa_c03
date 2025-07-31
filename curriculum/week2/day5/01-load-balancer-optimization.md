@@ -405,6 +405,57 @@ GLB 도입 후 해결 (위 다이어그램 구현):
 📈 시스템 가용성 99.99% 달성
 ```
 
+### GLB Target Group의 특별한 특징
+
+#### ALB/NLB vs GLB Target Group 차이점
+```
+공통점:
+✅ 모두 Target Group 개념 사용
+✅ 헬스 체크 기능 제공
+✅ 여러 대상으로 트래픽 분산
+✅ Auto Scaling과 연동 가능
+
+GLB Target Group의 특별한 점:
+🔄 Flow Stickiness (플로우 고정성):
+   - 5-tuple (기본): 소스IP, 대상IP, 소스포트, 대상포트, 프로토콜
+   - 3-tuple: 소스IP, 대상IP, 프로토콜
+   - 2-tuple: 소스IP, 대상IP
+   - 같은 플로우는 항상 같은 보안 어플라이언스로 전달
+
+🌐 GENEVE 프로토콜 (포트 6081):
+   - ALB/NLB: HTTP/TCP 직접 전달
+   - GLB: GENEVE 캡슐화로 메타데이터 포함 전달
+   - 원본 패킷 정보 보존
+
+🎯 Target Failover 옵션:
+   - no_rebalance (기본): 기존 플로우 유지, 새 플로우만 재분산
+   - rebalance: 모든 플로우를 건강한 대상으로 재분산
+
+🔍 Layer 3 동작:
+   - ALB: Layer 7 (HTTP 헤더 기반)
+   - NLB: Layer 4 (TCP/UDP 포트 기반)
+   - GLB: Layer 3 (IP 패킷 기반, 모든 포트)
+```
+
+#### GLB Target Group 구성 예시
+```
+Target Group 설정:
+- 이름: security-appliances-tg
+- 프로토콜: GENEVE (포트 6081)
+- VPC: 보안 어플라이언스가 있는 VPC
+- 헬스 체크: TCP 또는 HTTP/HTTPS
+
+대상 등록:
+- 방화벽 인스턴스 1: i-1234567890abcdef0
+- 방화벽 인스턴스 2: i-0987654321fedcba0
+- IPS 인스턴스 1: i-abcdef1234567890
+- IPS 인스턴스 2: i-fedcba0987654321
+
+Flow Stickiness 설정:
+- 5-tuple: 동일한 연결은 같은 보안 어플라이언스 처리
+- 세션 상태 유지 및 일관된 보안 정책 적용
+```
+
 ### GLB 실습 시나리오 (이론)
 
 #### 실습 1: 기본 GLB 구성 (개념 이해)
@@ -418,14 +469,23 @@ GLB 도입 후 해결 (위 다이어그램 구현):
 
 구성 요소 (다이어그램 참조):
 - GLB: 트래픽 분산 및 헬스체크 (중앙 보라색 박스)
-- 보안 어플라이언스: 가상 방화벽 (EC2) (주황색 박스)
+- GLB Target Group: 보안 어플라이언스들을 그룹화
+  * 방화벽 인스턴스들 (주황색 박스)
+  * Flow Stickiness로 세션 유지
+  * GENEVE 프로토콜로 통신
 - 대상 애플리케이션: 웹 서버 (녹색 박스)
 
 트래픽 흐름 (다이어그램의 화살표 순서):
 1. 사용자 → GLB (투명한 수신)
-2. GLB → 방화벽 (GENEVE 캡슐화)
-3. 방화벽 → GLB (검사 완료)
-4. GLB → 웹서버 (최종 전달)
+2. GLB → Target Group 내 방화벽 선택 (Flow Stickiness 적용)
+3. GLB → 선택된 방화벽 (GENEVE 포트 6081로 캡슐화 전달)
+4. 방화벽 → GLB (GENEVE로 검사 완료 응답)
+5. GLB → 웹서버 (원본 패킷으로 복원하여 최종 전달)
+
+💡 **Target Group 포인트**:
+- 같은 5-tuple 플로우는 항상 같은 방화벽으로 전달
+- 방화벽 장애 시 Target Group에서 자동 제외
+- 새로운 방화벽 추가 시 Target Group에 자동 포함
 ```
 
 #### 실습 2: 다중 보안 계층 구성 (고급)
@@ -851,6 +911,16 @@ D) Route 53으로 보안 솔루션 라우팅
 **정답**: B) 각 보안 솔루션마다 별도의 GLB 구성  
 **해설**: 각 보안 솔루션마다 별도의 GLB를 구성하면 독립적인 확장성과 관리가 가능하며, 특정 솔루션의 장애가 다른 솔루션에 영향을 주지 않습니다. GLB는 보안 어플라이언스 통합에 특화되어 있어 이런 시나리오에 최적입니다.
 
+**문제 6**: GLB에서 동일한 클라이언트 연결이 항상 같은 보안 어플라이언스로 전달되도록 하는 기능은 무엇입니까?
+
+A) Session Affinity  
+B) Flow Stickiness  
+C) Connection Pooling  
+D) Load Balancing Algorithm  
+
+**정답**: B) Flow Stickiness  
+**해설**: GLB의 Flow Stickiness는 5-tuple(소스IP, 대상IP, 소스포트, 대상포트, 프로토콜) 기반으로 동일한 플로우를 같은 대상으로 유지합니다. 이는 보안 어플라이언스에서 세션 상태를 유지하고 일관된 보안 정책을 적용하는 데 필수적입니다.
+
 ### 📊 시험 대비 체크리스트
 - [ ] 로드 밸런서 유형별 특성 및 사용 사례 이해
 - [ ] ALB 라우팅 규칙 및 작업 유형 파악
@@ -869,6 +939,14 @@ D) Route 53으로 보안 솔루션 라우팅
 2. **NLB 선택 시나리오**: 초저지연, 정적 IP, TCP/UDP 프로토콜, 클라이언트 IP 보존
 3. **GLB 선택 시나리오**: 네트워크 보안 어플라이언스, 패킷 검사, 타사 통합
 4. **혼합 아키텍처**: ALB + NLB 조합으로 장점 활용 (예: NLB 정적 IP + ALB 라우팅)
+
+### Target Group 비교
+1. **ALB Target Group**: HTTP/HTTPS 기반, 경로/헤더 라우팅, 인스턴스/IP/Lambda 대상
+2. **NLB Target Group**: TCP/UDP 기반, 포트 라우팅, 인스턴스/IP/ALB 대상
+3. **GLB Target Group**: GENEVE 기반, Flow Stickiness, 보안 어플라이언스 전용
+   - 5-tuple/3-tuple/2-tuple 플로우 고정
+   - Target Failover 옵션 (rebalance/no_rebalance)
+   - Layer 3 투명 처리
 
 ### 효과적인 라우팅 전략
 - **마이크로서비스 분리**: 경로 기반 라우팅으로 서비스 격리
