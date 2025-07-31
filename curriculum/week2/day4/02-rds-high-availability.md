@@ -455,7 +455,6 @@ aws rds failover-db-cluster --db-cluster-identifier your-cluster-id
 - 기본 AZ 네트워크 중단 시뮬레이션
 - 기본 인스턴스 리부팅
 - 스토리지 문제 시뮬레이션
-```
 
 #### 장애 조치 영향 측정
 ```
