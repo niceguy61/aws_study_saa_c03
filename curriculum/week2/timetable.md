@@ -39,11 +39,12 @@
 - [ElastiCache 캐싱 전략](day4/05-elasticache-caching-strategies.md)
 
 ### Day 5: 로드 밸런서 & CDN + Week2 종합 정리
-- [로드 밸런서 기초](day5/01-load-balancer-optimization.md)
+- [로드 밸런서 기초 (GLB 포함)](day5/01-load-balancer-optimization.md)
 - [CloudFront 기초](day5/02-cloudfront-basics.md)
 - [Week2 통합 실습](day5/03-week2-integration-lab.md)
 - [Week2 복습 및 평가](day5/04-week2-review-and-exam.md)
 - [일일 정리](day5/05-daily-summary.md)
+- [고급 네트워킹 패턴](day5/06-advanced-networking-patterns.md)
 
 ---
 
@@ -250,13 +251,13 @@
 
 ---
 
-## � Day 5: 로트드 밸런서 & CDN 기초 + Week2 종합 정리
+## 📚 Day 5: 로드 밸런서 & CDN 기초 + Week2 종합 정리
 
-### 🕘 09:00 - 10:30 | 로드 밸런서 기초
-- **강의**: ALB vs NLB 차이점 (교통 정리 vs 고속도로 분기점)
-- **사례**: 넷플릭스 글로벌 스트리밍 + 대학교 식당 줄서기
+### 🕘 09:00 - 10:30 | 로드 밸런서 기초 (GLB 포함)
+- **강의**: ALB vs NLB vs GLB 차이점 (교통 정리 vs 고속도로 vs 보안검색대)
+- **사례**: 넷플릭스 글로벌 스트리밍 + KB국민은행 보안 시스템
 - **실습**: 경로 기반 라우팅 및 헬스 체크 설정
-- **📖 교재**: [로드 밸런서 기초](day5/01-load-balancer-optimization.md)
+- **📖 교재**: [로드 밸런서 기초 (GLB 포함)](day5/01-load-balancer-optimization.md)
 
 ### 🕘 10:30 - 10:45 | 휴식
 
@@ -295,6 +296,12 @@
 - **정리**: Week2 최종 성과 정리 및 SAA 시험 준비도 확인
 - **예고**: Week3 비용 최적화 아키텍처 미리보기
 - **📖 교재**: [일일 정리](day5/05-daily-summary.md)
+
+### 🕘 추가 학습 자료 | 고급 네트워킹 패턴 (선택사항)
+- **심화**: 하이브리드 로드밸런서 아키텍처 (카카오톡 사례)
+- **심화**: 보안 중심 네트워킹 (신한은행 Zero Trust)
+- **심화**: 글로벌 서비스 전략 (쿠팡 글로벌 확장)
+- **📖 교재**: [고급 네트워킹 패턴](day5/06-advanced-networking-patterns.md)
 
 ---
 
