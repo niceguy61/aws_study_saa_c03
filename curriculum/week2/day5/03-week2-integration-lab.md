@@ -141,7 +141,7 @@ systemctl start httpd
 systemctl enable httpd
 
 # 웹 애플리케이션 파일 생성
-cat > /var/www/html/index.php << 'EOF'
+cat > /var/www/html/index.html << 'EOF'
 <!DOCTYPE html>
 <html>
 <head>
