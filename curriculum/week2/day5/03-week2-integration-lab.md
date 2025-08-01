@@ -122,7 +122,6 @@ RDS 설정:
 ### EC2 인스턴스 템플릿 생성
 
 #### 시작 템플릿 설정
-```
 시작 템플릿 구성:
 - 이름: university-web-template
 - AMI: Amazon Linux 2
@@ -135,7 +134,7 @@ RDS 설정:
 ```bash
 #!/bin/bash
 yum update -y
-yum install -y httpd php php-mysql
+yum install -y httpd php
 
 # Apache 시작 및 자동 시작 설정
 systemctl start httpd
