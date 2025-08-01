@@ -78,66 +78,77 @@ CloudFront CDN:
 ### 문제 1-10: 기본 개념 (각 3분)
 
 **문제 1**: 회사에서 CPU 집약적인 과학 계산 워크로드를 실행해야 합니다. 가장 적합한 EC2 인스턴스 패밀리는?
+
 A) T3 (범용)  
 B) M5 (범용)  
 C) C5 (컴퓨팅 최적화)  
 D) R5 (메모리 최적화)
 
 **문제 2**: Lambda 함수의 콜드 스타트를 최소화하는 가장 효과적인 방법은?
+
 A) 메모리를 최대로 설정  
 B) 프로비저닝된 동시성 사용  
 C) VPC 설정 제거  
 D) 코드 크기 최소화
 
 **문제 3**: 웹 애플리케이션에서 URL 경로에 따라 다른 서버로 라우팅하려면?
+
 A) Network Load Balancer  
 B) Application Load Balancer  
 C) Classic Load Balancer  
 D) Route 53
 
 **문제 4**: DynamoDB에서 읽기 성능을 향상시키기 위한 가장 적합한 방법은?
+
 A) 더 큰 인스턴스 사용  
 B) DAX 캐시 구현  
 C) Multi-AZ 배포  
 D) 백업 활성화
 
 **문제 5**: 전세계 사용자를 대상으로 하는 정적 웹사이트의 성능을 향상시키려면?
+
 A) Auto Scaling 사용  
 B) CloudFront 배포  
 C) Elastic Load Balancer  
 D) Route 53 헬스체크
 
 **문제 6**: ECS에서 서버 관리 없이 컨테이너를 실행하려면?
+
 A) EC2 시작 유형  
 B) Fargate 시작 유형  
 C) Lambda 함수  
 D) Elastic Beanstalk
 
 **문제 7**: RDS 데이터베이스의 읽기 성능을 향상시키면서 고가용성을 유지하려면?
+
 A) Multi-AZ 배포만 사용  
 B) 읽기 복제본만 사용  
 C) Multi-AZ + 읽기 복제본 조합  
 D) 더 큰 인스턴스로 업그레이드
 
 **문제 8**: S3에 저장된 자주 접근하지 않는 데이터의 비용을 절감하려면?
+
 A) Standard 스토리지 클래스  
 B) Intelligent Tiering  
 C) Glacier 스토리지 클래스  
 D) Reduced Redundancy
 
 **문제 9**: Auto Scaling에서 인스턴스가 추가된 후 트래픽을 받기까지의 대기 시간은?
+
 A) 쿨다운 기간  
 B) 워밍업 시간  
 C) 헬스체크 유예 기간  
 D) 스케일링 간격
 
 **문제 10**: Lambda 함수에서 외부 라이브러리를 효율적으로 관리하려면?
+
 A) 함수 코드에 직접 포함  
 B) Lambda Layer 사용  
 C) S3에 별도 저장  
 D) EFS 마운트
 
 ### 정답 및 해설 (1-10)
+
 ```
 1. C) C5 - CPU 집약적 워크로드에는 컴퓨팅 최적화 인스턴스
 2. B) 프로비저닝된 동시성 - 미리 초기화된 환경 유지
@@ -171,18 +182,21 @@ D) EFS 마운트
 ```
 
 **문제 11**: 이 아키텍처의 가장 큰 문제점은?
+
 A) 인스턴스 유형이 부적절함  
 B) 단일 장애점 존재  
 C) 데이터베이스 성능 부족  
 D) 네트워크 대역폭 부족
 
 **문제 12**: 세일 기간 트래픽 급증에 대비한 최적의 솔루션은?
+
 A) 더 큰 인스턴스로 수직 확장  
 B) Auto Scaling + ALB 구성  
 C) CloudFront만 추가  
 D) 읽기 복제본만 추가
 
 **문제 13**: 전세계 고객의 페이지 로딩 속도를 개선하려면?
+
 A) 더 빠른 인스턴스 사용  
 B) 여러 리전에 배포  
 C) CloudFront + S3 정적 콘텐츠 분리  
@@ -199,12 +213,14 @@ D) 네트워크 대역폭 증가
 ```
 
 **문제 14**: 이 게임에 가장 적합한 로드 밸런서는?
+
 A) Application Load Balancer  
 B) Network Load Balancer  
 C) Classic Load Balancer  
 D) CloudFront
 
 **문제 15**: 지연시간을 최소화하기 위한 EC2 배치 전략은?
+
 A) 스프레드 배치 그룹  
 B) 파티션 배치 그룹  
 C) 클러스터 배치 그룹  
