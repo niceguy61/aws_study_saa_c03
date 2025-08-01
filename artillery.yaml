@@ -1,0 +1,15 @@
+config:
+  target: http://university-alb-211310544.ap-northeast-2.elb.amazonaws.com/
+  phases:
+    - duration: 60
+      arrivalRate: 100
+      name: Warm up
+    - duration: 60
+      arrivalRate: 200
+      name: Sustained load
+  defaults:
+    headers:
+scenarios:
+  - flow:
+      - get:
+          url: "/"
