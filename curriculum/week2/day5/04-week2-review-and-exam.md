@@ -94,8 +94,8 @@ A) Network Load Balancer
 B) Application Load Balancer  
 C) Classic Load Balancer  
 D) Route 53
-```**
-문제 4**: DynamoDB에서 읽기 성능을 향상시키기 위한 가장 적합한 방법은?
+
+**문제 4**: DynamoDB에서 읽기 성능을 향상시키기 위한 가장 적합한 방법은?
 A) 더 큰 인스턴스 사용  
 B) DAX 캐시 구현  
 C) Multi-AZ 배포  
