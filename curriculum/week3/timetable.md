@@ -5,6 +5,48 @@
 - **주요 도메인**: 비용 최적화 (20%) + 전체 도메인 통합 정리
 - **실습 특징**: 실제 비용 분석 및 최적화 실습
 
+## 📚 주간 교재 목록
+
+### Day 1: 컴퓨팅 비용 최적화
+- [EC2 구매 옵션 비교](day1/01-ec2-purchasing-options.md)
+- [Savings Plans & Spot Instance 심화](day1/02-savings-plans-spot-instances.md)
+- [Right Sizing & 모니터링](day1/03-right-sizing-monitoring.md)
+- [Auto Scaling 비용 최적화](day1/04-auto-scaling-cost-optimization.md)
+- [서버리스 비용 모델](day1/05-serverless-cost-model.md)
+- [일일 정리](day1/06-daily-summary.md)
+
+### Day 2: 스토리지 & DB 비용 최적화
+- [S3 스토리지 클래스 최적화](day2/01-s3-storage-class-optimization.md)
+- [S3 수명 주기 정책](day2/02-s3-lifecycle-policies.md)
+- [EBS 비용 최적화](day2/03-ebs-cost-optimization.md)
+- [RDS 비용 최적화](day2/04-rds-cost-optimization.md)
+- [백업 및 아카이브 전략](day2/05-backup-archive-strategies.md)
+- [일일 정리](day2/06-daily-summary.md)
+
+### Day 3: 네트워크 & 모니터링 비용
+- [데이터 전송 비용 분석](day3/01-data-transfer-cost-analysis.md)
+- [CloudFront 비용 최적화](day3/02-cloudfront-cost-optimization.md)
+- [로드 밸런서 비용 최적화](day3/03-load-balancer-cost-optimization.md)
+- [CloudWatch 비용 관리](day3/04-cloudwatch-cost-management.md)
+- [비용 모니터링 도구](day3/05-cost-monitoring-tools.md)
+- [일일 정리](day3/06-daily-summary.md)
+
+### Day 4: Well-Architected Framework
+- [Well-Architected 5개 기둥 통합](day4/01-well-architected-five-pillars.md)
+- [아키텍처 설계 원칙](day4/02-architecture-design-principles.md)
+- [실제 비즈니스 시나리오 적용](day4/03-business-scenario-application.md)
+- [아키텍처 리뷰 실습](day4/04-architecture-review-lab.md)
+- [주간 과제 설명](day4/05-weekly-assignment.md)
+- [일일 정리](day4/06-daily-summary.md)
+
+### Day 5: 종합 정리 & 시험 준비
+- [전체 도메인 통합 복습 (1부)](day5/01-comprehensive-review-part1.md)
+- [전체 도메인 통합 복습 (2부)](day5/02-comprehensive-review-part2.md)
+- [모의고사 1차](day5/03-mock-exam-1.md)
+- [모의고사 해설 및 분석](day5/04-mock-exam-analysis.md)
+- [3주차 종합 정리](day5/05-week3-comprehensive-summary.md)
+- [4주차 준비](day5/06-week4-preparation.md)
+
 ---
 
 ## 📚 Day 1: 컴퓨팅 비용 최적화
