@@ -11,562 +11,465 @@
 ### 1. 수명 주기 정책이란?
 > **비유**: 자동 정리 시스템 - 시간이 지나면 자동으로 물건을 정리하고 보관하는 시스템
 
+<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="900" height="400" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">S3 수명 주기 정책 자동 전환 흐름</text>
+  
+  <!-- 타임라인 -->
+  <line x1="50" y1="100" x2="850" y2="100" stroke="#34495e" stroke-width="3"/>
+  
+  <!-- 시간 마커 -->
+  <circle cx="50" cy="100" r="5" fill="#e74c3c"/>
+  <circle cx="200" cy="100" r="5" fill="#f39c12"/>
+  <circle cx="350" cy="100" r="5" fill="#3498db"/>
+  <circle cx="500" cy="100" r="5" fill="#9b59b6"/>
+  <circle cx="650" cy="100" r="5" fill="#e91e63"/>
+  <circle cx="800" cy="100" r="5" fill="#95a5a6"/>
+  
+  <!-- 시간 레이블 -->
+  <text x="50" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">0일</text>
+  <text x="200" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">30일</text>
+  <text x="350" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">90일</text>
+  <text x="500" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">180일</text>
+  <text x="650" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">365일</text>
+  <text x="800" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">7년</text>
+  
+  <!-- 스토리지 클래스 박스 -->
+  <!-- Standard -->
+  <rect x="50" y="130" width="140" height="80" fill="#e8f5e8" stroke="#27ae60" stroke-width="2" rx="8"/>
+  <text x="120" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">Standard</text>
+  <text x="120" y="175" text-anchor="middle" font-size="11" fill="#27ae60">$0.023/GB</text>
+  <text x="120" y="190" text-anchor="middle" font-size="10" fill="#27ae60">빈번한 액세스</text>
+  <text x="120" y="205" text-anchor="middle" font-size="10" fill="#27ae60">밀리초 검색</text>
+  
+  <!-- Standard-IA -->
+  <rect x="200" y="230" width="140" height="80" fill="#fff3e0" stroke="#f39c12" stroke-width="2" rx="8"/>
+  <text x="270" y="255" text-anchor="middle" font-size="14" font-weight="bold" fill="#f39c12">Standard-IA</text>
+  <text x="270" y="275" text-anchor="middle" font-size="11" fill="#f39c12">$0.0125/GB</text>
+  <text x="270" y="290" text-anchor="middle" font-size="10" fill="#f39c12">가끔 액세스</text>
+  <text x="270" y="305" text-anchor="middle" font-size="10" fill="#f39c12">30일 최소 저장</text>
+  
+  <!-- Glacier IR -->
+  <rect x="350" y="130" width="140" height="80" fill="#e3f2fd" stroke="#3498db" stroke-width="2" rx="8"/>
+  <text x="420" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">Glacier IR</text>
+  <text x="420" y="175" text-anchor="middle" font-size="11" fill="#3498db">$0.004/GB</text>
+  <text x="420" y="190" text-anchor="middle" font-size="10" fill="#3498db">분기별 액세스</text>
+  <text x="420" y="205" text-anchor="middle" font-size="10" fill="#3498db">90일 최소 저장</text>
+  
+  <!-- Glacier Flexible -->
+  <rect x="500" y="230" width="140" height="80" fill="#f3e5f5" stroke="#9b59b6" stroke-width="2" rx="8"/>
+  <text x="570" y="255" text-anchor="middle" font-size="14" font-weight="bold" fill="#9b59b6">Glacier</text>
+  <text x="570" y="275" text-anchor="middle" font-size="11" fill="#9b59b6">$0.0036/GB</text>
+  <text x="570" y="290" text-anchor="middle" font-size="10" fill="#9b59b6">연 1-2회 액세스</text>
+  <text x="570" y="305" text-anchor="middle" font-size="10" fill="#9b59b6">1분-12시간 검색</text>
+  
+  <!-- Deep Archive -->
+  <rect x="650" y="130" width="140" height="80" fill="#fce4ec" stroke="#e91e63" stroke-width="2" rx="8"/>
+  <text x="720" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#e91e63">Deep Archive</text>
+  <text x="720" y="175" text-anchor="middle" font-size="11" fill="#e91e63">$0.00099/GB</text>
+  <text x="720" y="190" text-anchor="middle" font-size="10" fill="#e91e63">장기 아카이브</text>
+  <text x="720" y="205" text-anchor="middle" font-size="10" fill="#e91e63">12-48시간 검색</text>
+  
+  <!-- 삭제 -->
+  <rect x="800" y="230" width="80" height="60" fill="#ecf0f1" stroke="#95a5a6" stroke-width="2" rx="8"/>
+  <text x="840" y="255" text-anchor="middle" font-size="14" font-weight="bold" fill="#95a5a6">삭제</text>
+  <text x="840" y="275" text-anchor="middle" font-size="10" fill="#95a5a6">자동 만료</text>
+  
+  <!-- 화살표 -->
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#e74c3c"/>
+    </marker>
+  </defs>
+  
+  <path d="M 190 170 Q 195 200 200 255" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 340 270 Q 345 200 350 170" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 490 170 Q 495 200 500 255" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 640 270 Q 645 200 650 170" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 790 170 Q 795 200 800 255" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  
+  <!-- 비용 절감 표시 -->
+  <text x="450" y="360" text-anchor="middle" font-size="16" font-weight="bold" fill="#27ae60">자동 전환으로 최대 96% 비용 절감 달성</text>
+  <text x="450" y="380" text-anchor="middle" font-size="12" fill="#7f8c8d">($0.023/GB → $0.00099/GB)</text>
+</svg>
+
 #### 핵심 기능
-
-```mermaid
-graph LR
-    A[Standard] -->|30일| B[Standard-IA]
-    B -->|90일| C[Glacier IR]
-    C -->|180일| D[Glacier Flexible]
-    D -->|365일| E[Deep Archive]
-    E -->|7년| F[삭제]
-    
-    A -.->|30일 미만 삭제 시| G[전체 기간 요금 부과]
-    B -.->|90일 미만 삭제 시| G
-    
-    style A fill:#e8f5e8
-    style B fill:#fff3e0
-    style C fill:#e3f2fd
-    style D fill:#f3e5f5
-    style E fill:#fce4ec
-    style G fill:#ffcdd2
-```
-
 - **자동 전환**: 시간 경과에 따른 스토리지 클래스 자동 변경
 - **자동 삭제**: 지정된 기간 후 객체 자동 삭제
 - **비용 최적화**: 수동 관리 없이 자동으로 비용 절감
 - **규정 준수**: 데이터 보존 정책 자동 적용
 
-#### 수명 주기 액션 유형
-```
-전환 액션 (Transition Actions):
-- Standard → Standard-IA (30일 후)
-- Standard-IA → Glacier IR (90일 후)
-- Glacier IR → Glacier Flexible (180일 후)
-- Glacier Flexible → Deep Archive (365일 후)
-
-만료 액션 (Expiration Actions):
-- 현재 버전 삭제
-- 이전 버전 삭제
-- 불완전한 멀티파트 업로드 삭제
-```
-
-### 2. 수명 주기 규칙 구성 요소
-
-#### 규칙 범위 (Scope)
-```
-전체 버킷: 모든 객체에 적용
-접두사 기반: 특정 접두사를 가진 객체만
-태그 기반: 특정 태그를 가진 객체만
-조합 필터: 접두사 + 태그 조합
-```
-
-#### 시간 기준
-```
-생성일 기준: 객체 생성 후 N일
-날짜 기준: 특정 날짜 이후
-```
-
-### 3. 전환 규칙과 제약사항
-
-#### 최소 저장 기간 제약
-```
-Standard → Standard-IA: 30일 후 가능
-Standard-IA → Glacier IR: 30일 후 가능 (총 60일)
-Glacier IR → Glacier Flexible: 90일 후 가능 (총 150일)
-Glacier Flexible → Deep Archive: 90일 후 가능 (총 240일)
-```
-
-#### 최소 객체 크기 제약
-```
-Standard-IA: 128KB 미만 객체는 128KB로 과금
-One Zone-IA: 128KB 미만 객체는 128KB로 과금
-Glacier 클래스: 최소 크기 제약 없음
-```
-
-## 🏗️ 실습: 수명 주기 정책 설계 및 구현
+## 🏗️ AWS 콘솔에서 수명 주기 정책 설정
 
 ### 실습 1: 기본 수명 주기 정책 생성
 
-#### 웹사이트 로그 아카이빙 정책
-```json
-{
-    "Rules": [
-        {
-            "ID": "WebsiteLogArchiving",
-            "Status": "Enabled",
-            "Filter": {
-                "Prefix": "logs/"
-            },
-            "Transitions": [
-                {
-                    "Days": 30,
-                    "StorageClass": "STANDARD_IA"
-                },
-                {
-                    "Days": 90,
-                    "StorageClass": "GLACIER_IR"
-                },
-                {
-                    "Days": 365,
-                    "StorageClass": "GLACIER"
-                },
-                {
-                    "Days": 2555,
-                    "StorageClass": "DEEP_ARCHIVE"
-                }
-            ],
-            "Expiration": {
-                "Days": 3650
-            }
-        }
-    ]
-}
+#### 1단계: 수명 주기 규칙 생성
+```
+1. S3 콘솔 → 버킷 선택
+2. "Management" 탭 클릭
+3. "Create lifecycle rule" 클릭
+4. 규칙 기본 정보 입력:
+   - Rule name: "log-archiving-policy"
+   - Choose rule scope: "Limit the scope with filters"
+   - Prefix: "logs/"
+   - Tags (선택사항): Environment=Production
 ```
 
-#### CLI를 통한 정책 적용
-```bash
-# 수명 주기 정책 파일 생성
-cat > lifecycle-policy.json << 'EOF'
-{
-    "Rules": [
-        {
-            "ID": "LogArchiving",
-            "Status": "Enabled",
-            "Filter": {
-                "Prefix": "logs/"
-            },
-            "Transitions": [
-                {
-                    "Days": 30,
-                    "StorageClass": "STANDARD_IA"
-                },
-                {
-                    "Days": 90,
-                    "StorageClass": "GLACIER_IR"
-                }
-            ],
-            "Expiration": {
-                "Days": 2555
-            }
-        }
-    ]
-}
-EOF
+#### 2단계: 전환 액션 설정
+```
+5. Lifecycle rule actions 선택:
+   ☑ Transition current versions of objects between storage classes
+   ☑ Transition noncurrent versions of objects between storage classes
+   ☑ Expire current versions of objects
+   ☑ Delete expired object delete markers or incomplete multipart uploads
 
-# 정책 적용
-aws s3api put-bucket-lifecycle-configuration \
-    --bucket my-website-bucket \
-    --lifecycle-configuration file://lifecycle-policy.json
-
-# 정책 확인
-aws s3api get-bucket-lifecycle-configuration \
-    --bucket my-website-bucket
+6. Transition current versions 설정:
+   - Days after object creation: 30
+   - Storage class transition: Standard-IA
+   
+   - Days after object creation: 90  
+   - Storage class transition: Glacier Instant Retrieval
+   
+   - Days after object creation: 365
+   - Storage class transition: Glacier Flexible Retrieval
+   
+   - Days after object creation: 2555 (7년)
+   - Storage class transition: Glacier Deep Archive
 ```
 
-### 실습 2: 고급 수명 주기 정책
+#### 3단계: 만료 설정
+```
+7. Expire current versions 설정:
+   - Days after object creation: 3650 (10년)
+   
+8. Delete incomplete multipart uploads:
+   - Days after initiation: 7
 
-#### 버전 관리 환경에서의 정책
-```json
-{
-    "Rules": [
-        {
-            "ID": "VersionedObjectManagement",
-            "Status": "Enabled",
-            "Filter": {
-                "Prefix": "documents/"
-            },
-            "Transitions": [
-                {
-                    "Days": 30,
-                    "StorageClass": "STANDARD_IA"
-                },
-                {
-                    "Days": 90,
-                    "StorageClass": "GLACIER_IR"
-                }
-            ],
-            "NoncurrentVersionTransitions": [
-                {
-                    "NoncurrentDays": 30,
-                    "StorageClass": "STANDARD_IA"
-                },
-                {
-                    "NoncurrentDays": 90,
-                    "StorageClass": "GLACIER"
-                }
-            ],
-            "NoncurrentVersionExpiration": {
-                "NoncurrentDays": 365
-            },
-            "AbortIncompleteMultipartUpload": {
-                "DaysAfterInitiation": 7
-            }
-        }
-    ]
-}
+9. "Create rule" 클릭
 ```
 
-#### 태그 기반 정책
-```json
-{
-    "Rules": [
-        {
-            "ID": "TagBasedArchiving",
-            "Status": "Enabled",
-            "Filter": {
-                "And": {
-                    "Prefix": "data/",
-                    "Tags": [
-                        {
-                            "Key": "Archive",
-                            "Value": "true"
-                        },
-                        {
-                            "Key": "Department",
-                            "Value": "Finance"
-                        }
-                    ]
-                }
-            },
-            "Transitions": [
-                {
-                    "Days": 1,
-                    "StorageClass": "GLACIER"
-                }
-            ]
-        }
-    ]
-}
+### 실습 2: 버전 관리 환경에서의 수명 주기 정책
+
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="500" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">버전 관리 환경에서의 수명 주기 정책</text>
+  
+  <!-- 현재 버전 섹션 -->
+  <rect x="50" y="60" width="700" height="180" fill="#e8f5e8" stroke="#27ae60" stroke-width="2" rx="10"/>
+  <text x="70" y="85" font-size="16" font-weight="bold" fill="#27ae60">현재 버전 (Current Versions)</text>
+  
+  <!-- 현재 버전 타임라인 -->
+  <line x1="80" y1="120" x2="720" y2="120" stroke="#27ae60" stroke-width="2"/>
+  
+  <!-- 현재 버전 단계들 -->
+  <circle cx="120" cy="120" r="8" fill="#27ae60"/>
+  <text x="120" y="110" text-anchor="middle" font-size="10" fill="#27ae60">0일</text>
+  <text x="120" y="140" text-anchor="middle" font-size="11" fill="#27ae60">Standard</text>
+  
+  <circle cx="250" cy="120" r="8" fill="#f39c12"/>
+  <text x="250" y="110" text-anchor="middle" font-size="10" fill="#f39c12">30일</text>
+  <text x="250" y="140" text-anchor="middle" font-size="11" fill="#f39c12">Standard-IA</text>
+  
+  <circle cx="380" cy="120" r="8" fill="#3498db"/>
+  <text x="380" y="110" text-anchor="middle" font-size="10" fill="#3498db">90일</text>
+  <text x="380" y="140" text-anchor="middle" font-size="11" fill="#3498db">Glacier IR</text>
+  
+  <circle cx="510" cy="120" r="8" fill="#9b59b6"/>
+  <text x="510" y="110" text-anchor="middle" font-size="10" fill="#9b59b6">365일</text>
+  <text x="510" y="140" text-anchor="middle" font-size="11" fill="#9b59b6">Glacier</text>
+  
+  <circle cx="640" cy="120" r="8" fill="#e74c3c"/>
+  <text x="640" y="110" text-anchor="middle" font-size="10" fill="#e74c3c">3650일</text>
+  <text x="640" y="140" text-anchor="middle" font-size="11" fill="#e74c3c">삭제</text>
+  
+  <!-- 이전 버전 섹션 -->
+  <rect x="50" y="260" width="700" height="180" fill="#fff3e0" stroke="#f39c12" stroke-width="2" rx="10"/>
+  <text x="70" y="285" font-size="16" font-weight="bold" fill="#f39c12">이전 버전 (Noncurrent Versions)</text>
+  
+  <!-- 이전 버전 타임라인 -->
+  <line x1="80" y1="320" x2="720" y2="320" stroke="#f39c12" stroke-width="2"/>
+  
+  <!-- 이전 버전 단계들 -->
+  <circle cx="150" cy="320" r="8" fill="#f39c12"/>
+  <text x="150" y="310" text-anchor="middle" font-size="10" fill="#f39c12">30일</text>
+  <text x="150" y="340" text-anchor="middle" font-size="11" fill="#f39c12">Standard-IA</text>
+  
+  <circle cx="300" cy="320" r="8" fill="#3498db"/>
+  <text x="300" y="310" text-anchor="middle" font-size="10" fill="#3498db">90일</text>
+  <text x="300" y="340" text-anchor="middle" font-size="11" fill="#3498db">Glacier</text>
+  
+  <circle cx="450" cy="320" r="8" fill="#e74c3c"/>
+  <text x="450" y="310" text-anchor="middle" font-size="10" fill="#e74c3c">365일</text>
+  <text x="450" y="340" text-anchor="middle" font-size="11" fill="#e74c3c">삭제</text>
+  
+  <!-- 화살표 -->
+  <defs>
+    <marker id="greenArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/>
+    </marker>
+    <marker id="orangeArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f39c12"/>
+    </marker>
+  </defs>
+  
+  <!-- 현재 버전 화살표 -->
+  <line x1="128" y1="120" x2="242" y2="120" stroke="#27ae60" stroke-width="2" marker-end="url(#greenArrow)"/>
+  <line x1="258" y1="120" x2="372" y2="120" stroke="#27ae60" stroke-width="2" marker-end="url(#greenArrow)"/>
+  <line x1="388" y1="120" x2="502" y2="120" stroke="#27ae60" stroke-width="2" marker-end="url(#greenArrow)"/>
+  <line x1="518" y1="120" x2="632" y2="120" stroke="#27ae60" stroke-width="2" marker-end="url(#greenArrow)"/>
+  
+  <!-- 이전 버전 화살표 -->
+  <line x1="158" y1="320" x2="292" y2="320" stroke="#f39c12" stroke-width="2" marker-end="url(#orangeArrow)"/>
+  <line x1="308" y1="320" x2="442" y2="320" stroke="#f39c12" stroke-width="2" marker-end="url(#orangeArrow)"/>
+  
+  <!-- 비용 절감 효과 -->
+  <text x="400" y="470" text-anchor="middle" font-size="14" font-weight="bold" fill="#e74c3c">이전 버전 관리로 추가 30-50% 비용 절감</text>
+</svg>
+
+#### 버전 관리 수명 주기 정책 설정
+```
+1. S3 콘솔에서 버전 관리가 활성화된 버킷 선택
+2. "Management" → "Create lifecycle rule"
+3. 규칙 설정:
+   - Rule name: "versioned-document-policy"
+   - Scope: "Apply to all objects in the bucket"
+
+4. Current versions 전환:
+   - 30일 → Standard-IA
+   - 90일 → Glacier IR
+   - 365일 → Glacier Flexible
+
+5. Noncurrent versions 전환:
+   - 30일 → Standard-IA  
+   - 90일 → Glacier Flexible
+   - 365일 → 삭제
+
+6. 추가 설정:
+   - Delete expired object delete markers: ☑
+   - Delete incomplete multipart uploads after 7 days: ☑
 ```
 
-### 실습 3: 비용 효과 시뮬레이션
+### 실습 3: 태그 기반 수명 주기 정책
 
-#### 수명 주기 정책 비용 계산기
-```python
-class LifecycleCostCalculator:
-    def __init__(self):
-        self.storage_costs = {
-            'STANDARD': 0.023,
-            'STANDARD_IA': 0.0125,
-            'GLACIER_IR': 0.004,
-            'GLACIER': 0.0036,
-            'DEEP_ARCHIVE': 0.00099
-        }
-        
-        self.transition_costs = {
-            'STANDARD_IA': 0.01,      # per 1,000 objects
-            'GLACIER_IR': 0.02,       # per 1,000 objects
-            'GLACIER': 0.03,          # per 1,000 objects
-            'DEEP_ARCHIVE': 0.05      # per 1,000 objects
-        }
-    
-    def calculate_lifecycle_cost(self, data_size_gb, object_count, lifecycle_rules):
-        """
-        수명 주기 정책 적용 시 비용 계산
-        """
-        total_cost = 0
-        monthly_costs = []
-        
-        current_class = 'STANDARD'
-        remaining_data = data_size_gb
-        
-        # 각 단계별 비용 계산
-        for month in range(1, 121):  # 10년간 시뮬레이션
-            monthly_cost = 0
-            
-            # 수명 주기 규칙 적용
-            for rule in lifecycle_rules:
-                if month >= rule['days'] / 30:
-                    if current_class != rule['storage_class']:
-                        # 전환 비용
-                        transition_cost = (object_count / 1000) * self.transition_costs.get(rule['storage_class'], 0)
-                        monthly_cost += transition_cost
-                        current_class = rule['storage_class']
-                        break
-            
-            # 저장 비용
-            storage_cost = remaining_data * self.storage_costs[current_class]
-            monthly_cost += storage_cost
-            
-            monthly_costs.append({
-                'month': month,
-                'storage_class': current_class,
-                'cost': monthly_cost
-            })
-            
-            total_cost += monthly_cost
-        
-        return {
-            'total_cost': total_cost,
-            'monthly_breakdown': monthly_costs,
-            'average_monthly_cost': total_cost / 120
-        }
-    
-    def compare_with_without_lifecycle(self, data_size_gb, object_count, lifecycle_rules):
-        """
-        수명 주기 정책 적용 전후 비용 비교
-        """
-        # 수명 주기 정책 없이 (Standard만 사용)
-        without_lifecycle = data_size_gb * self.storage_costs['STANDARD'] * 120  # 10년
-        
-        # 수명 주기 정책 적용
-        with_lifecycle = self.calculate_lifecycle_cost(data_size_gb, object_count, lifecycle_rules)
-        
-        savings = without_lifecycle - with_lifecycle['total_cost']
-        savings_percentage = (savings / without_lifecycle) * 100
-        
-        print("=== 수명 주기 정책 비용 효과 ===")
-        print(f"데이터 크기: {data_size_gb}GB")
-        print(f"객체 수: {object_count:,}개")
-        print(f"기간: 10년")
-        print()
-        print(f"정책 없이 (Standard): ${without_lifecycle:,.2f}")
-        print(f"정책 적용 후: ${with_lifecycle['total_cost']:,.2f}")
-        print(f"절약액: ${savings:,.2f}")
-        print(f"절약률: {savings_percentage:.1f}%")
-        
-        return {
-            'without_lifecycle': without_lifecycle,
-            'with_lifecycle': with_lifecycle['total_cost'],
-            'savings': savings,
-            'savings_percentage': savings_percentage
-        }
-
-# 사용 예시
-calculator = LifecycleCostCalculator()
-
-# 로그 데이터 시나리오
-lifecycle_rules = [
-    {'days': 30, 'storage_class': 'STANDARD_IA'},
-    {'days': 90, 'storage_class': 'GLACIER_IR'},
-    {'days': 365, 'storage_class': 'GLACIER'},
-    {'days': 2555, 'storage_class': 'DEEP_ARCHIVE'}
-]
-
-result = calculator.compare_with_without_lifecycle(1000, 100000, lifecycle_rules)
+#### 고급 필터링 설정
+```
+1. 새 수명 주기 규칙 생성
+2. Rule scope: "Limit the scope with filters"
+3. Filter type: "Object tags"
+4. 태그 조건 설정:
+   - Key: "DataType", Value: "Archive"
+   - Key: "Department", Value: "Finance"
+   
+5. 전환 정책:
+   - 1일 → Glacier Flexible Retrieval (즉시 아카이브)
+   - 2555일 → Deep Archive
+   - 3650일 → 삭제
 ```
 
-### 실습 4: 멀티파트 업로드 정리
+## 📊 실제 기업 사례 기반 수명 주기 전략
 
-#### 불완전한 멀티파트 업로드 모니터링
-```python
-import boto3
-from datetime import datetime, timedelta
-
-def cleanup_incomplete_multipart_uploads(bucket_name, days_old=7):
-    """
-    불완전한 멀티파트 업로드 정리
-    """
-    s3 = boto3.client('s3')
-    
-    # 진행 중인 멀티파트 업로드 조회
-    response = s3.list_multipart_uploads(Bucket=bucket_name)
-    
-    if 'Uploads' not in response:
-        print("진행 중인 멀티파트 업로드가 없습니다.")
-        return
-    
-    cutoff_date = datetime.now() - timedelta(days=days_old)
-    cleaned_count = 0
-    total_size = 0
-    
-    for upload in response['Uploads']:
-        initiated_date = upload['Initiated'].replace(tzinfo=None)
-        
-        if initiated_date < cutoff_date:
-            upload_id = upload['UploadId']
-            key = upload['Key']
-            
-            try:
-                # 업로드된 파트 조회
-                parts_response = s3.list_parts(
-                    Bucket=bucket_name,
-                    Key=key,
-                    UploadId=upload_id
-                )
-                
-                # 파트 크기 계산
-                if 'Parts' in parts_response:
-                    part_size = sum(part['Size'] for part in parts_response['Parts'])
-                    total_size += part_size
-                
-                # 멀티파트 업로드 중단
-                s3.abort_multipart_upload(
-                    Bucket=bucket_name,
-                    Key=key,
-                    UploadId=upload_id
-                )
-                
-                print(f"정리됨: {key} (시작일: {initiated_date})")
-                cleaned_count += 1
-                
-            except Exception as e:
-                print(f"정리 실패 {key}: {e}")
-    
-    print(f"\n정리 완료: {cleaned_count}개 업로드")
-    print(f"절약된 저장 공간: {total_size / (1024**3):.2f}GB")
-    
-    return cleaned_count, total_size
-
-# 사용 예시
-cleaned, saved_bytes = cleanup_incomplete_multipart_uploads('my-bucket', 7)
-```
-
-#### 자동화된 정리 Lambda 함수
-```python
-import json
-import boto3
-from datetime import datetime, timedelta
-
-def lambda_handler(event, context):
-    """
-    주간 실행되는 멀티파트 업로드 정리 Lambda
-    """
-    s3 = boto3.client('s3')
-    
-    # 환경 변수에서 설정 읽기
-    bucket_name = event.get('bucket_name')
-    days_old = event.get('days_old', 7)
-    
-    if not bucket_name:
-        return {
-            'statusCode': 400,
-            'body': json.dumps('bucket_name이 필요합니다.')
-        }
-    
-    try:
-        # 불완전한 업로드 정리
-        response = s3.list_multipart_uploads(Bucket=bucket_name)
-        
-        if 'Uploads' not in response:
-            return {
-                'statusCode': 200,
-                'body': json.dumps('정리할 업로드가 없습니다.')
-            }
-        
-        cutoff_date = datetime.now() - timedelta(days=days_old)
-        cleaned_count = 0
-        
-        for upload in response['Uploads']:
-            initiated_date = upload['Initiated'].replace(tzinfo=None)
-            
-            if initiated_date < cutoff_date:
-                s3.abort_multipart_upload(
-                    Bucket=bucket_name,
-                    Key=upload['Key'],
-                    UploadId=upload['UploadId']
-                )
-                cleaned_count += 1
-        
-        # CloudWatch 메트릭 전송
-        cloudwatch = boto3.client('cloudwatch')
-        cloudwatch.put_metric_data(
-            Namespace='S3/MultipartCleanup',
-            MetricData=[
-                {
-                    'MetricName': 'CleanedUploads',
-                    'Value': cleaned_count,
-                    'Unit': 'Count',
-                    'Dimensions': [
-                        {
-                            'Name': 'BucketName',
-                            'Value': bucket_name
-                        }
-                    ]
-                }
-            ]
-        )
-        
-        return {
-            'statusCode': 200,
-            'body': json.dumps(f'{cleaned_count}개 업로드를 정리했습니다.')
-        }
-        
-    except Exception as e:
-        return {
-            'statusCode': 500,
-            'body': json.dumps(f'오류 발생: {str(e)}')
-        }
-```
-
-## 📊 실제 사례 기반 수명 주기 전략
-
-### 1. 로그 관리 시스템
+### 사례 1: 로그 관리 시스템 (Airbnb 유사)
 ```
 요구사항:
 - 웹 서버 로그 (일 100GB 생성)
-- 최근 30일: 빈번한 분석
-- 30-90일: 가끔 분석
-- 90일-1년: 규정 준수용 보관
-- 1년 이상: 장기 아카이브
+- 최근 30일: 빈번한 분석 (Standard)
+- 30-90일: 가끔 분석 (Standard-IA)  
+- 90일-1년: 규정 준수용 보관 (Glacier IR)
+- 1년 이상: 장기 아카이브 (Deep Archive)
+- 3년 후: 자동 삭제
 
 수명 주기 정책:
-Day 0-30: Standard
-Day 30-90: Standard-IA
-Day 90-365: Glacier IR
-Day 365+: Deep Archive
+Day 0-30: Standard ($0.023/GB)
+Day 30-90: Standard-IA ($0.0125/GB)
+Day 90-365: Glacier IR ($0.004/GB)
+Day 365+: Deep Archive ($0.00099/GB)
+Day 1095: 삭제
 
 비용 효과:
 - 기존 (Standard 전체): $690/월
 - 최적화 후: $180/월
 - 절약률: 74%
+- 연간 절약: $6,120
 ```
 
-### 2. 백업 시스템
+### 사례 2: 백업 시스템 (Dropbox 유사)
 ```
 요구사항:
 - 데이터베이스 백업 (일 50GB)
-- 최근 7일: 즉시 복구 가능
-- 7-30일: 빠른 복구 필요
-- 30일-1년: 재해 복구용
-- 1년 이상: 규정 준수
+- 최근 7일: 즉시 복구 가능 (Standard)
+- 7-30일: 빠른 복구 필요 (Standard-IA)
+- 30일-1년: 재해 복구용 (Glacier IR)
+- 1년 이상: 규정 준수 (Deep Archive)
+- 5년 후: 자동 삭제
 
 수명 주기 정책:
 Day 0-7: Standard
-Day 7-30: Standard-IA
+Day 7-30: Standard-IA  
 Day 30-365: Glacier IR
 Day 365+: Deep Archive
+Day 1825: 삭제
 
 비용 효과:
 - 기존: $345/월
 - 최적화 후: $95/월
 - 절약률: 72%
+- 연간 절약: $3,000
 ```
 
-## 🎯 시험 대비 핵심 포인트
+## 🔄 다른 AWS 서비스와의 연계 최적화
 
-### 자주 출제되는 시나리오
-1. **최소 저장 기간**: "30일 미만 저장 후 IA로 전환"
-2. **전환 순서**: "Standard에서 Deep Archive로 직접 전환"
-3. **버전 관리**: "이전 버전의 수명 주기 관리"
-4. **멀티파트 정리**: "불완전한 업로드로 인한 비용 증가"
+### 1. CloudWatch Events + Lambda 자동화
 
-### 핵심 암기 사항
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="400" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">S3 수명 주기 자동화 아키텍처</text>
+  
+  <!-- S3 버킷 -->
+  <rect x="50" y="80" width="120" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="110" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">S3 Bucket</text>
+  <text x="110" y="130" text-anchor="middle" font-size="11" fill="white">객체 업로드</text>
+  <text x="110" y="145" text-anchor="middle" font-size="11" fill="white">수명주기 정책</text>
+  
+  <!-- CloudWatch Events -->
+  <rect x="220" y="80" width="120" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
+  <text x="280" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="white">CloudWatch</text>
+  <text x="280" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Events</text>
+  <text x="280" y="140" text-anchor="middle" font-size="11" fill="white">이벤트 감지</text>
+  <text x="280" y="155" text-anchor="middle" font-size="11" fill="white">스케줄 실행</text>
+  
+  <!-- Lambda 함수 -->
+  <rect x="390" y="80" width="120" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="450" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Lambda</text>
+  <text x="450" y="130" text-anchor="middle" font-size="11" fill="white">정책 최적화</text>
+  <text x="450" y="145" text-anchor="middle" font-size="11" fill="white">비용 분석</text>
+  
+  <!-- SNS 알림 -->
+  <rect x="560" y="80" width="120" height="80" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
+  <text x="620" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">SNS</text>
+  <text x="620" y="130" text-anchor="middle" font-size="11" fill="white">알림 발송</text>
+  <text x="620" y="145" text-anchor="middle" font-size="11" fill="white">리포트 전송</text>
+  
+  <!-- 화살표 -->
+  <defs>
+    <marker id="blueArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3498db"/>
+    </marker>
+  </defs>
+  
+  <line x1="170" y1="120" x2="220" y2="120" stroke="#3498db" stroke-width="3" marker-end="url(#blueArrow)"/>
+  <line x1="340" y1="120" x2="390" y2="120" stroke="#3498db" stroke-width="3" marker-end="url(#blueArrow)"/>
+  <line x1="510" y1="120" x2="560" y2="120" stroke="#3498db" stroke-width="3" marker-end="url(#blueArrow)"/>
+  
+  <!-- 자동화 기능 설명 -->
+  <rect x="50" y="200" width="680" height="150" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="10"/>
+  <text x="70" y="225" font-size="16" font-weight="bold" fill="#2c3e50">자동화 기능</text>
+  
+  <text x="70" y="250" font-size="12" fill="#34495e">1. 객체 업로드 시 자동 태깅 및 분류</text>
+  <text x="70" y="270" font-size="12" fill="#34495e">2. 액세스 패턴 분석 및 최적 수명주기 정책 추천</text>
+  <text x="70" y="290" font-size="12" fill="#34495e">3. 비용 절감 효과 실시간 모니터링</text>
+  <text x="70" y="310" font-size="12" fill="#34495e">4. 정책 위반 또는 비정상 비용 증가 시 즉시 알림</text>
+  <text x="70" y="330" font-size="12" fill="#34495e">5. 월간 비용 최적화 리포트 자동 생성 및 전송</text>
+  
+  <!-- 비용 절감 효과 -->
+  <text x="400" y="380" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">자동화로 관리 비용 90% 절감 + 스토리지 비용 70% 절감</text>
+</svg>
+
+#### CloudWatch Events 기반 자동화 설정
 ```
-전환 최소 기간:
-- Standard → Standard-IA: 30일
-- Standard-IA → Glacier IR: 30일 (총 60일)
-- Glacier IR → Glacier: 90일 (총 150일)
-- Glacier → Deep Archive: 90일 (총 240일)
+1. CloudWatch 콘솔 → Events → Rules
+2. "Create rule" 클릭
+3. Event Source 설정:
+   - Event Pattern
+   - Service Name: Simple Storage Service (S3)
+   - Event Type: Object Level Operations
+   - Specific operation(s): Object Put
 
-전환 비용 (1,000개 객체당):
-- Standard-IA: $0.01
-- Glacier IR: $0.02
-- Glacier: $0.03
-- Deep Archive: $0.05
+4. Targets 설정:
+   - Lambda function: lifecycle-optimizer
+   - Configure input: Matched event
 
-제약사항:
-- IA 클래스: 128KB 미만도 128KB로 과금
-- 조기 삭제: 최소 저장 기간 요금 부과
-- 직접 전환 불가: 일부 클래스 간 직접 전환 제한
+5. Lambda 함수에서 처리:
+   - 객체 크기 및 유형 분석
+   - 최적 수명주기 정책 적용
+   - 비용 절감 효과 계산
+   - SNS로 결과 알림
 ```
 
-### 함정 문제 주의사항
-- **직접 전환**: Standard에서 Glacier로 바로 전환 불가 (IA 거쳐야 함)
-- **최소 기간**: 30일 미만 저장 후 IA 전환 시 30일분 요금 부과
-- **작은 객체**: 128KB 미만 객체도 128KB로 과금 (IA 클래스)
-- **버전 관리**: 현재 버전과 이전 버전 정책 별도 설정
+### 2. AWS Config를 통한 규정 준수 모니터링
+
+#### Config 규칙 설정
+```
+1. AWS Config 콘솔 접속
+2. "Rules" → "Add rule"
+3. AWS 관리형 규칙 선택:
+   - s3-bucket-lifecycle-configuration-enabled
+   - s3-bucket-versioning-enabled
+
+4. 규칙 파라미터 설정:
+   - 최소 수명주기 정책 요구사항
+   - 필수 전환 단계 정의
+
+5. 규정 위반 시 자동 수정:
+   - Auto Remediation 활성화
+   - Lambda 함수로 자동 정책 적용
+```
+
+## 🎯 SAA-C03 시험 대비 실전 문제
+
+### 문제 1 (선다형)
+**DataCorp**는 로그 분석 시스템을 운영하며 다음과 같은 요구사항이 있습니다:
+- **로그 데이터**: 일 500GB 생성, 압축 불가
+- **액세스 패턴**: 첫 30일 빈번한 분석, 30-90일 가끔 분석, 90일 이후 거의 접근 안 함
+- **규정 준수**: 2년간 보관 의무, 이후 자동 삭제
+- **검색 요구사항**: 90일 이후 데이터는 12시간 내 검색 가능하면 충분
+- **현재 비용**: 모든 데이터를 Standard에 저장하여 월 $8,000
+
+가장 비용 효율적인 수명 주기 정책은?
+
+A) 30일 후 Standard-IA, 90일 후 Glacier Instant Retrieval, 730일 후 삭제
+B) 30일 후 Standard-IA, 90일 후 Glacier Flexible Retrieval, 730일 후 삭제  
+C) 즉시 Intelligent Tiering 적용, 730일 후 삭제
+D) 30일 후 One Zone-IA, 90일 후 Deep Archive, 730일 후 삭제
+
+### 문제 2 (복수 응답형)
+**MediaStream**은 동영상 콘텐츠 플랫폼을 운영하며 S3 버전 관리를 사용합니다. 다음 요구사항을 만족하는 수명 주기 정책을 선택하세요. (2개 선택)
+
+- **현재 버전**: 인기 콘텐츠로 자주 액세스됨
+- **이전 버전**: 편집 히스토리 보관용, 가끔 액세스
+- **스토리지 최적화**: 이전 버전의 비용을 최대한 절감하고 싶음
+- **멀티파트 업로드**: 실패한 업로드가 많아 정리 필요
+
+A) 현재 버전은 30일 후 Standard-IA로 전환
+B) 이전 버전은 즉시 Standard-IA로 전환
+C) 이전 버전은 90일 후 Glacier Flexible Retrieval로 전환
+D) 불완전한 멀티파트 업로드는 7일 후 자동 삭제
+E) 모든 버전에 Intelligent Tiering 적용
+
+### 문제 3 (선다형)
+**FinanceBank**는 거래 기록을 S3에 저장하며 다음과 같은 상황입니다:
+- **데이터 특성**: 일 100GB 거래 기록, 법적 보관 의무 7년
+- **액세스 패턴**: 첫 1년은 월 2-3회, 이후는 감사 시에만 (연 1회 미만)
+- **검색 요구사항**: 감사 시 48시간 내 검색 가능하면 충분
+- **태그 정책**: Department=Finance, DataType=Transaction 태그 적용
+- **비용 목표**: 현재 Standard 사용 중, 최대한 비용 절감 원함
+
+태그 기반 수명 주기 정책으로 가장 적절한 전략은?
+
+A) 1년 후 Standard-IA, 3년 후 Glacier Flexible Retrieval
+B) 1년 후 Glacier Instant Retrieval, 3년 후 Deep Archive
+C) 6개월 후 Standard-IA, 1년 후 Deep Archive
+D) 즉시 Intelligent Tiering 적용
+
+**정답 및 해설은 별도 파일에서 확인하세요: [quiz-answers-day2.md](quiz-answers-day2.md)**
 
 ## 💡 실무 팁
 
@@ -584,76 +487,10 @@ Day 365+: Deep Archive
 
 ---
 
-## 📝 퀴즈
-
-### 문제 1
-Standard에서 Glacier Deep Archive로 직접 전환하는 수명 주기 정책을 설정했습니다. 어떤 문제가 발생할까요?
-
-A) 정상 작동함
-B) 비용이 더 많이 발생함
-C) Standard-IA를 거쳐야 함
-D) 전환이 실행되지 않음
-
-**정답: C) Standard-IA를 거쳐야 함**
-**해설**: AWS S3는 특정 전환 경로를 따라야 하며, Standard에서 Deep Archive로 직접 전환할 수 없습니다.
-
-### 문제 2
-Standard-IA로 전환 후 25일 만에 객체를 삭제하면 어떻게 과금될까요?
-
-A) 25일분만 과금
-B) 30일분 과금
-C) 삭제 불가
-D) 추가 요금 없음
-
-**정답: B) 30일분 과금**
-**해설**: Standard-IA는 30일 최소 저장 기간이 있어 조기 삭제 시에도 30일분 요금이 부과됩니다.
-
-### 문제 3
-불완전한 멀티파트 업로드를 자동으로 정리하는 수명 주기 액션은?
-
-A) Transition
-B) Expiration
-C) AbortIncompleteMultipartUpload
-D) NoncurrentVersionExpiration
-
-**정답: C) AbortIncompleteMultipartUpload**
-**해설**: 이 액션은 지정된 일수 후 불완전한 멀티파트 업로드를 자동으로 중단하고 정리합니다.
-
----
-
 ## 🔗 AWS 공식 문서 참고 자료
 
 ### S3 수명 주기 관리 공식 가이드
 - [S3 수명 주기 관리 개요](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
 - [수명 주기 구성 요소](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html)
 - [수명 주기 규칙 생성](https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html)
-- [수명 주기 전환 제약사항](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html)
-
-### 수명 주기 구성 예제
-- [기본 수명 주기 구성](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html)
-- [버전 관리 환경에서의 수명 주기](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html#lifecycle-config-conceptual-ex6)
-- [태그 기반 수명 주기](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html#lifecycle-config-conceptual-ex4)
-- [접두사 기반 수명 주기](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html#lifecycle-config-conceptual-ex1)
-
-### 멀티파트 업로드 관리
-- [멀티파트 업로드 개요](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
-- [불완전한 멀티파트 업로드 정리](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html)
-- [멀티파트 업로드 모니터링](https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-mpu.html)
-- [멀티파트 업로드 중단](https://docs.aws.amazon.com/AmazonS3/latest/userguide/abort-mpu.html)
-
-### S3 비용 최적화
-- [S3 비용 최적화 모범 사례](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-costs.html)
-- [S3 요금 모델](https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-s3-charges-you.html)
-- [S3 Storage Lens](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html)
-- [S3 비용 모니터링](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html)
-
-### 자동화 및 모니터링
-- [S3 이벤트 알림](https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html)
-- [CloudWatch 메트릭](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html)
-- [AWS Config를 통한 S3 모니터링](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-lifecycle-configuration-enabled.html)
-- [Lambda를 통한 자동화](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
-
-### 비용 관리 도구
-- [AWS Cost Explorer](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-what-is.html)
-- [AWS Budgets](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-managing-costs.html)
-- [AWS Trusted Advisor](https://docs.aws.amazon.com/support/latest/user/trusted-advisor.html)
+- [멀티파트 업로드 관리](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html)

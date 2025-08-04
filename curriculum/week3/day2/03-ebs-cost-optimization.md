@@ -1,4 +1,4 @@
-# EBS 비용 최적화
+# Day 2-3: EBS 비용 최적화
 
 ## 🎯 학습 목표
 - EBS 볼륨 유형별 성능 대비 비용 효율성 완전 이해
@@ -11,426 +11,472 @@
 ### 1. EBS 볼륨 유형 개요
 > **비유**: 자동차 선택 - 경차, 중형차, 스포츠카 각각의 용도와 비용
 
+<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="900" height="500" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">EBS 볼륨 유형별 성능 vs 비용 매트릭스</text>
+  
+  <!-- 성능 축 (Y축) -->
+  <line x1="80" y1="80" x2="80" y2="420" stroke="#34495e" stroke-width="3"/>
+  <text x="65" y="250" text-anchor="middle" font-size="14" fill="#34495e" transform="rotate(-90 65 250)">성능 (IOPS)</text>
+  <text x="90" y="90" font-size="12" fill="#e74c3c">높음</text>
+  <text x="90" y="410" font-size="12" fill="#27ae60">낮음</text>
+  
+  <!-- 비용 축 (X축) -->
+  <line x1="80" y1="420" x2="820" y2="420" stroke="#34495e" stroke-width="3"/>
+  <text x="450" y="450" text-anchor="middle" font-size="14" fill="#34495e">비용 ($/GB/월)</text>
+  <text x="90" y="435" font-size="12" fill="#27ae60">낮음</text>
+  <text x="810" y="435" font-size="12" fill="#e74c3c">높음</text>
+  
+  <!-- 볼륨 유형 박스들 -->
+  <!-- sc1 (Cold HDD) -->
+  <rect x="100" y="350" width="120" height="60" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2" rx="8"/>
+  <text x="160" y="370" text-anchor="middle" font-size="12" font-weight="bold" fill="white">sc1</text>
+  <text x="160" y="385" text-anchor="middle" font-size="10" fill="white">$0.015/GB</text>
+  <text x="160" y="400" text-anchor="middle" font-size="10" fill="white">250 MiB/s</text>
+  
+  <!-- st1 (Throughput Optimized) -->
+  <rect x="250" y="300" width="120" height="60" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="8"/>
+  <text x="310" y="320" text-anchor="middle" font-size="12" font-weight="bold" fill="white">st1</text>
+  <text x="310" y="335" text-anchor="middle" font-size="10" fill="white">$0.045/GB</text>
+  <text x="310" y="350" text-anchor="middle" font-size="10" fill="white">500 MiB/s</text>
+  
+  <!-- gp3 -->
+  <rect x="400" y="200" width="120" height="60" fill="#27ae60" stroke="#229954" stroke-width="2" rx="8"/>
+  <text x="460" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="white">gp3</text>
+  <text x="460" y="235" text-anchor="middle" font-size="10" fill="white">$0.08/GB</text>
+  <text x="460" y="250" text-anchor="middle" font-size="10" fill="white">16,000 IOPS</text>
+  
+  <!-- gp2 -->
+  <rect x="550" y="220" width="120" height="60" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
+  <text x="610" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="white">gp2</text>
+  <text x="610" y="255" text-anchor="middle" font-size="10" fill="white">$0.10/GB</text>
+  <text x="610" y="270" text-anchor="middle" font-size="10" fill="white">16,000 IOPS</text>
+  
+  <!-- io2 -->
+  <rect x="700" y="100" width="120" height="60" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="8"/>
+  <text x="760" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="white">io2</text>
+  <text x="760" y="135" text-anchor="middle" font-size="10" fill="white">$0.125/GB</text>
+  <text x="760" y="150" text-anchor="middle" font-size="10" fill="white">64,000 IOPS</text>
+  
+  <!-- 최적 선택 영역 표시 -->
+  <ellipse cx="460" cy="230" rx="80" ry="40" fill="none" stroke="#e74c3c" stroke-width="3" stroke-dasharray="5,5"/>
+  <text x="460" y="290" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">최적 가성비</text>
+</svg>
+
 #### 범용 SSD (General Purpose SSD)
-```
-gp3 (최신):
-- 기본 성능: 3,000 IOPS, 125 MiB/s
-- 최대 성능: 16,000 IOPS, 1,000 MiB/s
-- 비용: $0.08/GB/월 + 추가 IOPS/처리량 별도
-- 독립적 성능 조정 가능
 
-gp2 (이전 세대):
-- 성능: 3 IOPS/GB (최소 100, 최대 16,000)
-- 버스트: 3,000 IOPS (33.33GB 이하 볼륨)
-- 비용: $0.10/GB/월
-- 성능과 용량 연동
+**gp3 (최신 권장 - 4세대)**
+```
+기본 성능: 3,000 IOPS, 125 MiB/s
+최대 성능: 16,000 IOPS, 1,000 MiB/s
+비용: $0.08/GB/월 + 추가 IOPS/처리량 별도
+독립적 성능 조정 가능
+성능 향상: gp2 대비 20% 빠른 처리량
 ```
 
-#### 프로비저닝된 IOPS SSD (Provisioned IOPS SSD)
+**gp2 (이전 세대 - 레거시)**
 ```
-io2 Block Express:
-- 최대 IOPS: 256,000
-- 최대 처리량: 4,000 MiB/s
-- 비용: $0.125/GB/월 + $0.065/IOPS/월
-- 99.999% 내구성
-
-io2:
-- 최대 IOPS: 64,000
-- 최대 처리량: 1,000 MiB/s
-- 비용: $0.125/GB/월 + $0.065/IOPS/월
-- 99.999% 내구성
-
-io1 (이전 세대):
-- 최대 IOPS: 64,000
-- 비용: $0.125/GB/월 + $0.065/IOPS/월
-- 99.9% 내구성
-```
-
-#### 처리량 최적화 HDD (Throughput Optimized HDD)
-```
-st1:
-- 기본 처리량: 40 MiB/s/TB
-- 최대 처리량: 500 MiB/s
-- 비용: $0.045/GB/월
-- 순차 워크로드 최적화
-```
-
-#### 콜드 HDD (Cold HDD)
-```
-sc1:
-- 기본 처리량: 12 MiB/s/TB
-- 최대 처리량: 250 MiB/s
-- 비용: $0.015/GB/월
-- 가장 저렴한 옵션
+성능: 3 IOPS/GB (최소 100, 최대 16,000)
+버스트: 3,000 IOPS (33.33GB 이하 볼륨)
+비용: $0.10/GB/월
+성능과 용량 연동
+새로운 워크로드에는 권장하지 않음
 ```
 
 ### 2. gp2 vs gp3 상세 비교
 
-#### 성능 모델 차이점
-```python
-def compare_gp2_vs_gp3_performance(volume_size_gb):
-    """
-    gp2 vs gp3 성능 및 비용 비교
-    """
-    # gp2 성능 계산
-    gp2_baseline_iops = min(max(volume_size_gb * 3, 100), 16000)
-    gp2_burst_iops = 3000 if volume_size_gb <= 33.33 else gp2_baseline_iops
-    gp2_throughput = min(volume_size_gb * 3 * 0.25, 250)  # MiB/s
-    gp2_cost = volume_size_gb * 0.10  # 월 비용
-    
-    # gp3 기본 성능
-    gp3_baseline_iops = 3000
-    gp3_baseline_throughput = 125  # MiB/s
-    gp3_base_cost = volume_size_gb * 0.08  # 월 비용
-    
-    print(f"=== {volume_size_gb}GB 볼륨 비교 ===")
-    print(f"gp2:")
-    print(f"  IOPS: {gp2_baseline_iops} (버스트: {gp2_burst_iops})")
-    print(f"  처리량: {gp2_throughput:.1f} MiB/s")
-    print(f"  월 비용: ${gp2_cost:.2f}")
-    
-    print(f"gp3:")
-    print(f"  IOPS: {gp3_baseline_iops}")
-    print(f"  처리량: {gp3_baseline_throughput} MiB/s")
-    print(f"  월 비용: ${gp3_base_cost:.2f}")
-    
-    savings = gp2_cost - gp3_base_cost
-    print(f"절약액: ${savings:.2f} ({savings/gp2_cost*100:.1f}%)")
-    
-    return {
-        'gp2': {'iops': gp2_baseline_iops, 'throughput': gp2_throughput, 'cost': gp2_cost},
-        'gp3': {'iops': gp3_baseline_iops, 'throughput': gp3_baseline_throughput, 'cost': gp3_base_cost},
-        'savings': savings
-    }
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="400" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">gp2 vs gp3 성능 및 비용 비교</text>
+  
+  <!-- gp2 섹션 -->
+  <rect x="50" y="60" width="320" height="280" fill="#e3f2fd" stroke="#2196f3" stroke-width="2" rx="10"/>
+  <text x="210" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#1976d2">gp2 (이전 세대)</text>
+  
+  <!-- gp2 특징 -->
+  <text x="70" y="110" font-size="12" fill="#1976d2">• 성능과 용량 연동</text>
+  <text x="70" y="130" font-size="12" fill="#1976d2">• 3 IOPS/GB (최소 100)</text>
+  <text x="70" y="150" font-size="12" fill="#1976d2">• 버스트 크레딧 시스템</text>
+  <text x="70" y="170" font-size="12" fill="#1976d2">• 비용: $0.10/GB/월</text>
+  
+  <!-- gp2 성능 그래프 -->
+  <rect x="70" y="190" width="280" height="120" fill="#fff" stroke="#2196f3" stroke-width="1"/>
+  <text x="210" y="210" text-anchor="middle" font-size="12" font-weight="bold" fill="#1976d2">볼륨 크기별 성능</text>
+  
+  <!-- gp2 성능 곡선 -->
+  <path d="M 80 290 Q 150 250 220 220 Q 280 200 340 200" stroke="#2196f3" stroke-width="3" fill="none"/>
+  <text x="80" y="305" font-size="10" fill="#1976d2">100GB</text>
+  <text x="150" y="265" font-size="10" fill="#1976d2">500GB</text>
+  <text x="220" y="235" font-size="10" fill="#1976d2">1TB</text>
+  <text x="280" y="215" font-size="10" fill="#1976d2">5TB+</text>
+  
+  <!-- gp3 섹션 -->
+  <rect x="430" y="60" width="320" height="280" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="10"/>
+  <text x="590" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#388e3c">gp3 (최신 권장)</text>
+  
+  <!-- gp3 특징 -->
+  <text x="450" y="110" font-size="12" fill="#388e3c">• 성능과 용량 독립</text>
+  <text x="450" y="130" font-size="12" fill="#388e3c">• 기본 3,000 IOPS</text>
+  <text x="450" y="150" font-size="12" fill="#388e3c">• 독립적 성능 조정</text>
+  <text x="450" y="170" font-size="12" fill="#388e3c">• 비용: $0.08/GB/월</text>
+  
+  <!-- gp3 성능 그래프 -->
+  <rect x="450" y="190" width="280" height="120" fill="#fff" stroke="#4caf50" stroke-width="1"/>
+  <text x="590" y="210" text-anchor="middle" font-size="12" font-weight="bold" fill="#388e3c">일관된 기본 성능</text>
+  
+  <!-- gp3 성능 선 -->
+  <line x1="460" y1="250" x2="720" y2="250" stroke="#4caf50" stroke-width="4"/>
+  <text x="590" y="270" text-anchor="middle" font-size="12" fill="#388e3c">3,000 IOPS (모든 크기)</text>
+  <text x="590" y="290" text-anchor="middle" font-size="10" fill="#388e3c">추가 성능: 최대 16,000 IOPS</text>
+  
+  <!-- 비용 절감 표시 -->
+  <text x="400" y="370" text-anchor="middle" font-size="16" font-weight="bold" fill="#e74c3c">gp3 마이그레이션으로 평균 20% 비용 절감</text>
+</svg>
 
-# 다양한 볼륨 크기 비교
-for size in [100, 500, 1000, 2000]:
-    compare_gp2_vs_gp3_performance(size)
-    print()
-```
-
-#### gp3 추가 성능 비용 계산
-```python
-def calculate_gp3_additional_cost(volume_size_gb, target_iops, target_throughput):
-    """
-    gp3 추가 성능 비용 계산
-    """
-    base_cost = volume_size_gb * 0.08
-    
-    # 추가 IOPS 비용 (3,000 초과분)
-    additional_iops = max(0, target_iops - 3000)
-    iops_cost = additional_iops * 0.005  # $0.005/IOPS/월
-    
-    # 추가 처리량 비용 (125 MiB/s 초과분)
-    additional_throughput = max(0, target_throughput - 125)
-    throughput_cost = additional_throughput * 0.04  # $0.04/MiB/s/월
-    
-    total_cost = base_cost + iops_cost + throughput_cost
-    
-    print(f"=== gp3 {volume_size_gb}GB 상세 비용 ===")
-    print(f"기본 비용: ${base_cost:.2f}")
-    print(f"추가 IOPS ({additional_iops}): ${iops_cost:.2f}")
-    print(f"추가 처리량 ({additional_throughput} MiB/s): ${throughput_cost:.2f}")
-    print(f"총 비용: ${total_cost:.2f}")
-    
-    return total_cost
-
-# 고성능 gp3 비용 예시
-calculate_gp3_additional_cost(1000, 10000, 500)
-```
-
-## 🏗️ 실습: EBS 볼륨 최적화 전략
+## 🏗️ AWS 콘솔에서 EBS 최적화 실습
 
 ### 실습 1: 현재 EBS 사용량 분석
 
-#### EBS 볼륨 사용률 분석 스크립트
-```python
-import boto3
-from datetime import datetime, timedelta
+#### 1단계: EBS 볼륨 현황 확인
+```
+1. EC2 콘솔 → Elastic Block Store → Volumes
+2. 볼륨 목록에서 확인할 항목:
+   - Volume Type (gp2, gp3, io1, io2 등)
+   - Size (GB)
+   - IOPS (프로비저닝된 IOPS)
+   - Throughput (처리량)
+   - State (in-use, available)
+   - Attached Instances
 
-def analyze_ebs_utilization():
-    """
-    EBS 볼륨 사용률 및 비용 분석
-    """
-    ec2 = boto3.client('ec2')
-    cloudwatch = boto3.client('cloudwatch')
-    
-    # 모든 EBS 볼륨 조회
-    volumes = ec2.describe_volumes()
-    
-    analysis_results = []
-    
-    for volume in volumes['Volumes']:
-        volume_id = volume['VolumeId']
-        volume_type = volume['VolumeType']
-        size = volume['Size']
-        iops = volume.get('Iops', 0)
-        
-        # 지난 30일간 IOPS 사용률 조회
-        end_time = datetime.utcnow()
-        start_time = end_time - timedelta(days=30)
-        
-        try:
-            # 읽기 IOPS
-            read_ops = cloudwatch.get_metric_statistics(
-                Namespace='AWS/EBS',
-                MetricName='VolumeReadOps',
-                Dimensions=[{'Name': 'VolumeId', 'Value': volume_id}],
-                StartTime=start_time,
-                EndTime=end_time,
-                Period=3600,
-                Statistics=['Average']
-            )
-            
-            # 쓰기 IOPS
-            write_ops = cloudwatch.get_metric_statistics(
-                Namespace='AWS/EBS',
-                MetricName='VolumeWriteOps',
-                Dimensions=[{'Name': 'VolumeId', 'Value': volume_id}],
-                StartTime=start_time,
-                EndTime=end_time,
-                Period=3600,
-                Statistics=['Average']
-            )
-            
-            # 평균 IOPS 계산
-            avg_read_iops = sum(dp['Average'] for dp in read_ops['Datapoints']) / len(read_ops['Datapoints']) if read_ops['Datapoints'] else 0
-            avg_write_iops = sum(dp['Average'] for dp in write_ops['Datapoints']) / len(write_ops['Datapoints']) if write_ops['Datapoints'] else 0
-            total_avg_iops = (avg_read_iops + avg_write_iops) / 60  # 분당 → 초당
-            
-            # 현재 비용 계산
-            current_cost = calculate_volume_cost(volume_type, size, iops)
-            
-            # gp3 최적화 권장사항
-            gp3_recommendation = recommend_gp3_optimization(volume_type, size, total_avg_iops, current_cost)
-            
-            analysis_results.append({
-                'volume_id': volume_id,
-                'current_type': volume_type,
-                'size': size,
-                'avg_iops': total_avg_iops,
-                'current_cost': current_cost,
-                'recommendation': gp3_recommendation
-            })
-            
-        except Exception as e:
-            print(f"볼륨 {volume_id} 분석 실패: {e}")
-    
-    return analysis_results
+3. 필터 활용:
+   - Volume Type으로 필터링
+   - State로 사용 중인 볼륨만 표시
+```
 
-def calculate_volume_cost(volume_type, size, iops):
-    """
-    볼륨 유형별 월 비용 계산
-    """
-    cost_per_gb = {
-        'gp2': 0.10,
-        'gp3': 0.08,
-        'io1': 0.125,
-        'io2': 0.125,
-        'st1': 0.045,
-        'sc1': 0.015
-    }
-    
-    base_cost = size * cost_per_gb.get(volume_type, 0.10)
-    
-    # PIOPS 볼륨의 경우 IOPS 비용 추가
-    if volume_type in ['io1', 'io2']:
-        base_cost += iops * 0.065
-    
-    return base_cost
+#### 2단계: CloudWatch에서 성능 메트릭 확인
+```
+1. CloudWatch 콘솔 → Metrics → EBS
+2. 주요 메트릭 확인:
+   - VolumeReadOps: 읽기 IOPS
+   - VolumeWriteOps: 쓰기 IOPS
+   - VolumeTotalReadTime: 읽기 지연시간
+   - VolumeTotalWriteTime: 쓰기 지연시간
+   - VolumeQueueLength: 큐 깊이
 
-def recommend_gp3_optimization(current_type, size, avg_iops, current_cost):
-    """
-    gp3 최적화 권장사항 생성
-    """
-    if current_type == 'gp3':
-        return {'recommended': False, 'reason': '이미 gp3 사용 중'}
-    
-    # gp3 기본 성능으로 충분한지 확인
-    gp3_base_cost = size * 0.08
-    
-    if avg_iops <= 3000:
-        # 기본 gp3로 충분
-        savings = current_cost - gp3_base_cost
-        return {
-            'recommended': True,
-            'target_type': 'gp3',
-            'target_iops': 3000,
-            'estimated_cost': gp3_base_cost,
-            'savings': savings,
-            'reason': f'기본 gp3로 충분, 월 ${savings:.2f} 절약'
-        }
-    else:
-        # 추가 IOPS 필요
-        required_iops = min(int(avg_iops * 1.2), 16000)  # 20% 여유분
-        additional_iops = max(0, required_iops - 3000)
-        gp3_total_cost = gp3_base_cost + (additional_iops * 0.005)
-        
-        if gp3_total_cost < current_cost:
-            savings = current_cost - gp3_total_cost
-            return {
-                'recommended': True,
-                'target_type': 'gp3',
-                'target_iops': required_iops,
-                'estimated_cost': gp3_total_cost,
-                'savings': savings,
-                'reason': f'gp3 {required_iops} IOPS로 월 ${savings:.2f} 절약'
-            }
-        else:
-            return {
-                'recommended': False,
-                'reason': f'현재 {current_type}가 더 비용 효율적'
-            }
-
-# 분석 실행
-results = analyze_ebs_utilization()
-for result in results:
-    print(f"볼륨 {result['volume_id']}: {result['recommendation']['reason']}")
+3. 대시보드 생성:
+   - "Create Dashboard" 클릭
+   - EBS 성능 메트릭 위젯 추가
+   - 시간 범위: 지난 30일
 ```
 
 ### 실습 2: gp2에서 gp3 마이그레이션
 
-#### 무중단 마이그레이션 스크립트
-```bash
-#!/bin/bash
-# gp2 to gp3 마이그레이션 스크립트
-
-VOLUME_ID=$1
-TARGET_IOPS=${2:-3000}
-TARGET_THROUGHPUT=${3:-125}
-
-if [ -z "$VOLUME_ID" ]; then
-    echo "사용법: $0 <volume-id> [target-iops] [target-throughput]"
-    exit 1
-fi
-
-echo "볼륨 $VOLUME_ID를 gp3로 마이그레이션 시작..."
-
-# 현재 볼륨 정보 확인
-echo "현재 볼륨 정보:"
-aws ec2 describe-volumes --volume-ids $VOLUME_ID \
-    --query 'Volumes[0].[VolumeType,Size,Iops,State]' \
-    --output table
-
-# gp3로 볼륨 유형 변경
-echo "볼륨 유형을 gp3로 변경 중..."
-MODIFY_RESULT=$(aws ec2 modify-volume \
-    --volume-id $VOLUME_ID \
-    --volume-type gp3 \
-    --iops $TARGET_IOPS \
-    --throughput $TARGET_THROUGHPUT \
-    --output json)
-
-if [ $? -eq 0 ]; then
-    echo "마이그레이션 요청 성공"
-    
-    # 마이그레이션 진행 상황 모니터링
-    echo "마이그레이션 진행 상황 모니터링..."
-    while true; do
-        STATUS=$(aws ec2 describe-volumes-modifications \
-            --volume-ids $VOLUME_ID \
-            --query 'VolumesModifications[0].ModificationState' \
-            --output text)
-        
-        echo "현재 상태: $STATUS"
-        
-        if [ "$STATUS" = "completed" ]; then
-            echo "마이그레이션 완료!"
-            break
-        elif [ "$STATUS" = "failed" ]; then
-            echo "마이그레이션 실패"
-            exit 1
-        fi
-        
-        sleep 30
-    done
-    
-    # 최종 볼륨 정보 확인
-    echo "마이그레이션 후 볼륨 정보:"
-    aws ec2 describe-volumes --volume-ids $VOLUME_ID \
-        --query 'Volumes[0].[VolumeType,Size,Iops,Throughput,State]' \
-        --output table
-        
-else
-    echo "마이그레이션 요청 실패"
-    exit 1
-fi
+#### AWS 콘솔에서 볼륨 수정
 ```
+1. EC2 콘솔 → Volumes → 마이그레이션할 볼륨 선택
+2. Actions → Modify Volume 클릭
+3. 볼륨 설정 변경:
+   - Volume Type: gp3 선택
+   - Size: 필요시 조정
+   - IOPS: 3000 (기본값) 또는 필요에 따라 증가
+   - Throughput: 125 MiB/s (기본값) 또는 조정
+
+4. "Modify" 클릭
+5. 확인 대화상자에서 "Yes, Modify" 클릭
+```
+
+#### 마이그레이션 진행 상황 모니터링
+```
+1. Volumes 목록에서 상태 확인:
+   - State: modifying → in-use
+   - Modification State: modifying → completed
+
+2. CloudWatch에서 성능 확인:
+   - 마이그레이션 전후 IOPS 비교
+   - 지연시간 변화 모니터링
+   - 처리량 개선 확인
+
+3. 예상 소요 시간:
+   - 일반적으로 몇 분 내 완료
+   - 대용량 볼륨은 더 오래 소요 가능
+```
+
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="300" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">gp2 → gp3 마이그레이션 프로세스</text>
+  
+  <!-- 단계별 프로세스 -->
+  <!-- 1단계 -->
+  <rect x="50" y="60" width="120" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
+  <text x="110" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">1. 현황 분석</text>
+  <text x="110" y="105" text-anchor="middle" font-size="10" fill="white">볼륨 타입</text>
+  <text x="110" y="120" text-anchor="middle" font-size="10" fill="white">성능 메트릭</text>
+  <text x="110" y="135" text-anchor="middle" font-size="10" fill="white">비용 계산</text>
+  
+  <!-- 2단계 -->
+  <rect x="220" y="60" width="120" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="8"/>
+  <text x="280" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">2. 볼륨 수정</text>
+  <text x="280" y="105" text-anchor="middle" font-size="10" fill="white">gp3 선택</text>
+  <text x="280" y="120" text-anchor="middle" font-size="10" fill="white">IOPS 설정</text>
+  <text x="280" y="135" text-anchor="middle" font-size="10" fill="white">처리량 설정</text>
+  
+  <!-- 3단계 -->
+  <rect x="390" y="60" width="120" height="80" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="8"/>
+  <text x="450" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">3. 진행 모니터링</text>
+  <text x="450" y="105" text-anchor="middle" font-size="10" fill="white">상태 확인</text>
+  <text x="450" y="120" text-anchor="middle" font-size="10" fill="white">성능 추적</text>
+  <text x="450" y="135" text-anchor="middle" font-size="10" fill="white">완료 대기</text>
+  
+  <!-- 4단계 -->
+  <rect x="560" y="60" width="120" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="8"/>
+  <text x="620" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">4. 효과 검증</text>
+  <text x="620" y="105" text-anchor="middle" font-size="10" fill="white">비용 절감</text>
+  <text x="620" y="120" text-anchor="middle" font-size="10" fill="white">성능 개선</text>
+  <text x="620" y="135" text-anchor="middle" font-size="10" fill="white">안정성 확인</text>
+  
+  <!-- 화살표 -->
+  <defs>
+    <marker id="processArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+  </defs>
+  
+  <line x1="170" y1="100" x2="220" y2="100" stroke="#34495e" stroke-width="3" marker-end="url(#processArrow)"/>
+  <line x1="340" y1="100" x2="390" y2="100" stroke="#34495e" stroke-width="3" marker-end="url(#processArrow)"/>
+  <line x1="510" y1="100" x2="560" y2="100" stroke="#34495e" stroke-width="3" marker-end="url(#processArrow)"/>
+  
+  <!-- 무중단 표시 -->
+  <rect x="200" y="180" width="400" height="40" fill="#d5f4e6" stroke="#27ae60" stroke-width="2" rx="20"/>
+  <text x="400" y="205" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">✓ 무중단 마이그레이션 (다운타임 없음)</text>
+  
+  <!-- 비용 절감 -->
+  <text x="400" y="250" text-anchor="middle" font-size="16" font-weight="bold" fill="#e74c3c">평균 20% 비용 절감 + 성능 향상</text>
+</svg>
 
 ### 실습 3: EBS 스냅샷 수명 주기 관리
 
-#### 자동화된 스냅샷 정리 Lambda 함수
+#### Data Lifecycle Manager (DLM) 설정
+```
+1. EC2 콘솔 → Elastic Block Store → Lifecycle Manager
+2. "Create lifecycle policy" 클릭
+3. 정책 설정:
+   - Policy type: EBS snapshot policy
+   - Description: "Daily backup with 30-day retention"
+   - Target resource tags: Environment=Production
+
+4. 스케줄 설정:
+   - Schedule name: "DailyBackup"
+   - Frequency: Daily
+   - Starting at: 03:00 UTC
+   - Retention type: Count
+   - Retain: 30 snapshots
+
+5. 고급 설정:
+   - Copy tags from source: ☑
+   - Variable tags: ☑
+   - Enable fast snapshot restore: ☐ (비용 고려)
+
+6. "Create policy" 클릭
+```
+
+## 📊 실제 기업 사례 기반 EBS 최적화
+
+### 사례 1: 스타트업 웹 서비스 (Airbnb 초기 유사)
+```
+현황:
+- 웹 서버 10대 (각각 100GB gp2)
+- 데이터베이스 3대 (각각 500GB gp2)
+- 월 EBS 비용: $130 (볼륨) + $45 (스냅샷) = $175
+
+최적화 전략:
+1. 웹 서버: gp2 → gp3 (기본 성능으로 충분)
+2. 데이터베이스: gp2 → gp3 (6,000 IOPS로 증설)
+3. 스냅샷: DLM으로 자동화, 30일 보관
+
+최적화 결과:
+- 웹 서버 비용: $100 → $80 (20% 절감)
+- DB 비용: $150 → $140 (성능 향상하면서 7% 절감)
+- 스냅샷 비용: $45 → $30 (자동화로 33% 절감)
+- 총 절약: $40/월 (23% 절감)
+- 연간 절약: $480
+```
+
+### 사례 2: 중견 기업 ERP 시스템
+```
+현황:
+- ERP 서버 5대 (각각 1TB gp2)
+- 파일 서버 10대 (각각 2TB st1)
+- 백업 서버 3대 (각각 5TB sc1)
+- 월 EBS 비용: $1,200
+
+최적화 전략:
+1. ERP 서버: gp2 → gp3 (10,000 IOPS)
+2. 파일 서버: 액세스 패턴 분석 후 일부 sc1으로 다운그레이드
+3. 백업 서버: 스냅샷 정책 최적화
+
+최적화 결과:
+- ERP 서버: $500 → $450 (성능 향상하면서 10% 절감)
+- 파일 서버: $900 → $600 (33% 절감)
+- 백업 서버: $225 → $150 (33% 절감)
+- 총 절약: $425/월 (35% 절감)
+- 연간 절약: $5,100
+```
+
+## 🔄 다른 AWS 서비스와의 연계 최적화
+
+### 1. Auto Scaling + EBS 최적화
+
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="400" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Auto Scaling과 EBS 최적화 연계</text>
+  
+  <!-- Auto Scaling Group -->
+  <rect x="50" y="60" width="200" height="120" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
+  <text x="150" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Auto Scaling Group</text>
+  <text x="150" y="105" text-anchor="middle" font-size="11" fill="white">동적 인스턴스 관리</text>
+  <text x="150" y="125" text-anchor="middle" font-size="11" fill="white">수요 기반 확장</text>
+  <text x="150" y="145" text-anchor="middle" font-size="11" fill="white">비용 최적화</text>
+  <text x="150" y="165" text-anchor="middle" font-size="11" fill="white">gp3 볼륨 템플릿</text>
+  
+  <!-- Launch Template -->
+  <rect x="300" y="60" width="200" height="120" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="400" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Launch Template</text>
+  <text x="400" y="105" text-anchor="middle" font-size="11" fill="white">EBS 최적화 설정</text>
+  <text x="400" y="125" text-anchor="middle" font-size="11" fill="white">gp3 기본 설정</text>
+  <text x="400" y="145" text-anchor="middle" font-size="11" fill="white">적정 IOPS 구성</text>
+  <text x="400" y="165" text-anchor="middle" font-size="11" fill="white">암호화 활성화</text>
+  
+  <!-- CloudWatch -->
+  <rect x="550" y="60" width="200" height="120" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="650" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="white">CloudWatch</text>
+  <text x="650" y="105" text-anchor="middle" font-size="11" fill="white">EBS 성능 모니터링</text>
+  <text x="650" y="125" text-anchor="middle" font-size="11" fill="white">비용 추적</text>
+  <text x="650" y="145" text-anchor="middle" font-size="11" fill="white">알림 설정</text>
+  <text x="650" y="165" text-anchor="middle" font-size="11" fill="white">자동 최적화</text>
+  
+  <!-- 연결선 -->
+  <defs>
+    <marker id="connectArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+  </defs>
+  
+  <line x1="250" y1="120" x2="300" y2="120" stroke="#34495e" stroke-width="2" marker-end="url(#connectArrow)"/>
+  <line x1="500" y1="120" x2="550" y2="120" stroke="#34495e" stroke-width="2" marker-end="url(#connectArrow)"/>
+  
+  <!-- 최적화 효과 -->
+  <rect x="100" y="220" width="600" height="120" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="10"/>
+  <text x="400" y="245" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">연계 최적화 효과</text>
+  
+  <text x="120" y="270" font-size="12" fill="#34495e">• 새 인스턴스 자동으로 gp3 볼륨 사용</text>
+  <text x="120" y="290" font-size="12" fill="#34495e">• 워크로드별 최적화된 IOPS 설정</text>
+  <text x="120" y="310" font-size="12" fill="#34495e">• 실시간 성능 모니터링 및 알림</text>
+  <text x="120" y="330" font-size="12" fill="#34495e">• 비용 대비 성능 자동 최적화</text>
+  
+  <!-- 비용 절감 -->
+  <text x="400" y="370" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">Auto Scaling + EBS 최적화로 40% 비용 절감</text>
+</svg>
+
+#### Launch Template에서 EBS 최적화 설정
+```
+1. EC2 콘솔 → Launch Templates → Create launch template
+2. 기본 정보:
+   - Template name: "optimized-web-server"
+   - Template version description: "gp3 optimized"
+
+3. Instance configuration:
+   - AMI: Amazon Linux 2023 (최신 AMI)
+   - Instance type: t4g.medium (ARM 기반 최신 세대)
+   - Key pair: 기존 키 페어 선택
+
+4. Storage (EBS) 설정:
+   - Volume type: gp3
+   - Size: 20 GB
+   - IOPS: 3000 (기본값)
+   - Throughput: 125 MiB/s
+   - Encrypted: Yes
+   - Delete on termination: Yes
+
+5. Advanced details:
+   - EBS-optimized instance: Enable
+```
+
+### 2. Lambda를 통한 EBS 비용 최적화 자동화
+
+#### 자동 gp2 → gp3 마이그레이션 Lambda 함수
 ```python
 import boto3
 import json
-from datetime import datetime, timedelta
 
 def lambda_handler(event, context):
     """
-    EBS 스냅샷 수명 주기 관리 Lambda 함수
+    gp2 볼륨을 자동으로 gp3로 마이그레이션하는 Lambda 함수
     """
     ec2 = boto3.client('ec2')
     
-    # 환경 변수에서 설정 읽기
-    retention_days = int(event.get('retention_days', 30))
-    tag_key = event.get('tag_key', 'AutoSnapshot')
-    tag_value = event.get('tag_value', 'true')
-    
-    cutoff_date = datetime.now() - timedelta(days=retention_days)
-    
     try:
-        # 자동 생성된 스냅샷 조회
-        snapshots = ec2.describe_snapshots(
-            OwnerIds=['self'],
+        # gp2 볼륨 조회
+        response = ec2.describe_volumes(
             Filters=[
-                {
-                    'Name': f'tag:{tag_key}',
-                    'Values': [tag_value]
-                }
+                {'Name': 'volume-type', 'Values': ['gp2']},
+                {'Name': 'state', 'Values': ['in-use', 'available']}
             ]
         )
         
-        deleted_count = 0
-        total_size = 0
+        migrated_count = 0
+        total_savings = 0
         
-        for snapshot in snapshots['Snapshots']:
-            snapshot_id = snapshot['SnapshotId']
-            start_time = snapshot['StartTime'].replace(tzinfo=None)
-            volume_size = snapshot['VolumeSize']
+        for volume in response['Volumes']:
+            volume_id = volume['VolumeId']
+            size = volume['Size']
             
-            if start_time < cutoff_date:
-                try:
-                    # 스냅샷 삭제
-                    ec2.delete_snapshot(SnapshotId=snapshot_id)
-                    
-                    print(f"삭제됨: {snapshot_id} (생성일: {start_time}, 크기: {volume_size}GB)")
-                    deleted_count += 1
-                    total_size += volume_size
-                    
-                except Exception as e:
-                    print(f"스냅샷 {snapshot_id} 삭제 실패: {e}")
-        
-        # 비용 절약 계산 (스냅샷 비용: $0.05/GB/월)
-        monthly_savings = total_size * 0.05
+            # 비용 절감 계산
+            current_cost = size * 0.10  # gp2 비용
+            new_cost = size * 0.08      # gp3 비용
+            savings = current_cost - new_cost
+            
+            # 마이그레이션 실행
+            try:
+                ec2.modify_volume(
+                    VolumeId=volume_id,
+                    VolumeType='gp3',
+                    Iops=3000,  # 기본 IOPS
+                    Throughput=125  # 기본 처리량
+                )
+                
+                migrated_count += 1
+                total_savings += savings
+                
+                print(f"마이그레이션 완료: {volume_id} (월 ${savings:.2f} 절약)")
+                
+            except Exception as e:
+                print(f"마이그레이션 실패 {volume_id}: {e}")
         
         # CloudWatch 메트릭 전송
         cloudwatch = boto3.client('cloudwatch')
         cloudwatch.put_metric_data(
-            Namespace='EBS/SnapshotCleanup',
+            Namespace='EBS/Optimization',
             MetricData=[
                 {
-                    'MetricName': 'DeletedSnapshots',
-                    'Value': deleted_count,
-                    'Unit': 'Count'
-                },
-                {
-                    'MetricName': 'DeletedSize',
-                    'Value': total_size,
+                    'MetricName': 'MigratedVolumes',
+                    'Value': migrated_count,
                     'Unit': 'Count'
                 },
                 {
                     'MetricName': 'MonthlySavings',
-                    'Value': monthly_savings,
+                    'Value': total_savings,
                     'Unit': 'None'
                 }
             ]
@@ -439,10 +485,9 @@ def lambda_handler(event, context):
         return {
             'statusCode': 200,
             'body': json.dumps({
-                'deleted_snapshots': deleted_count,
-                'total_size_gb': total_size,
-                'monthly_savings': monthly_savings,
-                'message': f'{deleted_count}개 스냅샷 삭제, 월 ${monthly_savings:.2f} 절약'
+                'migrated_volumes': migrated_count,
+                'monthly_savings': total_savings,
+                'message': f'{migrated_count}개 볼륨 마이그레이션 완료'
             })
         }
         
@@ -453,109 +498,56 @@ def lambda_handler(event, context):
         }
 ```
 
-## 📊 EBS 비용 최적화 전략
+## 🎯 SAA-C03 시험 대비 실전 문제
 
-### 1. 볼륨 유형 선택 가이드
+### 문제 1 (선다형)
+**TechStartup**은 웹 애플리케이션을 운영하며 다음과 같은 EBS 구성을 사용합니다:
+- **웹 서버 5대**: 각각 100GB gp2 볼륨 (평균 CPU 사용률 30%)
+- **데이터베이스 2대**: 각각 500GB gp2 볼륨 (일관된 3,000 IOPS 필요)
+- **현재 월 비용**: $120 (볼륨만)
+- **성능 요구사항**: 현재 성능 유지 또는 개선
+- **비용 목표**: 최대한 절감하면서 성능 보장
 
-#### 워크로드별 최적 볼륨 유형
-```
-웹 서버/애플리케이션:
-- 일반적: gp3 (3,000 IOPS)
-- 고성능: gp3 (6,000-10,000 IOPS)
-- 비용: $0.08/GB + 추가 IOPS 비용
+가장 비용 효율적인 최적화 전략은?
 
-데이터베이스:
-- 소규모: gp3 (3,000-6,000 IOPS)
-- 중규모: gp3 (10,000+ IOPS) 또는 io2
-- 대규모: io2 Block Express
-- 비용: 성능 요구사항에 따라 결정
+A) 모든 볼륨을 io2로 업그레이드하여 성능 향상
+B) 웹 서버는 gp3 기본 설정, 데이터베이스는 gp3 3,000 IOPS로 설정
+C) 모든 볼륨을 st1으로 변경하여 비용 절감
+D) 웹 서버는 sc1, 데이터베이스는 gp2 유지
 
-빅데이터/분석:
-- 순차 읽기: st1 ($0.045/GB)
-- 아카이브: sc1 ($0.015/GB)
-- 처리량 중심 워크로드
+### 문제 2 (복수 응답형)
+**MediaCorp**는 동영상 편집 워크스테이션을 AWS에서 운영하며 다음 요구사항이 있습니다:
+- **고성능 스토리지**: 일관된 20,000 IOPS 필요
+- **대용량 처리**: 순차 읽기/쓰기 성능 중요
+- **비용 최적화**: 성능 요구사항을 만족하면서 비용 절감
+- **백업 전략**: 일일 백업 필요, 30일 보관
 
-백업/아카이브:
-- sc1 ($0.015/GB)
-- 가장 저렴한 옵션
-- 가끔 액세스하는 데이터
-```
+최적의 EBS 구성을 선택하세요. (2개 선택)
 
-### 2. 비용 최적화 체크리스트
+A) 메인 스토리지로 io2 볼륨 사용 (20,000 IOPS 프로비저닝)
+B) 메인 스토리지로 gp3 볼륨 사용 (20,000 IOPS, 1,000 MiB/s)
+C) 백업용으로 st1 볼륨 사용
+D) Data Lifecycle Manager로 자동 스냅샷 관리
+E) 모든 볼륨에 EBS 최적화 인스턴스 사용
 
-#### 월간 EBS 비용 리뷰
-```python
-def monthly_ebs_cost_review():
-    """
-    월간 EBS 비용 리뷰 체크리스트
-    """
-    checklist = {
-        'volume_optimization': [
-            'gp2 → gp3 마이그레이션 검토',
-            '과도한 IOPS 프로비저닝 확인',
-            '사용하지 않는 볼륨 정리',
-            '적절한 볼륨 크기 조정'
-        ],
-        'snapshot_management': [
-            '오래된 스냅샷 정리',
-            '중복 스냅샷 제거',
-            '자동 스냅샷 정책 최적화',
-            '크로스 리전 복제 필요성 검토'
-        ],
-        'performance_monitoring': [
-            'IOPS 사용률 분석',
-            '처리량 사용률 분석',
-            '큐 깊이 모니터링',
-            '지연 시간 추적'
-        ],
-        'cost_tracking': [
-            '볼륨별 비용 태깅',
-            '프로젝트별 비용 할당',
-            '예산 대비 사용량 확인',
-            '비용 이상 징후 모니터링'
-        ]
-    }
-    
-    for category, items in checklist.items():
-        print(f"\n=== {category.upper()} ===")
-        for item in items:
-            print(f"□ {item}")
-    
-    return checklist
+### 문제 3 (선다형)
+**FinanceBank**는 규정 준수를 위해 거래 데이터를 안전하게 저장해야 합니다:
+- **데이터베이스**: 99.999% 내구성 필요
+- **성능**: 일관된 10,000 IOPS 필요
+- **백업**: 매시간 스냅샷, 7년 보관
+- **암호화**: 저장 데이터 암호화 필수
+- **가용성**: 단일 AZ 장애 시에도 서비스 지속
 
-monthly_ebs_cost_review()
-```
+가장 적절한 EBS 구성은?
 
-## 🎯 시험 대비 핵심 포인트
+A) gp3 볼륨 + 매시간 스냅샷 + KMS 암호화
+B) io2 볼륨 + 매시간 스냅샷 + KMS 암호화 + Multi-Attach
+C) io2 볼륨 + 매시간 스냅샷 + KMS 암호화
+D) gp2 볼륨 + 매일 스냅샷 + 기본 암호화
 
-### 자주 출제되는 시나리오
-1. **볼륨 유형 선택**: "고성능 데이터베이스에 적합한 EBS 유형"
-2. **비용 최적화**: "gp2를 gp3로 마이그레이션 시 이점"
-3. **성능 요구사항**: "16,000 IOPS가 필요한 경우"
-4. **스냅샷 관리**: "스냅샷 비용을 줄이는 방법"
+**정답 및 해설은 별도 파일에서 확인하세요: [quiz-answers-day2.md](quiz-answers-day2.md)**
 
-### 핵심 암기 사항 (시험 출제 빈도 높음)
-```
-EBS 볼륨 유형별 특징:
-- gp3: 독립적 IOPS/처리량 조정, gp2보다 20% 저렴
-- gp2: 3 IOPS/GB, 버스트 크레딧 시스템
-- io2: 99.999% 내구성, 최대 64,000 IOPS
-- st1: 처리량 최적화, 순차 워크로드
-- sc1: 가장 저렴, 콜드 데이터
-
-비용 구조:
-- gp3: $0.08/GB + $0.005/IOPS + $0.04/MiB/s
-- 스냅샷: $0.05/GB/월
-- 크로스 리전 복제: 데이터 전송 비용 추가
-```
-
-### 함정 문제 주의사항 (AWS 문서 기반)
-- **gp2 성능**: 볼륨 크기와 IOPS 연동, 독립 조정 불가
-- **io2 vs io1**: io2가 더 높은 내구성 (99.999% vs 99.9%)
-- **스냅샷 비용**: 증분 백업이지만 첫 스냅샷은 전체 크기
-- **마이그레이션**: 볼륨 유형 변경 시 다운타임 없음
-
-## 💡 실무 팁 (AWS 모범 사례 기반)
+## 💡 실무 팁
 
 ### EBS 성능 최적화
 1. **EBS 최적화 인스턴스**: 전용 네트워크 대역폭 확보
@@ -571,66 +563,10 @@ EBS 볼륨 유형별 특징:
 
 ---
 
-## 📝 퀴즈
-
-### 문제 1
-1TB gp2 볼륨을 gp3로 마이그레이션할 때 예상되는 월간 비용 절감액은?
-
-A) $10
-B) $20
-C) $30
-D) $40
-
-**정답: B) $20**
-**해설**: gp2 1TB = $102.40/월, gp3 1TB = $81.92/월, 절약액 = $20.48/월
-
-### 문제 2
-고성능 데이터베이스에서 일관된 16,000 IOPS가 필요한 경우 가장 적합한 EBS 유형은?
-
-A) gp3
-B) gp2
-C) io2
-D) st1
-
-**정답: C) io2**
-**해설**: 일관된 고성능 IOPS가 필요한 경우 Provisioned IOPS SSD인 io2가 최적입니다.
-
-### 문제 3
-EBS 스냅샷의 비용 구조는?
-
-A) 전체 볼륨 크기 기준
-B) 증분 백업 크기 기준
-C) 고정 요금
-D) 사용 시간 기준
-
-**정답: B) 증분 백업 크기 기준**
-**해설**: EBS 스냅샷은 증분 백업으로 변경된 블록만 저장하여 비용을 절감합니다.
-
----
-
 ## 🔗 AWS 공식 문서 참고 자료
 
 ### EBS 볼륨 유형 공식 가이드
 - [EBS 볼륨 유형 개요](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html)
 - [gp3 볼륨](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/general-purpose.html#gp3-ebs-volume-type)
-- [gp2 볼륨](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/general-purpose.html#EBSVolumeTypes_gp2)
-- [Provisioned IOPS SSD](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/provisioned-iops.html)
-- [처리량 최적화 HDD](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hdd-vols.html)
-
-### EBS 성능 최적화
 - [EBS 성능 최적화](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
-- [EBS 볼륨 성능](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-performance.html)
-- [EBS 모니터링](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-volume-status.html)
-- [CloudWatch 메트릭](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using_cloudwatch_ebs.html)
-
-### EBS 볼륨 관리
-- [볼륨 수정](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-modify-volume.html)
-- [볼륨 마이그레이션](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-migration.html)
-- [스냅샷 생성](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-creating-snapshot.html)
-- [스냅샷 수명 주기](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshot-lifecycle.html)
-
-### 비용 최적화 도구
-- [EBS 요금](https://aws.amazon.com/ebs/pricing/)
-- [AWS Cost Explorer](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-what-is.html)
-- [AWS Trusted Advisor](https://docs.aws.amazon.com/support/latest/user/trusted-advisor.html)
-- [Cost Optimization Hub](https://docs.aws.amazon.com/cost-optimization-hub/latest/userguide/what-is-cost-optimization-hub.html)
+- [Data Lifecycle Manager](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/snapshot-lifecycle.html)

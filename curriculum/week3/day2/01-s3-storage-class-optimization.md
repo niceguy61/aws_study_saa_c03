@@ -11,28 +11,76 @@
 ### 1. S3 스토리지 클래스 개요
 > **비유**: 옷장 정리 - 자주 입는 옷은 앞쪽에, 계절옷은 뒤쪽에, 추억의 옷은 다락방에
 
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="600" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#2c3e50">S3 스토리지 클래스 선택 기준</text>
+  
+  <!-- 액세스 빈도 축 -->
+  <line x1="100" y1="100" x2="700" y2="100" stroke="#34495e" stroke-width="2"/>
+  <text x="400" y="85" text-anchor="middle" font-size="14" fill="#34495e">액세스 빈도</text>
+  <text x="120" y="120" font-size="12" fill="#27ae60">빈번</text>
+  <text x="680" y="120" font-size="12" fill="#e74c3c">드물게</text>
+  
+  <!-- 비용 축 -->
+  <line x1="100" y1="100" x2="100" y2="500" stroke="#34495e" stroke-width="2"/>
+  <text x="85" y="300" text-anchor="middle" font-size="14" fill="#34495e" transform="rotate(-90 85 300)">저장 비용</text>
+  <text x="120" y="115" font-size="12" fill="#e74c3c">높음</text>
+  <text x="120" y="495" font-size="12" fill="#27ae60">낮음</text>
+  
+  <!-- 스토리지 클래스 박스들 -->
+  <!-- Standard -->
+  <rect x="120" y="120" width="120" height="80" fill="#e8f5e8" stroke="#27ae60" stroke-width="2" rx="5"/>
+  <text x="180" y="145" text-anchor="middle" font-size="12" font-weight="bold">Standard</text>
+  <text x="180" y="160" text-anchor="middle" font-size="10">$0.023/GB</text>
+  <text x="180" y="175" text-anchor="middle" font-size="10">밀리초 검색</text>
+  <text x="180" y="190" text-anchor="middle" font-size="10">99.99% 가용성</text>
+  
+  <!-- Standard-IA -->
+  <rect x="280" y="200" width="120" height="80" fill="#fff3e0" stroke="#f39c12" stroke-width="2" rx="5"/>
+  <text x="340" y="225" text-anchor="middle" font-size="12" font-weight="bold">Standard-IA</text>
+  <text x="340" y="240" text-anchor="middle" font-size="10">$0.0125/GB</text>
+  <text x="340" y="255" text-anchor="middle" font-size="10">밀리초 검색</text>
+  <text x="340" y="270" text-anchor="middle" font-size="10">30일 최소 저장</text>
+  
+  <!-- Glacier IR -->
+  <rect x="440" y="280" width="120" height="80" fill="#e3f2fd" stroke="#3498db" stroke-width="2" rx="5"/>
+  <text x="500" y="305" text-anchor="middle" font-size="12" font-weight="bold">Glacier IR</text>
+  <text x="500" y="320" text-anchor="middle" font-size="10">$0.004/GB</text>
+  <text x="500" y="335" text-anchor="middle" font-size="10">밀리초 검색</text>
+  <text x="500" y="350" text-anchor="middle" font-size="10">90일 최소 저장</text>
+  
+  <!-- Glacier Flexible -->
+  <rect x="580" y="360" width="120" height="80" fill="#f3e5f5" stroke="#9b59b6" stroke-width="2" rx="5"/>
+  <text x="640" y="385" text-anchor="middle" font-size="12" font-weight="bold">Glacier</text>
+  <text x="640" y="400" text-anchor="middle" font-size="10">$0.0036/GB</text>
+  <text x="640" y="415" text-anchor="middle" font-size="10">1분-12시간</text>
+  <text x="640" y="430" text-anchor="middle" font-size="10">90일 최소 저장</text>
+  
+  <!-- Deep Archive -->
+  <rect x="580" y="460" width="120" height="80" fill="#fce4ec" stroke="#e91e63" stroke-width="2" rx="5"/>
+  <text x="640" y="485" text-anchor="middle" font-size="12" font-weight="bold">Deep Archive</text>
+  <text x="640" y="500" text-anchor="middle" font-size="10">$0.00099/GB</text>
+  <text x="640" y="515" text-anchor="middle" font-size="10">12-48시간</text>
+  <text x="640" y="530" text-anchor="middle" font-size="10">180일 최소 저장</text>
+  
+  <!-- 화살표 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+  </defs>
+  
+  <!-- 액세스 빈도 화살표 -->
+  <line x1="240" y1="160" x2="280" y2="240" stroke="#34495e" stroke-width="1" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="240" x2="440" y2="320" stroke="#34495e" stroke-width="1" marker-end="url(#arrowhead)"/>
+  <line x1="560" y1="320" x2="580" y2="400" stroke="#34495e" stroke-width="1" marker-end="url(#arrowhead)"/>
+  <line x1="640" y1="440" x2="640" y2="460" stroke="#34495e" stroke-width="1" marker-end="url(#arrowhead)"/>
+</svg>
+
 #### 스토리지 클래스 분류 기준
-
-```mermaid
-graph TB
-    A[스토리지 클래스 선택] --> B[액세스 빈도]
-    A --> C[검색 시간]
-    A --> D[내구성]
-    A --> E[비용]
-    
-    B --> B1[빈번: Standard]
-    B --> B2[가끔: Standard-IA]
-    B --> B3[드물게: Glacier]
-    
-    C --> C1[즉시: Standard/IA]
-    C --> C2[분 단위: Glacier IR]
-    C --> C3[시간 단위: Glacier/Deep Archive]
-    
-    style B1 fill:#e8f5e8
-    style B2 fill:#fff3e0
-    style B3 fill:#e3f2fd
-```
-
 - **액세스 빈도**: 얼마나 자주 접근하는가?
 - **검색 시간**: 얼마나 빨리 데이터를 가져와야 하는가?
 - **내구성**: 데이터 손실 위험을 얼마나 허용할 수 있는가?
@@ -59,18 +107,6 @@ graph TB
 - 모바일 앱 데이터
 - 게임 애플리케이션
 - 빅데이터 분석
-```
-
-#### S3 Reduced Redundancy Storage (RRS) - 더 이상 권장하지 않음
-```
-특징:
-- 99.99% 내구성 (Standard보다 낮음)
-- 비용 절감을 위해 중복성 감소
-- 현재 새로운 사용 권장하지 않음
-
-이유:
-- Standard-IA가 더 저렴하면서 높은 내구성 제공
-- AWS에서 공식적으로 사용 중단 권장
 ```
 
 ### 3. 가끔 액세스하는 데이터용 클래스
@@ -116,426 +152,130 @@ graph TB
 - 크로스 리전 복제의 대상
 ```
 
-### 4. 아카이브용 스토리지 클래스
+## 🏗️ AWS 콘솔에서 스토리지 클래스 최적화 실습
 
-#### S3 Glacier Instant Retrieval
+### 실습 1: S3 콘솔에서 스토리지 클래스 분석
+
+#### 1단계: S3 Storage Lens 활용
 ```
-특징:
-- 밀리초 검색 (Standard와 동일)
-- 분기별 1회 정도 액세스하는 데이터용
-- 최소 저장 기간: 90일
-- 99.999999999% 내구성
+1. AWS 콘솔 → S3 → Storage Lens
+2. "Create dashboard" 클릭
+3. 대시보드 설정:
+   - Name: "cost-optimization-dashboard"
+   - Scope: Account level
+   - Metrics: Cost optimization metrics 선택
+4. "Create dashboard" 클릭
 
-비용 구조:
-- 저장: $0.004/GB/월 (Standard의 17%)
-- 요청: PUT/COPY/POST/LIST $0.02/1,000개
-- 요청: GET/SELECT $0.001/1,000개
-- 검색: $0.03/GB
-
-적합한 사용 사례:
-- 의료 이미지
-- 뉴스 미디어 자산
-- 사용자 생성 콘텐츠 아카이브
+분석 가능한 메트릭:
+- 스토리지 클래스별 사용량
+- 액세스 패턴 분석
+- 비용 최적화 기회 식별
 ```
 
-#### S3 Glacier Flexible Retrieval (구 S3 Glacier)
+#### 2단계: 객체별 액세스 패턴 확인
 ```
-특징:
-- 1분~12시간 검색 시간
-- 연 1-2회 액세스하는 데이터용
-- 최소 저장 기간: 90일
-
-비용 구조:
-- 저장: $0.0036/GB/월 (Standard의 16%)
-- 요청: PUT/COPY/POST/LIST $0.03/1,000개
-- 검색 옵션별 비용:
-  * Expedited (1-5분): $0.03/GB + $0.01/요청
-  * Standard (3-5시간): $0.01/GB + $0.05/1,000요청
-  * Bulk (5-12시간): $0.0025/GB + $0.025/1,000요청
-
-적합한 사용 사례:
-- 백업 및 아카이브
-- 재해 복구
-- 규정 준수 아카이브
+1. S3 콘솔 → 버킷 선택
+2. "Metrics" 탭 클릭
+3. "Request metrics" 확인:
+   - GetRequests: 읽기 요청 수
+   - PutRequests: 쓰기 요청 수
+   - DeleteRequests: 삭제 요청 수
+4. CloudWatch에서 상세 메트릭 확인
 ```
 
-#### S3 Glacier Deep Archive
+### 실습 2: Intelligent Tiering 설정
+
+#### AWS 콘솔에서 Intelligent Tiering 활성화
 ```
-특징:
-- 12시간 이상 검색 시간
-- 연 1회 미만 액세스
-- 최소 저장 기간: 180일
-- 가장 저렴한 스토리지
-
-비용 구조:
-- 저장: $0.00099/GB/월 (Standard의 4%)
-- 요청: PUT/COPY/POST/LIST $0.05/1,000개
-- 검색 옵션:
-  * Standard (12시간): $0.02/GB + $0.10/1,000요청
-  * Bulk (48시간): $0.0025/GB + $0.025/1,000요청
-
-적합한 사용 사례:
-- 장기 보존 아카이브
-- 디지털 미디어 보존
-- 금융 및 의료 기록
-- 규제 아카이브
+1. S3 콘솔 → 버킷 선택
+2. "Management" 탭 클릭
+3. "Create lifecycle rule" 클릭
+4. 규칙 설정:
+   - Rule name: "intelligent-tiering-rule"
+   - Choose rule scope: "Apply to all objects"
+   - Lifecycle rule actions: "Transition current versions"
+5. Transition 설정:
+   - Days after object creation: 0
+   - Storage class: "Intelligent-Tiering"
+6. "Create rule" 클릭
 ```
 
-## 🤖 S3 Intelligent Tiering 심화
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="500" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">S3 Intelligent Tiering 동작 원리</text>
+  
+  <!-- 타임라인 -->
+  <line x1="100" y1="100" x2="700" y2="100" stroke="#34495e" stroke-width="2"/>
+  
+  <!-- 시간 표시 -->
+  <text x="100" y="85" text-anchor="middle" font-size="12" fill="#34495e">0일</text>
+  <text x="250" y="85" text-anchor="middle" font-size="12" fill="#34495e">30일</text>
+  <text x="400" y="85" text-anchor="middle" font-size="12" fill="#34495e">90일</text>
+  <text x="550" y="85" text-anchor="middle" font-size="12" fill="#34495e">270일</text>
+  <text x="700" y="85" text-anchor="middle" font-size="12" fill="#34495e">2년+</text>
+  
+  <!-- 티어 박스들 -->
+  <!-- Frequent Access -->
+  <rect x="100" y="120" width="140" height="60" fill="#e8f5e8" stroke="#27ae60" stroke-width="2" rx="5"/>
+  <text x="170" y="140" text-anchor="middle" font-size="12" font-weight="bold">Frequent Access</text>
+  <text x="170" y="155" text-anchor="middle" font-size="10">Standard 요금</text>
+  <text x="170" y="170" text-anchor="middle" font-size="10">$0.023/GB</text>
+  
+  <!-- Infrequent Access -->
+  <rect x="250" y="200" width="140" height="60" fill="#fff3e0" stroke="#f39c12" stroke-width="2" rx="5"/>
+  <text x="320" y="220" text-anchor="middle" font-size="12" font-weight="bold">Infrequent Access</text>
+  <text x="320" y="235" text-anchor="middle" font-size="10">Standard-IA 요금</text>
+  <text x="320" y="250" text-anchor="middle" font-size="10">$0.0125/GB</text>
+  
+  <!-- Archive Instant -->
+  <rect x="400" y="280" width="140" height="60" fill="#e3f2fd" stroke="#3498db" stroke-width="2" rx="5"/>
+  <text x="470" y="300" text-anchor="middle" font-size="12" font-weight="bold">Archive Instant</text>
+  <text x="470" y="315" text-anchor="middle" font-size="10">Glacier IR 요금</text>
+  <text x="470" y="330" text-anchor="middle" font-size="10">$0.004/GB</text>
+  
+  <!-- Archive Access -->
+  <rect x="550" y="360" width="140" height="60" fill="#f3e5f5" stroke="#9b59b6" stroke-width="2" rx="5"/>
+  <text x="620" y="380" text-anchor="middle" font-size="12" font-weight="bold">Archive Access</text>
+  <text x="620" y="395" text-anchor="middle" font-size="10">Glacier 요금</text>
+  <text x="620" y="410" text-anchor="middle" font-size="10">$0.0036/GB</text>
+  
+  <!-- 화살표 -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/>
+    </marker>
+  </defs>
+  
+  <path d="M 240 150 Q 245 175 250 220" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 390 230 Q 395 255 400 300" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 540 310 Q 545 335 550 380" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  
+  <!-- 모니터링 비용 표시 -->
+  <rect x="50" y="450" width="700" height="40" fill="#fff" stroke="#34495e" stroke-width="1" rx="5"/>
+  <text x="400" y="470" text-anchor="middle" font-size="14" font-weight="bold" fill="#e74c3c">모니터링 비용: $0.0025/객체/월 (1,000개 이상)</text>
+</svg>
 
-### 1. Intelligent Tiering 동작 원리
-> **비유**: 스마트 옷장 - AI가 착용 패턴을 분석해서 자동으로 옷을 재배치
+### 실습 3: 비용 효과 분석
 
-#### 자동 티어링 프로세스
+#### CloudWatch를 통한 비용 모니터링
 ```
-모니터링 기간: 30일
-분석 주기: 매일
-이동 기준: 연속 30일 미접근 시 다음 티어로 이동
-
-티어 구조:
-1. Frequent Access (0-30일)
-2. Infrequent Access (30-90일)  
-3. Archive Instant Access (90-270일)
-4. Archive Access (270일-2년)
-5. Deep Archive Access (2년+)
-```
-
-#### 비용 구조
-```
-모니터링 및 자동화 요금:
-- 객체당 $0.0025/월 (1,000개 이상 객체)
-- 128KB 미만 객체는 모니터링 대상 제외
-
-저장 비용:
-- Frequent Access: Standard와 동일
-- Infrequent Access: Standard-IA와 동일
-- Archive 티어들: 해당 Glacier 클래스와 동일
-
-검색 비용:
-- Frequent/Infrequent: 무료
-- Archive 티어: 해당 Glacier 검색 비용
-```
-
-### 2. Intelligent Tiering 비용 효과 분석
-
-#### 시나리오 분석 도구
-```python
-def analyze_intelligent_tiering_savings(data_size_gb, access_pattern):
-    """
-    Intelligent Tiering 비용 효과 분석
-    
-    Args:
-        data_size_gb: 데이터 크기 (GB)
-        access_pattern: 액세스 패턴 딕셔너리
-    """
-    
-    # 월별 비용 계산
-    monthly_costs = {}
-    
-    # Standard 스토리지 비용
-    standard_cost = data_size_gb * 0.023
-    monthly_costs['Standard'] = standard_cost
-    
-    # Intelligent Tiering 비용
-    monitoring_cost = (data_size_gb * 1024 / 1000) * 0.0025  # 1000개당 $0.0025
-    
-    # 액세스 패턴에 따른 티어 분포 계산
-    frequent_ratio = access_pattern.get('frequent', 0.3)
-    infrequent_ratio = access_pattern.get('infrequent', 0.4)
-    archive_instant_ratio = access_pattern.get('archive_instant', 0.2)
-    archive_ratio = access_pattern.get('archive', 0.1)
-    
-    storage_cost = (
-        data_size_gb * frequent_ratio * 0.023 +      # Frequent
-        data_size_gb * infrequent_ratio * 0.0125 +   # Infrequent
-        data_size_gb * archive_instant_ratio * 0.004 + # Archive Instant
-        data_size_gb * archive_ratio * 0.0036       # Archive
-    )
-    
-    intelligent_tiering_cost = monitoring_cost + storage_cost
-    monthly_costs['Intelligent_Tiering'] = intelligent_tiering_cost
-    
-    # 절약액 계산
-    savings = standard_cost - intelligent_tiering_cost
-    savings_percentage = (savings / standard_cost) * 100
-    
-    return {
-        'costs': monthly_costs,
-        'savings': savings,
-        'savings_percentage': savings_percentage
-    }
-
-# 사용 예시
-access_pattern = {
-    'frequent': 0.2,      # 20% 자주 액세스
-    'infrequent': 0.3,    # 30% 가끔 액세스
-    'archive_instant': 0.3, # 30% 분기별 액세스
-    'archive': 0.2        # 20% 연간 액세스
-}
-
-result = analyze_intelligent_tiering_savings(1000, access_pattern)
-print(f"월간 절약액: ${result['savings']:.2f}")
-print(f"절약률: {result['savings_percentage']:.1f}%")
+1. CloudWatch 콘솔 접속
+2. "Billing" 메트릭 선택
+3. 커스텀 대시보드 생성:
+   - S3 스토리지 클래스별 비용
+   - 월별 비용 트렌드
+   - 요청 수 대비 비용 효율성
+4. 알림 설정:
+   - 월 예산 초과 시 SNS 알림
+   - 비정상적 비용 증가 감지
 ```
 
-## 🏗️ 실습: 스토리지 클래스 최적화 전략
+## 📊 실제 기업 사례 기반 최적화 전략
 
-### 실습 1: 액세스 패턴 분석
-
-#### CloudTrail을 활용한 S3 액세스 패턴 분석
-```python
-import boto3
-import json
-from datetime import datetime, timedelta
-from collections import defaultdict
-
-def analyze_s3_access_patterns(bucket_name, days=90):
-    """
-    S3 버킷의 액세스 패턴 분석
-    """
-    cloudtrail = boto3.client('cloudtrail')
-    s3 = boto3.client('s3')
-    
-    # CloudTrail에서 S3 이벤트 조회
-    end_time = datetime.utcnow()
-    start_time = end_time - timedelta(days=days)
-    
-    # S3 액세스 이벤트 수집
-    events = cloudtrail.lookup_events(
-        LookupAttributes=[
-            {
-                'AttributeKey': 'ResourceName',
-                'AttributeValue': bucket_name
-            }
-        ],
-        StartTime=start_time,
-        EndTime=end_time
-    )
-    
-    # 객체별 액세스 패턴 분석
-    object_access = defaultdict(list)
-    
-    for event in events['Events']:
-        if event['EventName'] in ['GetObject', 'HeadObject']:
-            # CloudTrail 이벤트에서 객체 키 추출
-            try:
-                resources = event.get('Resources', [])
-                for resource in resources:
-                    if resource['ResourceType'] == 'AWS::S3::Object':
-                        object_key = resource['ResourceName'].split('/')[-1]
-                        object_access[object_key].append(event['EventTime'])
-            except:
-                continue
-    
-    # 액세스 패턴 분류
-    access_patterns = {
-        'frequent': [],      # 주 1회 이상
-        'infrequent': [],    # 월 1회 이상, 주 1회 미만
-        'archive': [],       # 분기 1회 이상, 월 1회 미만
-        'deep_archive': []   # 분기 1회 미만
-    }
-    
-    for obj_key, access_times in object_access.items():
-        access_count = len(access_times)
-        days_span = (max(access_times) - min(access_times)).days if len(access_times) > 1 else days
-        
-        if days_span == 0:
-            access_frequency = access_count
-        else:
-            access_frequency = access_count / (days_span / 7)  # 주당 액세스 횟수
-        
-        if access_frequency >= 1:
-            access_patterns['frequent'].append(obj_key)
-        elif access_frequency >= 0.25:  # 월 1회 이상
-            access_patterns['infrequent'].append(obj_key)
-        elif access_frequency >= 0.083:  # 분기 1회 이상
-            access_patterns['archive'].append(obj_key)
-        else:
-            access_patterns['deep_archive'].append(obj_key)
-    
-    # 결과 출력
-    total_objects = sum(len(objects) for objects in access_patterns.values())
-    
-    print(f"=== {bucket_name} 액세스 패턴 분석 ===")
-    for pattern, objects in access_patterns.items():
-        percentage = (len(objects) / total_objects * 100) if total_objects > 0 else 0
-        print(f"{pattern}: {len(objects)}개 ({percentage:.1f}%)")
-    
-    return access_patterns
-
-# 사용 예시
-patterns = analyze_s3_access_patterns('my-data-bucket')
-```
-
-#### 스토리지 클래스 권장사항 생성
-```python
-def recommend_storage_classes(access_patterns, object_sizes):
-    """
-    액세스 패턴에 따른 스토리지 클래스 권장사항
-    """
-    recommendations = {}
-    
-    storage_class_mapping = {
-        'frequent': 'STANDARD',
-        'infrequent': 'STANDARD_IA',
-        'archive': 'GLACIER_IR',  # Glacier Instant Retrieval
-        'deep_archive': 'DEEP_ARCHIVE'
-    }
-    
-    for pattern, objects in access_patterns.items():
-        recommended_class = storage_class_mapping[pattern]
-        
-        for obj in objects:
-            obj_size = object_sizes.get(obj, 0)
-            
-            # 크기 기반 조정
-            if recommended_class in ['STANDARD_IA', 'GLACIER_IR'] and obj_size < 128 * 1024:  # 128KB
-                recommended_class = 'STANDARD'  # 작은 파일은 Standard 유지
-            
-            recommendations[obj] = {
-                'current_class': 'STANDARD',  # 가정
-                'recommended_class': recommended_class,
-                'reason': f'Access pattern: {pattern}, Size: {obj_size/1024/1024:.2f}MB'
-            }
-    
-    return recommendations
-
-# 객체 크기 정보 수집
-def get_object_sizes(bucket_name):
-    s3 = boto3.client('s3')
-    object_sizes = {}
-    
-    paginator = s3.get_paginator('list_objects_v2')
-    
-    for page in paginator.paginate(Bucket=bucket_name):
-        if 'Contents' in page:
-            for obj in page['Contents']:
-                object_sizes[obj['Key']] = obj['Size']
-    
-    return object_sizes
-
-# 전체 분석 실행
-object_sizes = get_object_sizes('my-data-bucket')
-recommendations = recommend_storage_classes(patterns, object_sizes)
-```
-
-### 실습 2: 비용 시뮬레이션
-
-#### 스토리지 클래스별 비용 비교 도구
-```python
-class S3CostCalculator:
-    def __init__(self):
-        # us-east-1 기준 요금 (2023년)
-        self.storage_costs = {
-            'STANDARD': 0.023,
-            'STANDARD_IA': 0.0125,
-            'ONEZONE_IA': 0.01,
-            'GLACIER_IR': 0.004,
-            'GLACIER': 0.0036,
-            'DEEP_ARCHIVE': 0.00099
-        }
-        
-        self.request_costs = {
-            'STANDARD': {'PUT': 0.0005, 'GET': 0.0004},
-            'STANDARD_IA': {'PUT': 0.001, 'GET': 0.001},
-            'ONEZONE_IA': {'PUT': 0.001, 'GET': 0.001},
-            'GLACIER_IR': {'PUT': 0.02, 'GET': 0.001},
-            'GLACIER': {'PUT': 0.03, 'GET': 0.0004},
-            'DEEP_ARCHIVE': {'PUT': 0.05, 'GET': 0.0004}
-        }
-        
-        self.retrieval_costs = {
-            'STANDARD_IA': 0.01,
-            'ONEZONE_IA': 0.01,
-            'GLACIER_IR': 0.03,
-            'GLACIER': {'expedited': 0.03, 'standard': 0.01, 'bulk': 0.0025},
-            'DEEP_ARCHIVE': {'standard': 0.02, 'bulk': 0.0025}
-        }
-    
-    def calculate_monthly_cost(self, storage_class, data_size_gb, monthly_requests, retrieval_gb=0):
-        """
-        월간 스토리지 비용 계산
-        """
-        # 저장 비용
-        storage_cost = data_size_gb * self.storage_costs[storage_class]
-        
-        # 요청 비용 (PUT과 GET을 50:50으로 가정)
-        put_requests = monthly_requests * 0.5
-        get_requests = monthly_requests * 0.5
-        
-        request_cost = (
-            (put_requests / 1000) * self.request_costs[storage_class]['PUT'] +
-            (get_requests / 1000) * self.request_costs[storage_class]['GET']
-        )
-        
-        # 검색 비용
-        retrieval_cost = 0
-        if storage_class in self.retrieval_costs and retrieval_gb > 0:
-            if isinstance(self.retrieval_costs[storage_class], dict):
-                # Glacier의 경우 standard 검색 비용 사용
-                retrieval_cost = retrieval_gb * self.retrieval_costs[storage_class]['standard']
-            else:
-                retrieval_cost = retrieval_gb * self.retrieval_costs[storage_class]
-        
-        total_cost = storage_cost + request_cost + retrieval_cost
-        
-        return {
-            'storage_cost': storage_cost,
-            'request_cost': request_cost,
-            'retrieval_cost': retrieval_cost,
-            'total_cost': total_cost
-        }
-    
-    def compare_storage_classes(self, data_size_gb, monthly_requests, retrieval_gb=0):
-        """
-        모든 스토리지 클래스 비용 비교
-        """
-        results = {}
-        
-        for storage_class in self.storage_costs.keys():
-            cost_breakdown = self.calculate_monthly_cost(
-                storage_class, data_size_gb, monthly_requests, retrieval_gb
-            )
-            results[storage_class] = cost_breakdown
-        
-        # 가장 저렴한 옵션 찾기
-        cheapest = min(results.items(), key=lambda x: x[1]['total_cost'])
-        
-        print("=== S3 스토리지 클래스 비용 비교 ===")
-        print(f"데이터 크기: {data_size_gb}GB")
-        print(f"월간 요청: {monthly_requests:,}회")
-        print(f"월간 검색: {retrieval_gb}GB")
-        print()
-        
-        for storage_class, costs in sorted(results.items(), key=lambda x: x[1]['total_cost']):
-            print(f"{storage_class}:")
-            print(f"  저장: ${costs['storage_cost']:.2f}")
-            print(f"  요청: ${costs['request_cost']:.2f}")
-            print(f"  검색: ${costs['retrieval_cost']:.2f}")
-            print(f"  총합: ${costs['total_cost']:.2f}")
-            print()
-        
-        print(f"최적 선택: {cheapest[0]} (${cheapest[1]['total_cost']:.2f})")
-        
-        return results
-
-# 사용 예시
-calculator = S3CostCalculator()
-
-# 시나리오 1: 백업 데이터 (1TB, 월 100회 요청, 10GB 검색)
-print("시나리오 1: 백업 데이터")
-results1 = calculator.compare_storage_classes(1000, 100, 10)
-
-print("\n" + "="*50 + "\n")
-
-# 시나리오 2: 웹사이트 자산 (100GB, 월 10만회 요청, 50GB 검색)
-print("시나리오 2: 웹사이트 자산")
-results2 = calculator.compare_storage_classes(100, 100000, 50)
-```
-
-## 📊 실제 사례 기반 최적화 전략
-
-### 1. 미디어 회사 사례
+### 사례 1: 미디어 스트리밍 회사 (Netflix 유사)
 ```
 현황:
 - 총 데이터: 500TB
@@ -554,7 +294,7 @@ results2 = calculator.compare_storage_classes(100, 100000, 50)
 - 절약액: $8,300/월 (72% 절약)
 ```
 
-### 2. 금융 회사 사례
+### 사례 2: 금융 회사 규정 준수 데이터
 ```
 현황:
 - 규제 데이터: 7년 보관 의무
@@ -572,35 +312,176 @@ results2 = calculator.compare_storage_classes(100, 100000, 50)
 - 절약액: $3,800/월 (83% 절약)
 ```
 
-## 🎯 시험 대비 핵심 포인트
+## 🔄 다른 AWS 서비스와의 연계 최적화
 
-### 자주 출제되는 시나리오
-1. **액세스 패턴별 최적 클래스**: "분기별 1회 액세스하는 데이터"
-2. **비용 최적화**: "가장 비용 효율적인 스토리지 전략"
-3. **검색 시간 요구사항**: "즉시 검색이 필요한 아카이브"
-4. **최소 저장 기간**: "30일 미만 저장 후 삭제하는 데이터"
+### 1. CloudFront + S3 스토리지 클래스 최적화
 
-### 핵심 암기 사항
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="400" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">CloudFront + S3 비용 최적화 아키텍처</text>
+  
+  <!-- 사용자 -->
+  <circle cx="100" cy="100" r="30" fill="#3498db"/>
+  <text x="100" y="105" text-anchor="middle" font-size="12" fill="white">사용자</text>
+  
+  <!-- CloudFront -->
+  <rect x="250" y="70" width="100" height="60" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="5"/>
+  <text x="300" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="white">CloudFront</text>
+  <text x="300" y="110" text-anchor="middle" font-size="10" fill="white">CDN 캐싱</text>
+  
+  <!-- S3 Standard (Hot Data) -->
+  <rect x="450" y="50" width="120" height="50" fill="#27ae60" stroke="#229954" stroke-width="2" rx="5"/>
+  <text x="510" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="white">S3 Standard</text>
+  <text x="510" y="85" text-anchor="middle" font-size="9" fill="white">자주 액세스</text>
+  
+  <!-- S3 IA (Warm Data) -->
+  <rect x="450" y="120" width="120" height="50" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="5"/>
+  <text x="510" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="white">S3 Standard-IA</text>
+  <text x="510" y="155" text-anchor="middle" font-size="9" fill="white">가끔 액세스</text>
+  
+  <!-- S3 Glacier (Cold Data) -->
+  <rect x="450" y="190" width="120" height="50" fill="#8e44ad" stroke="#7d3c98" stroke-width="2" rx="5"/>
+  <text x="510" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="white">S3 Glacier</text>
+  <text x="510" y="225" text-anchor="middle" font-size="9" fill="white">아카이브</text>
+  
+  <!-- 화살표 -->
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3498db"/>
+    </marker>
+  </defs>
+  
+  <!-- 연결선 -->
+  <line x1="130" y1="100" x2="250" y2="100" stroke="#3498db" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="350" y1="100" x2="450" y2="75" stroke="#3498db" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="350" y1="100" x2="450" y2="145" stroke="#3498db" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="350" y1="100" x2="450" y2="215" stroke="#3498db" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  
+  <!-- 비용 절감 효과 -->
+  <rect x="600" y="80" width="150" height="120" fill="#fff" stroke="#34495e" stroke-width="1" rx="5"/>
+  <text x="675" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c3e50">비용 절감 효과</text>
+  <text x="675" y="120" text-anchor="middle" font-size="10" fill="#27ae60">CDN 캐시 히트율: 85%</text>
+  <text x="675" y="135" text-anchor="middle" font-size="10" fill="#27ae60">S3 요청 수 85% 감소</text>
+  <text x="675" y="150" text-anchor="middle" font-size="10" fill="#27ae60">데이터 전송 비용 70% 절약</text>
+  <text x="675" y="165" text-anchor="middle" font-size="10" fill="#27ae60">총 비용 절감: 60%</text>
+  <text x="675" y="185" text-anchor="middle" font-size="10" fill="#e74c3c">월 $2,000 → $800</text>
+</svg>
+
+#### 최적화 전략
 ```
-스토리지 클래스별 특징:
-- Standard: 밀리초 검색, 가장 비쌈
-- Standard-IA: 밀리초 검색, 30일 최소 저장
-- One Zone-IA: 단일 AZ, Standard-IA보다 20% 저렴
-- Glacier IR: 밀리초 검색, 90일 최소 저장
-- Glacier Flexible: 1분-12시간 검색, 90일 최소 저장
-- Deep Archive: 12시간 검색, 180일 최소 저장
+1. CloudFront 캐싱 설정:
+   - TTL: 24시간 (정적 콘텐츠)
+   - 캐시 히트율 85% 달성
+   - S3 요청 수 85% 감소
 
-Intelligent Tiering:
-- 객체당 $0.0025/월 모니터링 비용
-- 128KB 이상 객체만 모니터링
-- 30일 주기로 자동 티어 이동
+2. S3 스토리지 클래스 분리:
+   - 인기 콘텐츠: Standard (20%)
+   - 일반 콘텐츠: Standard-IA (60%)
+   - 오래된 콘텐츠: Glacier (20%)
+
+3. 비용 효과:
+   - 기존: $2,000/월
+   - 최적화 후: $800/월
+   - 절약률: 60%
 ```
 
-### 함정 문제 주의사항
-- **최소 저장 기간**: 조기 삭제 시 전체 기간 요금 부과
-- **최소 객체 크기**: IA 클래스는 128KB 미만도 128KB로 과금
-- **검색 비용**: 아카이브 클래스는 별도 검색 비용 발생
-- **One Zone-IA**: AZ 장애 시 데이터 손실 위험
+### 2. Lambda + S3 이벤트 기반 자동 최적화
+
+#### 자동 스토리지 클래스 전환 Lambda 함수
+```python
+import boto3
+import json
+from datetime import datetime, timedelta
+
+def lambda_handler(event, context):
+    """
+    S3 객체 액세스 패턴 기반 자동 스토리지 클래스 최적화
+    """
+    s3 = boto3.client('s3')
+    
+    # S3 이벤트에서 버킷과 객체 정보 추출
+    for record in event['Records']:
+        bucket_name = record['s3']['bucket']['name']
+        object_key = record['s3']['object']['key']
+        
+        try:
+            # 객체 메타데이터 조회
+            response = s3.head_object(Bucket=bucket_name, Key=object_key)
+            last_modified = response['LastModified']
+            storage_class = response.get('StorageClass', 'STANDARD')
+            
+            # 30일 이상 된 객체 확인
+            if datetime.now(last_modified.tzinfo) - last_modified > timedelta(days=30):
+                if storage_class == 'STANDARD':
+                    # Standard-IA로 전환
+                    s3.copy_object(
+                        Bucket=bucket_name,
+                        Key=object_key,
+                        CopySource={'Bucket': bucket_name, 'Key': object_key},
+                        StorageClass='STANDARD_IA',
+                        MetadataDirective='COPY'
+                    )
+                    
+                    print(f"객체 {object_key}를 Standard-IA로 전환")
+            
+        except Exception as e:
+            print(f"객체 {object_key} 처리 실패: {e}")
+    
+    return {
+        'statusCode': 200,
+        'body': json.dumps('스토리지 클래스 최적화 완료')
+    }
+```
+
+## 🎯 SAA-C03 시험 대비 실전 문제
+
+### 문제 1 (복수 응답형)
+**MediaCorp**는 동영상 스트리밍 서비스를 운영하며 다음과 같은 요구사항이 있습니다:
+- **신규 콘텐츠**: 첫 30일간 높은 액세스, 이후 급격히 감소
+- **인기 콘텐츠**: 6개월간 꾸준한 액세스, 이후 가끔 액세스
+- **아카이브 콘텐츠**: 연 1-2회 액세스, 즉시 검색 필요
+- **비용 최적화**: 스토리지 비용을 최대한 절감하고 싶음
+
+가장 비용 효율적인 스토리지 전략을 선택하세요. (2개 선택)
+
+A) 모든 콘텐츠에 S3 Intelligent Tiering 적용
+B) 신규 콘텐츠는 Standard, 30일 후 Standard-IA로 자동 전환
+C) 아카이브 콘텐츠는 Glacier Instant Retrieval 사용
+D) 인기 콘텐츠는 One Zone-IA로 저장하여 비용 절감
+E) CloudFront와 연계하여 캐시 히트율 향상
+
+### 문제 2 (선다형)
+**FinanceData**는 규정 준수를 위해 거래 데이터를 7년간 보관해야 합니다. 현재 상황은 다음과 같습니다:
+- **데이터 크기**: 월 100GB 증가
+- **액세스 패턴**: 첫 1년은 월 1-2회, 이후는 감사 시에만 (연 1회 미만)
+- **검색 요구사항**: 감사 시 12시간 내 검색 가능하면 충분
+- **현재 비용**: 모든 데이터를 Standard에 저장하여 월 $500
+
+가장 비용 효율적인 수명 주기 정책은?
+
+A) 1년 후 Standard-IA, 3년 후 Glacier Flexible Retrieval
+B) 즉시 Intelligent Tiering 적용
+C) 1년 후 Glacier Instant Retrieval, 3년 후 Deep Archive
+D) 6개월 후 Standard-IA, 1년 후 Glacier Flexible Retrieval
+
+### 문제 3 (선다형)
+**StartupTech**는 웹 애플리케이션의 사용자 업로드 이미지를 S3에 저장합니다. CloudFront를 통해 전 세계 사용자에게 서비스하며 다음과 같은 특징이 있습니다:
+- **업로드량**: 월 10,000개 이미지 (평균 2MB)
+- **액세스 패턴**: 업로드 후 첫 주에 80% 액세스, 이후 급격히 감소
+- **CloudFront 캐시**: 히트율 90%, TTL 24시간
+- **비용 민감**: 스타트업으로 비용 최적화가 중요
+
+가장 적절한 스토리지 전략은?
+
+A) 모든 이미지를 Standard에 저장
+B) 업로드 즉시 Standard-IA에 저장
+C) 7일 후 Standard-IA로 자동 전환하는 수명 주기 정책
+D) Intelligent Tiering으로 자동 최적화
+
+**정답 및 해설은 별도 파일에서 확인하세요: [quiz-answers-day2.md](quiz-answers-day2.md)**
 
 ## 💡 실무 팁
 
@@ -618,74 +499,10 @@ Intelligent Tiering:
 
 ---
 
-## 📝 퀴즈
-
-### 문제 1
-분기별로 1회 정도 액세스하며 즉시 검색이 필요한 데이터에 가장 적합한 스토리지 클래스는?
-
-A) Standard-IA
-B) Glacier Instant Retrieval
-C) Glacier Flexible Retrieval
-D) Deep Archive
-
-**정답: B) Glacier Instant Retrieval**
-**해설**: 분기별 액세스 패턴이면서 즉시 검색이 필요한 경우 Glacier IR이 최적입니다.
-
-### 문제 2
-S3 Intelligent Tiering의 모니터링 비용은?
-
-A) 객체당 $0.001/월
-B) 객체당 $0.0025/월
-C) GB당 $0.0025/월
-D) 무료
-
-**정답: B) 객체당 $0.0025/월**
-**해설**: 1,000개 이상의 객체에 대해 객체당 $0.0025/월의 모니터링 비용이 발생합니다.
-
-### 문제 3
-Standard-IA의 최소 저장 기간은?
-
-A) 7일
-B) 30일
-C) 90일
-D) 180일
-
-**정답: B) 30일**
-**해설**: Standard-IA는 30일 최소 저장 기간이 있으며, 조기 삭제 시에도 30일분 요금이 부과됩니다.
-
----
-
 ## 🔗 AWS 공식 문서 참고 자료
 
 ### Amazon S3 스토리지 클래스 공식 가이드
 - [S3 스토리지 클래스 개요](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
-- [S3 Standard](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-standard)
-- [S3 Standard-IA](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-standard-ia)
-- [S3 One Zone-IA](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-onezone-ia)
-- [S3 Glacier Instant Retrieval](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-glacier-instant-retrieval)
-- [S3 Glacier Flexible Retrieval](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-glacier)
-- [S3 Glacier Deep Archive](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-glacier-deep-archive)
-
-### S3 Intelligent Tiering 공식 가이드
-- [Intelligent Tiering 개요](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html)
-- [Intelligent Tiering 설정](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-managing.html)
-- [Intelligent Tiering 모니터링](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-cloudwatch-metrics.html)
-- [Intelligent Tiering 비용](https://aws.amazon.com/s3/storage-classes/intelligent-tiering/)
-
-### S3 비용 최적화
-- [S3 비용 최적화 모범 사례](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-costs.html)
-- [S3 요금 모델](https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-s3-charges-you.html)
-- [S3 요금 계산기](https://aws.amazon.com/s3/pricing/)
-- [S3 비용 모니터링](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html)
-
-### S3 액세스 패턴 분석
-- [CloudTrail을 통한 S3 액세스 로깅](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging.html)
-- [S3 액세스 로깅](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html)
+- [S3 Intelligent Tiering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html)
+- [S3 비용 최적화](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-costs.html)
 - [S3 Storage Lens](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html)
-- [S3 사용률 보고서](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configure-inventory.html)
-
-### 비용 관리 도구
-- [AWS Cost Explorer](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-what-is.html)
-- [AWS Budgets](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-managing-costs.html)
-- [AWS Trusted Advisor](https://docs.aws.amazon.com/support/latest/user/trusted-advisor.html)
-- [Cost Optimization Hub](https://docs.aws.amazon.com/cost-optimization-hub/latest/userguide/what-is-cost-optimization-hub.html)
