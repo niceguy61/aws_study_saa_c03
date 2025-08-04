@@ -324,7 +324,7 @@ Day 1825: 삭제
 
 ## 🔄 다른 AWS 서비스와의 연계 최적화
 
-### 1. CloudWatch Events + Lambda 자동화
+### 1. EventBridge + Lambda 수명 주기 자동화
 
 <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
   <!-- 배경 -->
@@ -421,6 +421,495 @@ Day 1825: 삭제
 5. 규정 위반 시 자동 수정:
    - Auto Remediation 활성화
    - Lambda 함수로 자동 정책 적용
+```
+
+### 3. AWS Organizations + SCP를 통한 수명 주기 정책 거버넌스
+
+#### 조직 전체 수명 주기 정책 강제
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RequireLifecyclePolicyOnS3Buckets",
+      "Effect": "Deny",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:PutBucketLifecycleConfiguration"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "s3:LifecycleConfigurationPresent": "false"
+        }
+      }
+    },
+    {
+      "Sid": "PreventLifecyclePolicyDeletion",
+      "Effect": "Deny",
+      "Action": "s3:DeleteBucketLifecycle",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:PrincipalTag/Role": "S3Administrator"
+        }
+      }
+    }
+  ]
+}
+```
+
+### 4. AWS Systems Manager + Parameter Store 수명 주기 템플릿
+
+#### 표준화된 수명 주기 정책 템플릿
+```python
+# Systems Manager Parameter Store에 저장된 수명 주기 템플릿 사용
+import boto3
+import json
+
+def create_standardized_lifecycle_policy(bucket_name, data_type):
+    """
+    데이터 유형에 따른 표준화된 수명 주기 정책 생성
+    """
+    ssm = boto3.client('ssm')
+    s3 = boto3.client('s3')
+    
+    # Parameter Store에서 템플릿 조회
+    template_param = f'/s3/lifecycle-templates/{data_type}'
+    
+    try:
+        response = ssm.get_parameter(
+            Name=template_param,
+            WithDecryption=True
+        )
+        
+        template = json.loads(response['Parameter']['Value'])
+        
+        # 버킷에 수명 주기 정책 적용
+        s3.put_bucket_lifecycle_configuration(
+            Bucket=bucket_name,
+            LifecycleConfiguration=template
+        )
+        
+        print(f"{bucket_name}에 {data_type} 수명 주기 정책 적용 완료")
+        
+    except Exception as e:
+        print(f"오류 발생: {e}")
+
+# 데이터 유형별 템플릿 예시
+lifecycle_templates = {
+    'web-content': {
+        'Rules': [
+            {
+                'ID': 'WebContentLifecycle',
+                'Status': 'Enabled',
+                'Filter': {'Prefix': 'web/'},
+                'Transitions': [
+                    {
+                        'Days': 30,
+                        'StorageClass': 'STANDARD_IA'
+                    },
+                    {
+                        'Days': 90,
+                        'StorageClass': 'GLACIER_IR'
+                    },
+                    {
+                        'Days': 365,
+                        'StorageClass': 'GLACIER'
+                    }
+                ],
+                'Expiration': {'Days': 2555}  # 7년
+            }
+        ]
+    },
+    'backup-data': {
+        'Rules': [
+            {
+                'ID': 'BackupDataLifecycle',
+                'Status': 'Enabled',
+                'Filter': {'Prefix': 'backup/'},
+                'Transitions': [
+                    {
+                        'Days': 7,
+                        'StorageClass': 'STANDARD_IA'
+                    },
+                    {
+                        'Days': 30,
+                        'StorageClass': 'GLACIER_IR'
+                    },
+                    {
+                        'Days': 365,
+                        'StorageClass': 'DEEP_ARCHIVE'
+                    }
+                ],
+                'Expiration': {'Days': 3650}  # 10년
+            }
+        ]
+    },
+    'log-data': {
+        'Rules': [
+            {
+                'ID': 'LogDataLifecycle',
+                'Status': 'Enabled',
+                'Filter': {'Prefix': 'logs/'},
+                'Transitions': [
+                    {
+                        'Days': 30,
+                        'StorageClass': 'STANDARD_IA'
+                    },
+                    {
+                        'Days': 90,
+                        'StorageClass': 'GLACIER'
+                    }
+                ],
+                'Expiration': {'Days': 1095}  # 3년
+            }
+        ]
+    }
+}
+```
+
+### 5. AWS CloudFormation을 통한 수명 주기 정책 자동화
+
+#### Infrastructure as Code로 수명 주기 정책 관리
+```yaml
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'S3 Bucket with Optimized Lifecycle Policy'
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: 'Name of the S3 bucket'
+  DataType:
+    Type: String
+    Default: 'general'
+    AllowedValues:
+      - 'web-content'
+      - 'backup-data'
+      - 'log-data'
+      - 'archive-data'
+    Description: 'Type of data stored in the bucket'
+
+Mappings:
+  LifecyclePolicies:
+    web-content:
+      StandardIADays: 30
+      GlacierIRDays: 90
+      GlacierDays: 365
+      ExpirationDays: 2555
+    backup-data:
+      StandardIADays: 7
+      GlacierIRDays: 30
+      GlacierDays: 365
+      ExpirationDays: 3650
+    log-data:
+      StandardIADays: 30
+      GlacierIRDays: 90
+      GlacierDays: 180
+      ExpirationDays: 1095
+    archive-data:
+      StandardIADays: 1
+      GlacierIRDays: 30
+      GlacierDays: 90
+      ExpirationDays: 7300
+
+Resources:
+  S3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: !Sub '${DataType}-lifecycle-rule'
+            Status: Enabled
+            Transitions:
+              - TransitionInDays: !FindInMap [LifecyclePolicies, !Ref DataType, StandardIADays]
+                StorageClass: STANDARD_IA
+              - TransitionInDays: !FindInMap [LifecyclePolicies, !Ref DataType, GlacierIRDays]
+                StorageClass: GLACIER_IR
+              - TransitionInDays: !FindInMap [LifecyclePolicies, !Ref DataType, GlacierDays]
+                StorageClass: GLACIER
+            ExpirationInDays: !FindInMap [LifecyclePolicies, !Ref DataType, ExpirationDays]
+            NoncurrentVersionTransitions:
+              - TransitionInDays: 30
+                StorageClass: STANDARD_IA
+              - TransitionInDays: 90
+                StorageClass: GLACIER
+            NoncurrentVersionExpirationInDays: 365
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      NotificationConfiguration:
+        LambdaConfigurations:
+          - Event: s3:ObjectCreated:*
+            Function: !GetAtt LifecycleOptimizationFunction.Arn
+
+  LifecycleOptimizationFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${BucketName}-lifecycle-optimizer'
+      Runtime: python3.9
+      Handler: index.lambda_handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Code:
+        ZipFile: |
+          import boto3
+          import json
+          
+          def lambda_handler(event, context):
+              # S3 이벤트 처리 및 수명 주기 최적화 로직
+              s3 = boto3.client('s3')
+              
+              for record in event['Records']:
+                  bucket = record['s3']['bucket']['name']
+                  key = record['s3']['object']['key']
+                  
+                  # 객체 메타데이터 분석 및 최적화
+                  # (상세 로직 생략)
+                  
+              return {'statusCode': 200}
+
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: S3LifecyclePolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:GetObjectTagging
+                  - s3:PutObjectTagging
+                  - s3:GetBucketLifecycleConfiguration
+                  - s3:PutBucketLifecycleConfiguration
+                Resource:
+                  - !Sub '${S3Bucket}/*'
+                  - !Ref S3Bucket
+
+  LambdaInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref LifecycleOptimizationFunction
+      Action: lambda:InvokeFunction
+      Principal: s3.amazonaws.com
+      SourceArn: !Sub '${S3Bucket}'
+
+Outputs:
+  BucketName:
+    Description: 'Name of the created S3 bucket'
+    Value: !Ref S3Bucket
+  LifecyclePolicy:
+    Description: 'Applied lifecycle policy type'
+    Value: !Ref DataType
+  EstimatedMonthlySavings:
+    Description: 'Estimated monthly savings percentage'
+    Value: !FindInMap 
+      - SavingsEstimate
+      - !Ref DataType
+      - Percentage
+```
+
+### 6. AWS Cost Explorer API를 통한 비용 효과 측정
+
+#### 수명 주기 정책 비용 효과 자동 분석
+```python
+import boto3
+import json
+from datetime import datetime, timedelta
+
+def analyze_lifecycle_cost_impact(bucket_name, months_back=6):
+    """
+    수명 주기 정책 적용 전후 비용 효과 분석
+    """
+    ce = boto3.client('ce')  # Cost Explorer
+    s3 = boto3.client('s3')
+    
+    # 분석 기간 설정
+    end_date = datetime.now().date()
+    start_date = end_date - timedelta(days=months_back * 30)
+    
+    try:
+        # S3 비용 데이터 조회
+        response = ce.get_cost_and_usage(
+            TimePeriod={
+                'Start': start_date.strftime('%Y-%m-%d'),
+                'End': end_date.strftime('%Y-%m-%d')
+            },
+            Granularity='MONTHLY',
+            Metrics=['BlendedCost'],
+            GroupBy=[
+                {
+                    'Type': 'DIMENSION',
+                    'Key': 'SERVICE'
+                },
+                {
+                    'Type': 'DIMENSION',
+                    'Key': 'USAGE_TYPE'
+                }
+            ],
+            Filter={
+                'And': [
+                    {
+                        'Dimensions': {
+                            'Key': 'SERVICE',
+                            'Values': ['Amazon Simple Storage Service']
+                        }
+                    },
+                    {
+                        'Dimensions': {
+                            'Key': 'RESOURCE_ID',
+                            'Values': [bucket_name]
+                        }
+                    }
+                ]
+            }
+        )
+        
+        # 비용 데이터 분석
+        monthly_costs = []
+        for result in response['ResultsByTime']:
+            month = result['TimePeriod']['Start']
+            total_cost = 0
+            storage_class_costs = {}
+            
+            for group in result['Groups']:
+                service = group['Keys'][0]
+                usage_type = group['Keys'][1]
+                cost = float(group['Metrics']['BlendedCost']['Amount'])
+                
+                if 'S3' in usage_type:
+                    if 'Standard' in usage_type:
+                        storage_class_costs['Standard'] = storage_class_costs.get('Standard', 0) + cost
+                    elif 'StandardIA' in usage_type:
+                        storage_class_costs['Standard-IA'] = storage_class_costs.get('Standard-IA', 0) + cost
+                    elif 'Glacier' in usage_type:
+                        storage_class_costs['Glacier'] = storage_class_costs.get('Glacier', 0) + cost
+                    
+                    total_cost += cost
+            
+            monthly_costs.append({
+                'month': month,
+                'total_cost': total_cost,
+                'storage_class_breakdown': storage_class_costs
+            })
+        
+        # 비용 효과 계산
+        if len(monthly_costs) >= 3:
+            # 최근 3개월 평균 vs 이전 3개월 평균
+            recent_avg = sum(cost['total_cost'] for cost in monthly_costs[-3:]) / 3
+            previous_avg = sum(cost['total_cost'] for cost in monthly_costs[-6:-3]) / 3
+            
+            savings_percentage = ((previous_avg - recent_avg) / previous_avg) * 100 if previous_avg > 0 else 0
+            monthly_savings = previous_avg - recent_avg
+            
+            # CloudWatch 메트릭 전송
+            cloudwatch = boto3.client('cloudwatch')
+            cloudwatch.put_metric_data(
+                Namespace='S3/LifecycleCostOptimization',
+                MetricData=[
+                    {
+                        'MetricName': 'MonthlySavings',
+                        'Value': monthly_savings,
+                        'Unit': 'None',
+                        'Dimensions': [
+                            {
+                                'Name': 'BucketName',
+                                'Value': bucket_name
+                            }
+                        ]
+                    },
+                    {
+                        'MetricName': 'SavingsPercentage',
+                        'Value': savings_percentage,
+                        'Unit': 'Percent',
+                        'Dimensions': [
+                            {
+                                'Name': 'BucketName',
+                                'Value': bucket_name
+                            }
+                        ]
+                    }
+                ]
+            )
+            
+            return {
+                'bucket_name': bucket_name,
+                'analysis_period_months': months_back,
+                'monthly_savings': monthly_savings,
+                'savings_percentage': savings_percentage,
+                'recent_average_cost': recent_avg,
+                'previous_average_cost': previous_avg,
+                'monthly_cost_trend': monthly_costs
+            }
+        
+    except Exception as e:
+        print(f"비용 분석 오류: {e}")
+        return None
+
+def generate_lifecycle_optimization_report():
+    """
+    전체 S3 버킷에 대한 수명 주기 최적화 리포트 생성
+    """
+    s3 = boto3.client('s3')
+    
+    # 모든 버킷 조회
+    buckets = s3.list_buckets()['Buckets']
+    
+    total_savings = 0
+    optimization_results = []
+    
+    for bucket in buckets:
+        bucket_name = bucket['Name']
+        
+        # 각 버킷에 대한 비용 분석
+        analysis = analyze_lifecycle_cost_impact(bucket_name)
+        
+        if analysis and analysis['monthly_savings'] > 0:
+            optimization_results.append(analysis)
+            total_savings += analysis['monthly_savings']
+    
+    # 리포트 생성
+    report = {
+        'report_date': datetime.now().isoformat(),
+        'total_monthly_savings': total_savings,
+        'annual_savings_projection': total_savings * 12,
+        'optimized_buckets': len(optimization_results),
+        'bucket_details': optimization_results
+    }
+    
+    # S3에 리포트 저장
+    report_key = f"cost-optimization-reports/{datetime.now().strftime('%Y-%m')}/lifecycle-optimization-report.json"
+    
+    s3.put_object(
+        Bucket='cost-optimization-reports',
+        Key=report_key,
+        Body=json.dumps(report, indent=2),
+        ContentType='application/json',
+        StorageClass='STANDARD_IA'  # 리포트는 가끔 액세스
+    )
+    
+    return report
 ```
 
 ## 🎯 SAA-C03 시험 대비 실전 문제

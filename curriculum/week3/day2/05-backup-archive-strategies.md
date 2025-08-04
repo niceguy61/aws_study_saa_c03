@@ -777,6 +777,149 @@ D) 수동 백업으로 비용 절감
 
 **정답 및 해설은 별도 파일에서 확인하세요: [quiz-answers-day2.md](quiz-answers-day2.md)**
 
+### 3. AWS DataSync + 온프레미스 백업 최적화
+
+#### 하이브리드 백업 전략 구현
+```python
+import boto3
+import json
+from datetime import datetime, timedelta
+
+def optimize_datasync_backup():
+    """
+    DataSync를 통한 온프레미스 데이터 백업 최적화
+    """
+    datasync = boto3.client('datasync')
+    s3 = boto3.client('s3')
+    
+    try:
+        # 실행 중인 DataSync 작업 조회
+        tasks = datasync.list_tasks()
+        
+        optimization_results = []
+        
+        for task in tasks['Tasks']:
+            task_arn = task['TaskArn']
+            
+            # 작업 실행 기록 조회
+            executions = datasync.list_task_executions(
+                TaskArn=task_arn,
+                MaxResults=10
+            )
+            
+            if executions['TaskExecutions']:
+                latest_execution = executions['TaskExecutions'][0]
+                
+                # 전송 데이터량 분석
+                bytes_transferred = latest_execution.get('BytesTransferred', 0)
+                duration = latest_execution.get('Result', {}).get('TotalDuration', 0)
+                
+                if bytes_transferred > 0:
+                    # 데이터 특성에 따른 스토리지 클래스 최적화
+                    destination_arn = task['DestinationLocationArn']
+                    
+                    if 's3' in destination_arn:
+                        # S3 대상인 경우 스토리지 클래스 최적화
+                        bucket_name = extract_bucket_name(destination_arn)
+                        
+                        optimization = analyze_backup_data_pattern(
+                            bucket_name, bytes_transferred
+                        )
+                        
+                        if optimization:
+                            optimization_results.append({
+                                'task_arn': task_arn,
+                                'bytes_transferred': bytes_transferred,
+                                'current_cost': calculate_current_backup_cost(bytes_transferred),
+                                'optimized_cost': optimization['optimized_cost'],
+                                'savings': optimization['monthly_savings'],
+                                'recommended_strategy': optimization['strategy']
+                            })
+        
+        return {
+            'total_tasks': len(tasks['Tasks']),
+            'optimization_opportunities': len(optimization_results),
+            'total_monthly_savings': sum(opt['savings'] for opt in optimization_results),
+            'recommendations': optimization_results
+        }
+        
+    except Exception as e:
+        print(f"DataSync 최적화 오류: {e}")
+        return None
+
+def analyze_backup_data_pattern(bucket_name, data_size_bytes):
+    """
+    백업 데이터 패턴 분석 및 최적화 전략 수립
+    """
+    s3 = boto3.client('s3')
+    
+    try:
+        # 버킷의 객체 액세스 패턴 분석
+        objects = s3.list_objects_v2(Bucket=bucket_name, MaxKeys=100)
+        
+        if 'Contents' not in objects:
+            return None
+        
+        # 최근 액세스 패턴 분석
+        recent_access_count = 0
+        total_objects = len(objects['Contents'])
+        
+        for obj in objects['Contents']:
+            last_modified = obj['LastModified']
+            days_old = (datetime.now(last_modified.tzinfo) - last_modified).days
+            
+            if days_old < 30:  # 최근 30일 내 수정된 객체
+                recent_access_count += 1
+        
+        access_ratio = recent_access_count / total_objects if total_objects > 0 else 0
+        data_size_gb = data_size_bytes / (1024**3)
+        
+        # 액세스 패턴에 따른 최적화 전략
+        if access_ratio > 0.5:  # 50% 이상이 최근 데이터
+            # 활성 백업 데이터
+            strategy = {
+                'primary_class': 'STANDARD_IA',
+                'lifecycle_transitions': [
+                    {'days': 90, 'class': 'GLACIER_IR'},
+                    {'days': 365, 'class': 'GLACIER'},
+                    {'days': 2555, 'class': 'DEEP_ARCHIVE'}
+                ]
+            }
+        elif access_ratio > 0.1:  # 10-50%가 최근 데이터
+            # 혼합 백업 데이터
+            strategy = {
+                'primary_class': 'GLACIER_IR',
+                'lifecycle_transitions': [
+                    {'days': 180, 'class': 'GLACIER'},
+                    {'days': 1095, 'class': 'DEEP_ARCHIVE'}
+                ]
+            }
+        else:  # 10% 미만이 최근 데이터
+            # 아카이브 백업 데이터
+            strategy = {
+                'primary_class': 'GLACIER',
+                'lifecycle_transitions': [
+                    {'days': 365, 'class': 'DEEP_ARCHIVE'}
+                ]
+            }
+        
+        # 비용 계산
+        current_cost = data_size_gb * 0.023  # Standard 비용
+        optimized_cost = calculate_optimized_cost(data_size_gb, strategy)
+        
+        return {
+            'strategy': strategy,
+            'current_cost': current_cost,
+            'optimized_cost': optimized_cost,
+            'monthly_savings': current_cost - optimized_cost,
+            'access_ratio': access_ratio
+        }
+        
+    except Exception as e:
+        print(f"데이터 패턴 분석 오류: {e}")
+        return None
+```
+
 ## 💡 실무 팁
 
 ### 백업 전략 설계 원칙
@@ -790,6 +933,52 @@ D) 수동 백업으로 비용 절감
 2. **스토리지 클래스 활용**: 액세스 패턴에 따른 적절한 클래스 선택
 3. **중복 제거**: 불필요한 백업 정리 및 중복 데이터 제거
 4. **모니터링**: 백업 비용 추적 및 이상 징후 감지
+
+### 백업 아카이브 Best Practices
+
+#### 1. 데이터 분류 및 보존 정책
+```
+데이터 중요도별 분류:
+- Critical (Tier 1): 즉시 복구 필요, 다중 백업
+- Important (Tier 2): 4시간 내 복구, 표준 백업
+- Standard (Tier 3): 24시간 내 복구, 경제적 백업
+- Archive (Tier 4): 장기 보관, 최저 비용
+
+보존 기간 정책:
+- 운영 데이터: 30일 (Standard-IA)
+- 규정 준수: 7년 (Glacier → Deep Archive)
+- 히스토리 데이터: 영구 (Deep Archive)
+```
+
+#### 2. 3-2-1 백업 규칙 구현
+```
+3개 복사본:
+- 원본 데이터 (운영 환경)
+- 로컬 백업 (동일 리전)
+- 원격 백업 (다른 리전)
+
+2개 다른 미디어:
+- 블록 스토리지 (EBS 스냅샷)
+- 객체 스토리지 (S3)
+
+1개 오프사이트:
+- 크로스 리전 복제
+- 물리적으로 분리된 위치
+```
+
+#### 3. 자동화 및 모니터링
+```
+백업 자동화:
+- AWS Backup 중앙 관리
+- Lambda 기반 커스텀 로직
+- CloudFormation 인프라 코드
+
+모니터링 및 알림:
+- 백업 성공/실패 알림
+- 비용 임계값 초과 알림
+- 복구 테스트 결과 리포트
+- 규정 준수 상태 대시보드
+```
 
 ---
 

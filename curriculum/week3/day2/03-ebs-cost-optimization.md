@@ -496,6 +496,208 @@ def lambda_handler(event, context):
             'statusCode': 500,
             'body': json.dumps(f'오류 발생: {str(e)}')
         }
+
+### 3. AWS Trusted Advisor + EBS 최적화 연계
+
+#### Trusted Advisor API를 통한 자동 최적화
+```python
+import boto3
+import json
+from datetime import datetime
+
+def analyze_trusted_advisor_ebs_recommendations():
+    """
+    Trusted Advisor의 EBS 최적화 권장사항을 분석하여 자동 적용
+    """
+    support = boto3.client('support', region_name='us-east-1')  # Support API는 us-east-1만 지원
+    ec2 = boto3.client('ec2')
+    
+    try:
+        # Trusted Advisor 검사 목록 조회
+        checks = support.describe_trusted_advisor_checks(language='en')
+        
+        ebs_checks = {
+            'Amazon EBS Under-provisioned Volumes': None,
+            'Amazon EBS Over-provisioned Volumes': None,
+            'Amazon EBS Snapshots': None
+        }
+        
+        # EBS 관련 검사 ID 찾기
+        for check in checks['checks']:
+            if check['name'] in ebs_checks:
+                ebs_checks[check['name']] = check['id']
+        
+        optimization_results = []
+        
+        # 각 EBS 검사 결과 분석
+        for check_name, check_id in ebs_checks.items():
+            if check_id:
+                result = support.describe_trusted_advisor_check_result(
+                    checkId=check_id,
+                    language='en'
+                )
+                
+                if result['result']['status'] in ['warning', 'error']:
+                    for resource in result['result']['flaggedResources']:
+                        if check_name == 'Amazon EBS Over-provisioned Volumes':
+                            # 과도하게 프로비저닝된 볼륨 최적화
+                            volume_id = resource['resourceId']
+                            current_type = resource['metadata'][1]
+                            recommended_type = resource['metadata'][2]
+                            potential_savings = float(resource['metadata'][3].replace('$', ''))
+                            
+                            if current_type == 'gp2' and recommended_type == 'gp3':
+                                optimization_results.append({
+                                    'volume_id': volume_id,
+                                    'optimization_type': 'gp2_to_gp3',
+                                    'current_type': current_type,
+                                    'recommended_type': recommended_type,
+                                    'monthly_savings': potential_savings
+                                })
+                        
+                        elif check_name == 'Amazon EBS Snapshots':
+                            # 오래된 스냅샷 정리
+                            snapshot_id = resource['resourceId']
+                            age_days = int(resource['metadata'][2])
+                            cost = float(resource['metadata'][3].replace('$', ''))
+                            
+                            if age_days > 365:  # 1년 이상 오래된 스냅샷
+                                optimization_results.append({
+                                    'snapshot_id': snapshot_id,
+                                    'optimization_type': 'old_snapshot_cleanup',
+                                    'age_days': age_days,
+                                    'monthly_cost': cost
+                                })
+        
+        # 최적화 실행
+        applied_optimizations = []
+        total_savings = 0
+        
+        for optimization in optimization_results:
+            try:
+                if optimization['optimization_type'] == 'gp2_to_gp3':
+                    # gp2 → gp3 마이그레이션
+                    ec2.modify_volume(
+                        VolumeId=optimization['volume_id'],
+                        VolumeType='gp3',
+                        Iops=3000,
+                        Throughput=125
+                    )
+                    applied_optimizations.append(optimization)
+                    total_savings += optimization['monthly_savings']
+                    
+                elif optimization['optimization_type'] == 'old_snapshot_cleanup':
+                    # 오래된 스냅샷 삭제 (주의: 실제 환경에서는 신중하게 결정)
+                    # ec2.delete_snapshot(SnapshotId=optimization['snapshot_id'])
+                    print(f"오래된 스냅샷 발견: {optimization['snapshot_id']} ({optimization['age_days']}일)")
+                    
+            except Exception as e:
+                print(f"최적화 실패 {optimization}: {e}")
+        
+        # CloudWatch 메트릭 전송
+        cloudwatch = boto3.client('cloudwatch')
+        cloudwatch.put_metric_data(
+            Namespace='EBS/TrustedAdvisorOptimization',
+            MetricData=[
+                {
+                    'MetricName': 'OptimizationsApplied',
+                    'Value': len(applied_optimizations),
+                    'Unit': 'Count'
+                },
+                {
+                    'MetricName': 'MonthlySavings',
+                    'Value': total_savings,
+                    'Unit': 'None'
+                }
+            ]
+        )
+        
+        return {
+            'total_optimizations': len(optimization_results),
+            'applied_optimizations': len(applied_optimizations),
+            'monthly_savings': total_savings,
+            'details': applied_optimizations
+        }
+        
+    except Exception as e:
+        print(f"Trusted Advisor 분석 오류: {e}")
+        return None
+```
+
+### 4. AWS Cost Anomaly Detection + EBS 비용 모니터링
+
+#### EBS 비용 이상 감지 설정
+```python
+import boto3
+import json
+
+def setup_ebs_cost_anomaly_detection():
+    """
+    EBS 비용 이상 감지 설정
+    """
+    ce = boto3.client('ce')
+    
+    try:
+        # EBS 비용 모니터 생성
+        cost_category_response = ce.create_cost_category_definition(
+            Name='EBS-Cost-Monitoring',
+            RuleVersion='CostCategoryExpression.v1',
+            Rules=[
+                {
+                    'Value': 'EBS-Storage',
+                    'Rule': {
+                        'Dimensions': {
+                            'Key': 'SERVICE',
+                            'Values': ['Amazon Elastic Compute Cloud - Compute'],
+                            'MatchOptions': ['EQUALS']
+                        }
+                    }
+                }
+            ]
+        )
+        
+        # 이상 감지기 생성
+        anomaly_detector = ce.create_anomaly_detector(
+            AnomalyDetector={
+                'DetectorName': 'EBS-Cost-Anomaly-Detector',
+                'MonitorType': 'DIMENSIONAL',
+                'DimensionKey': 'SERVICE',
+                'MatchOptions': ['EQUALS'],
+                'MonitorSpecification': {
+                    'DimensionKey': 'SERVICE',
+                    'MatchOptions': ['EQUALS'],
+                    'MonitorSpecification': 'Amazon Elastic Compute Cloud - Compute'
+                }
+            }
+        )
+        
+        # 알림 구독 생성
+        subscription = ce.create_anomaly_subscription(
+            AnomalySubscription={
+                'SubscriptionName': 'EBS-Cost-Alerts',
+                'MonitorArnList': [anomaly_detector['AnomalyDetectorArn']],
+                'Subscribers': [
+                    {
+                        'Address': 'admin@company.com',
+                        'Type': 'EMAIL',
+                        'Status': 'CONFIRMED'
+                    }
+                ],
+                'Threshold': 100.0,  # $100 이상 비용 증가 시 알림
+                'Frequency': 'DAILY'
+            }
+        )
+        
+        return {
+            'detector_arn': anomaly_detector['AnomalyDetectorArn'],
+            'subscription_arn': subscription['SubscriptionArn'],
+            'status': 'success'
+        }
+        
+    except Exception as e:
+        print(f"이상 감지 설정 오류: {e}")
+        return None
+```
 ```
 
 ## 🎯 SAA-C03 시험 대비 실전 문제

@@ -370,7 +370,7 @@
   <text x="675" y="185" text-anchor="middle" font-size="10" fill="#e74c3c">월 $2,000 → $800</text>
 </svg>
 
-#### 최적화 전략
+#### CloudFront + S3 최적화 전략
 ```
 1. CloudFront 캐싱 설정:
    - TTL: 24시간 (정적 콘텐츠)
@@ -386,6 +386,456 @@
    - 기존: $2,000/월
    - 최적화 후: $800/월
    - 절약률: 60%
+```
+
+### 2. API Gateway + S3 + Lambda 연계 최적화
+
+#### 서버리스 파일 처리 아키텍처
+```python
+# Lambda 함수: 업로드된 파일의 스토리지 클래스 자동 최적화
+import boto3
+import json
+from datetime import datetime
+
+def lambda_handler(event, context):
+    """
+    API Gateway를 통해 업로드된 파일을 분석하여
+    최적의 스토리지 클래스를 자동 선택
+    """
+    s3 = boto3.client('s3')
+    
+    # API Gateway에서 전달된 파일 정보
+    bucket_name = event['bucket']
+    object_key = event['key']
+    file_type = event.get('file_type', 'unknown')
+    access_pattern = event.get('access_pattern', 'unknown')
+    
+    # 파일 유형별 스토리지 클래스 결정
+    storage_class_mapping = {
+        'profile_image': 'STANDARD',  # 자주 액세스
+        'document': 'STANDARD_IA',   # 가끔 액세스
+        'backup': 'GLACIER',         # 아카이브
+        'log': 'GLACIER_IR'          # 즉시 검색 가능한 아카이브
+    }
+    
+    storage_class = storage_class_mapping.get(file_type, 'STANDARD')
+    
+    try:
+        # 스토리지 클래스 설정
+        s3.copy_object(
+            Bucket=bucket_name,
+            Key=object_key,
+            CopySource={'Bucket': bucket_name, 'Key': object_key},
+            StorageClass=storage_class,
+            MetadataDirective='REPLACE',
+            Metadata={
+                'upload-time': datetime.now().isoformat(),
+                'file-type': file_type,
+                'storage-class': storage_class
+            }
+        )
+        
+        # 태그 추가 (비용 추적용)
+        s3.put_object_tagging(
+            Bucket=bucket_name,
+            Key=object_key,
+            Tagging={
+                'TagSet': [
+                    {'Key': 'FileType', 'Value': file_type},
+                    {'Key': 'StorageClass', 'Value': storage_class},
+                    {'Key': 'UploadDate', 'Value': datetime.now().strftime('%Y-%m-%d')}
+                ]
+            }
+        )
+        
+        return {
+            'statusCode': 200,
+            'body': json.dumps({
+                'message': f'파일이 {storage_class}로 저장되었습니다',
+                'object_key': object_key,
+                'storage_class': storage_class
+            })
+        }
+        
+    except Exception as e:
+        return {
+            'statusCode': 500,
+            'body': json.dumps(f'오류 발생: {str(e)}')
+        }
+```
+
+### 3. ElastiCache + S3 캐싱 전략
+
+#### 다층 캐싱 아키텍처
+```
+계층 1: ElastiCache Redis (메모리 캐시)
+- 자주 액세스하는 메타데이터
+- TTL: 1시간
+- 비용: $0.017/시간 (cache.t3.micro)
+
+계층 2: S3 Standard (핫 데이터)
+- 최근 30일 데이터
+- 빠른 액세스 필요
+- 비용: $0.023/GB
+
+계층 3: S3 Standard-IA (웜 데이터)
+- 30-90일 데이터
+- 가끔 액세스
+- 비용: $0.0125/GB
+
+계층 4: S3 Glacier IR (콜드 데이터)
+- 90일 이상 데이터
+- 즉시 검색 가능
+- 비용: $0.004/GB
+```
+
+### 4. AWS DataSync + S3 스토리지 클래스 최적화
+
+#### 온프레미스 데이터 마이그레이션 최적화
+```
+1. DataSync 작업 설정:
+   - 소스: 온프레미스 NFS/SMB
+   - 대상: S3 버킷
+   - 스토리지 클래스: 데이터 특성에 따라 선택
+
+2. 데이터 분류별 전략:
+   - 활성 데이터: Standard
+   - 백업 데이터: Standard-IA
+   - 아카이브 데이터: Glacier Flexible
+   - 규정 준수 데이터: Glacier Deep Archive
+
+3. 비용 최적화:
+   - 초기 마이그레이션: 적절한 스토리지 클래스 선택
+   - 수명 주기 정책: 자동 티어 이동 설정
+   - 모니터링: CloudWatch로 비용 추적
+```
+
+### 5. AWS Backup + S3 스토리지 클래스 통합
+
+#### 통합 백업 전략
+```
+1. AWS Backup 정책:
+   - 일일 백업: Standard-IA
+   - 주간 백업: Glacier IR
+   - 월간 백업: Glacier Flexible
+   - 연간 백업: Deep Archive
+
+2. 백업 보존 정책:
+   - 일일: 30일 보관
+   - 주간: 12주 보관
+   - 월간: 12개월 보관
+   - 연간: 7년 보관
+
+3. 비용 효과:
+   - 기존 백업 비용: $500/월
+   - 최적화 후: $150/월
+   - 절약률: 70%
+```
+
+## 📊 스토리지 클래스 최적화 Best Practices
+
+### 1. 액세스 패턴 분석 방법론
+
+#### CloudTrail 기반 액세스 패턴 분석
+```python
+# CloudTrail 로그 분석을 통한 S3 액세스 패턴 파악
+import boto3
+import pandas as pd
+from datetime import datetime, timedelta
+
+def analyze_s3_access_patterns(bucket_name, days=30):
+    """
+    CloudTrail 로그를 분석하여 S3 객체별 액세스 패턴 분석
+    """
+    cloudtrail = boto3.client('cloudtrail')
+    
+    # 지난 30일간의 S3 이벤트 조회
+    end_time = datetime.now()
+    start_time = end_time - timedelta(days=days)
+    
+    events = cloudtrail.lookup_events(
+        LookupAttributes=[
+            {
+                'AttributeKey': 'ResourceName',
+                'AttributeValue': bucket_name
+            }
+        ],
+        StartTime=start_time,
+        EndTime=end_time
+    )
+    
+    access_data = []
+    for event in events['Events']:
+        if event['EventName'] in ['GetObject', 'PutObject']:
+            access_data.append({
+                'object_key': event.get('Resources', [{}])[0].get('ResourceName', ''),
+                'event_name': event['EventName'],
+                'event_time': event['EventTime'],
+                'user': event.get('Username', 'unknown')
+            })
+    
+    # 데이터프레임으로 변환 및 분석
+    df = pd.DataFrame(access_data)
+    
+    # 객체별 액세스 빈도 계산
+    access_frequency = df.groupby('object_key').size().reset_index(name='access_count')
+    
+    # 스토리지 클래스 추천
+    def recommend_storage_class(access_count, days):
+        daily_access = access_count / days
+        if daily_access > 1:
+            return 'STANDARD'
+        elif daily_access > 0.1:
+            return 'STANDARD_IA'
+        elif daily_access > 0.01:
+            return 'GLACIER_IR'
+        else:
+            return 'GLACIER'
+    
+    access_frequency['recommended_class'] = access_frequency.apply(
+        lambda row: recommend_storage_class(row['access_count'], days), axis=1
+    )
+    
+    return access_frequency
+```
+
+### 2. 비용 최적화 자동화 시스템
+
+#### 스토리지 클래스 최적화 자동화 Lambda
+```python
+import boto3
+import json
+from datetime import datetime, timedelta
+
+def lambda_handler(event, context):
+    """
+    S3 객체의 액세스 패턴을 분석하여 자동으로 최적 스토리지 클래스 추천
+    """
+    s3 = boto3.client('s3')
+    cloudwatch = boto3.client('cloudwatch')
+    
+    bucket_name = event['bucket_name']
+    
+    try:
+        # 버킷의 모든 객체 조회
+        paginator = s3.get_paginator('list_objects_v2')
+        
+        optimization_results = []
+        total_savings = 0
+        
+        for page in paginator.paginate(Bucket=bucket_name):
+            if 'Contents' not in page:
+                continue
+                
+            for obj in page['Contents']:
+                object_key = obj['Key']
+                current_storage_class = obj.get('StorageClass', 'STANDARD')
+                last_modified = obj['LastModified']
+                size = obj['Size']
+                
+                # 객체 나이 계산
+                age_days = (datetime.now(last_modified.tzinfo) - last_modified).days
+                
+                # 최적 스토리지 클래스 결정
+                recommended_class = determine_optimal_storage_class(
+                    age_days, size, current_storage_class
+                )
+                
+                if recommended_class != current_storage_class:
+                    # 비용 절감 계산
+                    current_cost = calculate_monthly_cost(size, current_storage_class)
+                    new_cost = calculate_monthly_cost(size, recommended_class)
+                    savings = current_cost - new_cost
+                    
+                    if savings > 0:  # 비용 절감이 있는 경우만
+                        optimization_results.append({
+                            'object_key': object_key,
+                            'current_class': current_storage_class,
+                            'recommended_class': recommended_class,
+                            'monthly_savings': savings,
+                            'size_gb': size / (1024**3)
+                        })
+                        total_savings += savings
+        
+        # CloudWatch 메트릭 전송
+        cloudwatch.put_metric_data(
+            Namespace='S3/Optimization',
+            MetricData=[
+                {
+                    'MetricName': 'OptimizationOpportunities',
+                    'Value': len(optimization_results),
+                    'Unit': 'Count'
+                },
+                {
+                    'MetricName': 'PotentialMonthlySavings',
+                    'Value': total_savings,
+                    'Unit': 'None'
+                }
+            ]
+        )
+        
+        # SNS로 결과 알림
+        if optimization_results:
+            send_optimization_report(optimization_results, total_savings)
+        
+        return {
+            'statusCode': 200,
+            'body': json.dumps({
+                'optimization_opportunities': len(optimization_results),
+                'potential_monthly_savings': total_savings,
+                'recommendations': optimization_results[:10]  # 상위 10개만 반환
+            })
+        }
+        
+    except Exception as e:
+        return {
+            'statusCode': 500,
+            'body': json.dumps(f'오류 발생: {str(e)}')
+        }
+
+def determine_optimal_storage_class(age_days, size_bytes, current_class):
+    """
+    객체의 나이와 크기를 기반으로 최적 스토리지 클래스 결정
+    """
+    size_gb = size_bytes / (1024**3)
+    
+    # 작은 파일 (128KB 미만)은 Standard-IA 부적합
+    if size_bytes < 128 * 1024:
+        if age_days > 90:
+            return 'GLACIER_IR'
+        else:
+            return 'STANDARD'
+    
+    # 일반적인 최적화 규칙
+    if age_days <= 30:
+        return 'STANDARD'
+    elif age_days <= 90:
+        return 'STANDARD_IA'
+    elif age_days <= 365:
+        return 'GLACIER_IR'
+    else:
+        return 'GLACIER'
+
+def calculate_monthly_cost(size_bytes, storage_class):
+    """
+    스토리지 클래스별 월간 비용 계산
+    """
+    size_gb = size_bytes / (1024**3)
+    
+    pricing = {
+        'STANDARD': 0.023,
+        'STANDARD_IA': 0.0125,
+        'ONEZONE_IA': 0.01,
+        'GLACIER_IR': 0.004,
+        'GLACIER': 0.0036,
+        'DEEP_ARCHIVE': 0.00099
+    }
+    
+    return size_gb * pricing.get(storage_class, 0.023)
+
+def send_optimization_report(results, total_savings):
+    """
+    최적화 결과를 SNS로 전송
+    """
+    sns = boto3.client('sns')
+    
+    message = f"""
+    S3 스토리지 클래스 최적화 리포트
+    
+    최적화 기회: {len(results)}개 객체
+    예상 월간 절약액: ${total_savings:.2f}
+    
+    상위 5개 최적화 기회:
+    """
+    
+    for i, result in enumerate(results[:5], 1):
+        message += f"""
+    {i}. {result['object_key'][:50]}...
+       현재: {result['current_class']} → 권장: {result['recommended_class']}
+       월간 절약: ${result['monthly_savings']:.2f}
+    """
+    
+    sns.publish(
+        TopicArn='arn:aws:sns:us-east-1:123456789012:s3-optimization-alerts',
+        Subject='S3 스토리지 클래스 최적화 리포트',
+        Message=message
+    )
+```
+
+### 3. 스토리지 클래스 전환 Best Practices
+
+#### 전환 시 고려사항
+```
+1. 최소 저장 기간 준수:
+   - Standard-IA: 30일
+   - Glacier IR: 90일
+   - Glacier Flexible: 90일
+   - Deep Archive: 180일
+
+2. 최소 객체 크기:
+   - Standard-IA: 128KB
+   - Glacier IR: 128KB
+   - 작은 파일은 오히려 비용 증가 가능
+
+3. 검색 비용 고려:
+   - Standard-IA: $0.01/GB
+   - Glacier IR: $0.03/GB
+   - Glacier Flexible: $0.01/GB (Expedited: $0.03/GB)
+   - Deep Archive: $0.02/GB
+
+4. 전환 요청 비용:
+   - 각 전환마다 요청 비용 발생
+   - 빈번한 전환은 오히려 비용 증가
+```
+
+### 4. 모니터링 및 알림 시스템
+
+#### CloudWatch 대시보드 구성
+```
+1. 스토리지 클래스별 사용량:
+   - 각 클래스별 저장 용량
+   - 월별 증감 추이
+   - 비용 분포
+
+2. 액세스 패턴 메트릭:
+   - 클래스별 요청 수
+   - 검색 빈도
+   - 데이터 전송량
+
+3. 비용 최적화 메트릭:
+   - 최적화 기회 수
+   - 예상 절약액
+   - 실제 절약 효과
+
+4. 알림 설정:
+   - 비정상적 비용 증가
+   - 최적화 기회 발견
+   - 수명 주기 정책 실행 결과
+```
+
+### 5. 규정 준수 및 거버넌스
+
+#### 데이터 거버넌스 프레임워크
+```
+1. 데이터 분류:
+   - 민감도 레벨 (Public, Internal, Confidential, Restricted)
+   - 보존 기간 (단기, 중기, 장기, 영구)
+   - 액세스 빈도 (High, Medium, Low, Archive)
+
+2. 자동 태깅 정책:
+   - 업로드 시 자동 분류
+   - 메타데이터 기반 태깅
+   - 규정 준수 태그 추가
+
+3. 감사 및 리포팅:
+   - 월간 스토리지 사용 리포트
+   - 규정 준수 상태 점검
+   - 비용 최적화 효과 측정
+
+4. 정책 자동 적용:
+   - 데이터 분류에 따른 자동 스토리지 클래스 선택
+   - 보존 기간 만료 시 자동 삭제
+   - 규정 위반 시 자동 알림
 ```
 
 ### 2. Lambda + S3 이벤트 기반 자동 최적화

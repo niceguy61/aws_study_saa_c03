@@ -597,6 +597,73 @@ D) Aurora Provisioned (db.t3.medium)
 
 **정답 및 해설은 별도 파일에서 확인하세요: [quiz-answers-day2.md](quiz-answers-day2.md)**
 
+### 3. DynamoDB + RDS 하이브리드 아키텍처
+
+#### 워크로드별 데이터베이스 최적화
+```python
+# DynamoDB + RDS 하이브리드 데이터 라우팅
+import boto3
+import json
+from datetime import datetime
+
+def hybrid_data_router(event, context):
+    """
+    데이터 특성에 따라 DynamoDB 또는 RDS로 라우팅
+    """
+    dynamodb = boto3.resource('dynamodb')
+    rds_client = boto3.client('rds-data')
+    
+    data_type = event.get('data_type')
+    payload = event.get('payload')
+    
+    try:
+        if data_type in ['user_session', 'real_time_metrics', 'iot_data']:
+            # NoSQL에 적합한 데이터 → DynamoDB
+            table = dynamodb.Table('high-volume-data')
+            
+            response = table.put_item(
+                Item={
+                    'id': payload['id'],
+                    'timestamp': int(datetime.now().timestamp()),
+                    'data': payload,
+                    'ttl': int(datetime.now().timestamp()) + 86400  # 24시간 TTL
+                }
+            )
+            
+            cost_per_operation = 0.00000125  # DynamoDB WCU 비용
+            
+        elif data_type in ['transactions', 'user_profiles', 'financial_data']:
+            # ACID 트랜잭션이 필요한 데이터 → RDS
+            response = rds_client.execute_statement(
+                resourceArn='arn:aws:rds:us-east-1:123456789012:cluster:aurora-cluster',
+                secretArn='arn:aws:secretsmanager:us-east-1:123456789012:secret:rds-secret',
+                database='production',
+                sql="INSERT INTO transactions (id, data, created_at) VALUES (:id, :data, :timestamp)",
+                parameters=[
+                    {'name': 'id', 'value': {'stringValue': payload['id']}},
+                    {'name': 'data', 'value': {'stringValue': json.dumps(payload)}},
+                    {'name': 'timestamp', 'value': {'stringValue': datetime.now().isoformat()}}
+                ]
+            )
+            
+            cost_per_operation = 0.000001  # Aurora Serverless ACU 비용
+        
+        return {
+            'statusCode': 200,
+            'body': json.dumps({
+                'message': f'{data_type} 데이터 저장 완료',
+                'database_used': 'DynamoDB' if 'session' in data_type else 'RDS',
+                'cost_per_operation': cost_per_operation
+            })
+        }
+        
+    except Exception as e:
+        return {
+            'statusCode': 500,
+            'body': json.dumps(f'오류 발생: {str(e)}')
+        }
+```
+
 ## 💡 실무 팁
 
 ### RDS 성능 최적화
@@ -610,6 +677,48 @@ D) Aurora Provisioned (db.t3.medium)
 2. **예산 알림**: 예상 비용 초과 시 자동 알림
 3. **스케줄링**: 개발/테스트 환경 자동 중지/시작
 4. **정기 리뷰**: 월간 성능 및 비용 분석
+
+### RDS 비용 최적화 Best Practices
+
+#### 1. 인스턴스 선택 가이드라인
+```
+워크로드별 최적 인스턴스:
+- 웹 애플리케이션: db.t4g 시리즈 (버스터블)
+- OLTP 시스템: db.m7g 시리즈 (균형잡힌 성능)
+- 분석 워크로드: db.r7g 시리즈 (메모리 최적화)
+- 개발/테스트: db.t3.micro/small (최소 비용)
+
+ARM 기반 Graviton 인스턴스 우선 고려:
+- 최대 40% 성능 향상
+- 최대 20% 비용 절감
+- 대부분의 워크로드에서 호환성 문제 없음
+```
+
+#### 2. 스토리지 최적화 전략
+```
+gp3 스토리지 활용:
+- gp2 대비 20% 비용 절감
+- 독립적인 IOPS 및 처리량 조정
+- 기본 3,000 IOPS, 125 MiB/s 제공
+
+스토리지 자동 확장:
+- 초기 크기는 최소로 설정
+- 자동 확장 임계값: 10%
+- 최대 크기 제한으로 비용 통제
+```
+
+#### 3. 백업 및 스냅샷 최적화
+```
+백업 보존 기간 최적화:
+- 자동 백업: 7일 (최소 권장)
+- 수동 스냅샷: 비즈니스 요구사항에 따라
+- 크로스 리전 복제: 중요 데이터만
+
+스냅샷 관리:
+- 정기적인 불필요 스냅샷 정리
+- 태그 기반 자동 삭제 정책
+- 증분 백업 활용으로 비용 절감
+```
 
 ---
 
