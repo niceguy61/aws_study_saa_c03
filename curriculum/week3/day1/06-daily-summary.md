@@ -195,9 +195,13 @@ def daily_cost_monitoring():
 비용을 최적화하면서 각 워크로드에 적합한 EC2 구매 옵션을 선택하세요. (2개 선택)
 
 A) 웹 서버에는 Standard Reserved Instances를 사용한다
+
 B) 배치 처리에는 Spot Instances를 사용한다  
+
 C) 이미지 처리에는 Dedicated Hosts를 사용한다
+
 D) 개발/테스트에는 On-Demand Instances를 사용한다
+
 E) 모든 워크로드에 Convertible Reserved Instances를 사용한다
 
 ---
@@ -212,8 +216,11 @@ E) 모든 워크로드에 Convertible Reserved Instances를 사용한다
 AWS Compute Optimizer 분석 결과 인스턴스가 과도하게 프로비저닝되었다고 나왔습니다. 비용을 최적화하면서 성능을 유지하는 가장 적절한 방법은?
 
 A) 모든 인스턴스를 Spot Instances로 변경한다
+
 B) c5.large를 c5.medium으로 다운사이징하고 Reserved Instances를 구매한다
+
 C) 서버리스 아키텍처(Lambda + API Gateway)로 완전 전환한다
+
 D) Auto Scaling을 설정하여 사용률에 따라 인스턴스 수를 조정한다
 
 ---
@@ -228,8 +235,11 @@ D) Auto Scaling을 설정하여 사용률에 따라 인스턴스 수를 조정�
 현재 c5.2xlarge On-Demand 인스턴스를 24/7 운영 중이며, 월 비용이 $248입니다. 가장 비용 효율적인 대안은?
 
 A) c5.2xlarge Reserved Instances로 변경 (3년 전체 선불)
+
 B) Lambda 함수로 인코딩 처리 (1GB 메모리, 5분 실행)
+
 C) Spot Instances + Auto Scaling으로 구성
+
 D) ECS Fargate Spot으로 컨테이너화하여 실행
 
 ---
@@ -244,9 +254,13 @@ D) ECS Fargate Spot으로 컨테이너화하여 실행
 비용을 최적화하면서 성능을 보장하는 설계 방안을 선택하세요. (2개 선택)
 
 A) 모든 API에 Lambda 512MB 메모리를 할당한다
+
 B) 사용자 인증 API에는 API Gateway HTTP API를 사용한다
+
 C) 데이터 처리 API에는 Provisioned Concurrency를 설정한다
+
 D) 알림 발송에는 SQS + Lambda 조합을 사용한다
+
 E) 모든 Lambda 함수에 1GB 메모리를 할당하여 성능을 최적화한다
 
 ---
@@ -262,8 +276,11 @@ E) 모든 Lambda 함수에 1GB 메모리를 할당하여 성능을 최적화한�
 비용을 최적화하면서 성능을 유지하는 가장 적절한 방법은?
 
 A) DynamoDB Provisioned 모드로 변경하고 Auto Scaling 설정
+
 B) DynamoDB On-Demand를 유지하고 TTL 설정으로 오래된 데이터 삭제
+
 C) Amazon Timestream으로 데이터베이스 변경
+
 D) ElastiCache를 추가하여 읽기 성능 향상
 
 ---
@@ -278,8 +295,11 @@ D) ElastiCache를 추가하여 읽기 성능 향상
 가장 적절한 Auto Scaling 및 구매 옵션 조합은?
 
 A) 베이스 10대는 Reserved Instances, 확장분은 모두 On-Demand
+
 B) 베이스 10대는 Reserved Instances, 확장분은 Spot + On-Demand 혼합
+
 C) 모든 인스턴스를 On-Demand로 운영
+
 D) 베이스 10대는 Spot Instances, 확장분은 On-Demand
 
 ---
@@ -293,9 +313,13 @@ D) 베이스 10대는 Spot Instances, 확장분은 On-Demand
 - **가시성**: 하드웨어 정보 확인 필요
 
 A) Dedicated Hosts를 사용하여 BYOL 적용
+
 B) Dedicated Instances로 물리적 격리 구현
+
 C) 하드웨어 정보 확인을 위해 Dedicated Hosts 선택
+
 D) 비용 절약을 위해 Spot Instances 사용
+
 E) Reserved Instances로 장기 할인 적용
 
 ---
@@ -310,8 +334,11 @@ E) Reserved Instances로 장기 할인 적용
 현재 On-Demand로 운영 중이며 일 비용이 $230입니다. 가장 비용 효율적인 대안은?
 
 A) 9시간만 On-Demand 인스턴스 운영
+
 B) Spot Instances로 전환하고 다양한 인스턴스 유형 혼합
+
 C) Reserved Instances 구매 (1년 부분 선불)
+
 D) Dedicated Hosts로 변경하여 성능 최적화
 
 ---
