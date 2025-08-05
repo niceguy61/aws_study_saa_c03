@@ -11,7 +11,7 @@
 ### 1. EBS 볼륨 유형 개요
 > **비유**: 자동차 선택 - 경차, 중형차, 스포츠카 각각의 용도와 비용
 
-![EBS 볼륨 유형별 성능 vs 비용 매트릭스](images/ebs-volume-types-matrix.png)
+![EBS 볼륨 유형별 성능 vs 비용 매트릭스](images/ebs-volume-types-matrix.svg)
 
 #### 범용 SSD (General Purpose SSD)
 
@@ -35,7 +35,7 @@
 
 ### 2. gp2 vs gp3 상세 비교
 
-![gp2 vs gp3 성능 및 비용 비교](images/gp2-vs-gp3-comparison.png)
+![gp2 vs gp3 성능 및 비용 비교](images/gp2-vs-gp3-comparison.svg)
 
 ## 🏗️ AWS 콘솔에서 EBS 최적화 실습
 
@@ -105,7 +105,7 @@
    - 대용량 볼륨은 더 오래 소요 가능
 ```
 
-![gp2 → gp3 마이그레이션 프로세스](images/gp2-to-gp3-migration-process.png)
+![gp2 → gp3 마이그레이션 프로세스](images/gp2-to-gp3-migration-process.svg)
 
 ### 실습 3: EBS 스냅샷 수명 주기 관리
 

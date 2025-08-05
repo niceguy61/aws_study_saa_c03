@@ -110,6 +110,7 @@
 - **강의**: EBS 볼륨 유형별 비용 효율성
 - **실습**: gp2 vs gp3 성능 대비 비용 분석
 - **실습**: EBS 스냅샷 수명 주기 관리
+- **📖 강의자료**: [03-ebs-cost-optimization.md](day2/03-ebs-cost-optimization.md)
 
 ### 🕘 14:30 - 14:45 | 휴식
 
