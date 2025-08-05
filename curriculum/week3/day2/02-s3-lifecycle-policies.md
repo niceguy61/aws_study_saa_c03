@@ -937,11 +937,11 @@ def generate_lifecycle_optimization_report():
 - **스토리지 최적화**: 이전 버전의 비용을 최대한 절감하고 싶음
 - **멀티파트 업로드**: 실패한 업로드가 많아 정리 필요
 
-- A. 현재 버전은 30일 후 Standard-IA로 전환
-- B. 이전 버전은 즉시 Standard-IA로 전환
-- C. 이전 버전은 90일 후 Glacier Flexible Retrieval로 전환
-- D. 불완전한 멀티파트 업로드는 7일 후 자동 삭제
-- E. 모든 버전에 Intelligent Tiering 적용
+A. 현재 버전은 30일 후 Standard-IA로 전환
+B. 이전 버전은 즉시 Standard-IA로 전환
+C. 이전 버전은 90일 후 Glacier Flexible Retrieval로 전환
+D. 불완전한 멀티파트 업로드는 7일 후 자동 삭제
+E. 모든 버전에 Intelligent Tiering 적용
 
 ### 문제 3 (선다형)
 **FinanceBank**는 거래 기록을 S3에 저장하며 다음과 같은 상황입니다:
