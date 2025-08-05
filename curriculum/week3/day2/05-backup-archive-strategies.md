@@ -101,40 +101,7 @@ S3 백업:
 
 ### 실습 2: 3-2-1 백업 전략 구현
 
-![3-2-1 백업 전략 AWS 구현 아키텍처](images/3-2-1-backup-strategy-architecture.svg) height="250" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
-  <text x="390" y="225" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">복구 시나리오별 전략</text>
-  
-  <!-- 시나리오 1: 파일 손실 -->
-  <rect x="70" y="250" width="200" height="80" fill="#e8f5e8" stroke="#27ae60" stroke-width="1" rx="5"/>
-  <text x="170" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">파일 손실/손상</text>
-  <text x="80" y="290" font-size="11" fill="#27ae60">• 복구 시간: 즉시</text>
-  <text x="80" y="305" font-size="11" fill="#27ae60">• 사용: EBS Snapshots</text>
-  <text x="80" y="320" font-size="11" fill="#27ae60">• 비용: 최소</text>
-  
-  <!-- 시나리오 2: 시스템 장애 -->
-  <rect x="290" y="250" width="200" height="80" fill="#fff3e0" stroke="#f39c12" stroke-width="1" rx="5"/>
-  <text x="390" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#f39c12">시스템 장애</text>
-  <text x="300" y="290" font-size="11" fill="#f39c12">• 복구 시간: 1-2시간</text>
-  <text x="300" y="305" font-size="11" fill="#f39c12">• 사용: AWS Backup</text>
-  <text x="300" y="320" font-size="11" fill="#f39c12">• 비용: 중간</text>
-  
-  <!-- 시나리오 3: 재해 복구 -->
-  <rect x="510" y="250" width="200" height="80" fill="#ffebee" stroke="#f44336" stroke-width="1" rx="5"/>
-  <text x="610" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#f44336">재해 복구</text>
-  <text x="520" y="290" font-size="11" fill="#f44336">• 복구 시간: 4-12시간</text>
-  <text x="520" y="305" font-size="11" fill="#f44336">• 사용: 크로스 리전</text>
-  <text x="520" y="320" font-size="11" fill="#f44336">• 비용: 높음</text>
-  
-  <!-- 규정 준수 아카이브 -->
-  <rect x="70" y="350" width="640" height="80" fill="#f3e5f5" stroke="#9c27b0" stroke-width="1" rx="5"/>
-  <text x="390" y="375" text-anchor="middle" font-size="14" font-weight="bold" fill="#9c27b0">규정 준수 아카이브 (7년 보관)</text>
-  <text x="80" y="395" font-size="12" fill="#9c27b0">• 1년차: S3 Standard-IA ($0.0125/GB/월)</text>
-  <text x="80" y="410" font-size="12" fill="#9c27b0">• 2-3년차: S3 Glacier Flexible Retrieval ($0.0036/GB/월)</text>
-  <text x="80" y="425" font-size="12" fill="#9c27b0">• 4-7년차: S3 Glacier Deep Archive ($0.00099/GB/월)</text>
-  
-  <!-- 총 비용 효과 -->
-  <text x="390" y="470" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">3-2-1 전략으로 데이터 보호 + 70% 아카이브 비용 절감</text>
-</svg>
+![3-2-1 백업 전략 AWS 구현 아키텍처](images/3-2-1-backup-strategy-architecture.svg)
 
 #### 3-2-1 백업 전략 구현
 ```
