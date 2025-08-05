@@ -1,0 +1,78 @@
+<svg width="800" height="500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="analysisGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="class100Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="class200Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB74D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="classAllGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EF5350;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">Price Class 선택 기준</text>
+  
+  <!-- User Analysis -->
+  <rect x="300" y="60" width="200" height="50" fill="url(#analysisGrad)" rx="10"/>
+  <text x="400" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">사용자 지역 분석</text>
+  
+  <!-- Decision Diamond -->
+  <polygon points="400,130 450,160 400,190 350,160" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  <text x="400" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">주요 사용자</text>
+  <text x="400" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">위치?</text>
+  
+  <!-- Price Class 100 Path -->
+  <path d="M 350 160 L 200 160 L 200 250" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="275" y="155" font-family="Arial, sans-serif" font-size="12" fill="#4CAF50" font-weight="bold">북미/유럽 90%+</text>
+  
+  <rect x="120" y="260" width="160" height="80" fill="url(#class100Grad)" rx="10"/>
+  <text x="200" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Price Class 100</text>
+  <text x="200" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">북미, 유럽만</text>
+  <text x="200" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">최대 30% 비용 절감</text>
+  
+  <!-- Price Class 200 Path -->
+  <path d="M 400 190 L 400 250" stroke="#FF9800" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="420" y="220" font-family="Arial, sans-serif" font-size="12" fill="#FF9800" font-weight="bold">아시아 포함 필요</text>
+  
+  <rect x="320" y="260" width="160" height="80" fill="url(#class200Grad)" rx="10"/>
+  <text x="400" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Price Class 200</text>
+  <text x="400" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">북미, 유럽, 아시아</text>
+  <text x="400" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">10-15% 비용 절감</text>
+  
+  <!-- Price Class All Path -->
+  <path d="M 450 160 L 600 160 L 600 250" stroke="#F44336" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="525" y="155" font-family="Arial, sans-serif" font-size="12" fill="#F44336" font-weight="bold">전 세계 고른 분포</text>
+  
+  <rect x="520" y="260" width="160" height="80" fill="url(#classAllGrad)" rx="10"/>
+  <text x="600" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Price Class All</text>
+  <text x="600" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">전 세계 모든 지역</text>
+  <text x="600" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">최고 성능, 최고 비용</text>
+  
+  <!-- Cost Comparison -->
+  <rect x="50" y="380" width="700" height="100" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="400" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">월 100TB 전송 시 비용 비교</text>
+  
+  <text x="70" y="430" font-family="Arial, sans-serif" font-size="14" fill="#4CAF50" font-weight="bold">Price Class 100: $8,500/월</text>
+  <text x="70" y="450" font-family="Arial, sans-serif" font-size="14" fill="#FF9800" font-weight="bold">Price Class 200: $9,800/월</text>
+  <text x="70" y="470" font-family="Arial, sans-serif" font-size="14" fill="#F44336" font-weight="bold">Price Class All: $12,500/월</text>
+  
+  <text x="450" y="440" font-family="Arial, sans-serif" font-size="12" fill="#333">💡 권장사항:</text>
+  <text x="450" y="460" font-family="Arial, sans-serif" font-size="12" fill="#333">• 대부분 기업: Price Class 200 선택</text>
+  <text x="450" y="475" font-family="Arial, sans-serif" font-size="12" fill="#333">• 성능과 비용의 최적 균형점</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

@@ -134,10 +134,174 @@
 
 ## 📚 로드 밸런서 유형별 비용 분석
 
-![로드 밸런서 비용 비교](images/load-balancer-cost-comparison.svg)
+![로드 밸런서 유형별 비교](images/load-balancer-types-comparison.svg)
 
 ### 1. 로드 밸런서 비용 구조 개요
 > **비유**: 교통 정리 시스템 - 기본 운영비 + 처리량에 따른 추가 비용
+
+#### 로드 밸런서 유형별 상세 비용 구조
+
+**Application Load Balancer (ALB)**
+```
+고정 비용:
+• 시간당 기본 요금: $0.0225/시간 ($16.20/월)
+• Load Balancer Capacity Unit (LCU): $0.008/시간
+
+LCU 계산 기준 (시간당 최대값):
+• 새 연결: 25개
+• 활성 연결: 3,000개
+• 처리된 바이트: 1GB
+• 규칙 평가: 1,000개
+
+적합한 사용 사례:
+• HTTP/HTTPS 트래픽
+• 마이크로서비스 아키텍처
+• 콘텐츠 기반 라우팅 필요
+• SSL 종료 필요
+```
+
+**Network Load Balancer (NLB)**
+```
+고정 비용:
+• 시간당 기본 요금: $0.0225/시간 ($16.20/월)
+• Network Load Balancer Capacity Unit (NLCU): $0.006/시간 (25% 저렴)
+
+NLCU 계산 기준 (시간당 최대값):
+• 새 연결: 800개
+• 활성 연결: 100,000개
+• 처리된 바이트: 1GB
+• 대상 평가: 1,000개
+
+적합한 사용 사례:
+• TCP/UDP 트래픽
+• 초고성능 요구사항 (수백만 RPS)
+• 정적 IP 주소 필요
+• 극저지연 애플리케이션
+```
+
+**Gateway Load Balancer (GWLB)** - SAA-C03 시험 필수
+```
+고정 비용:
+• 시간당 기본 요금: $0.0225/시간 ($16.20/월)
+• Gateway Load Balancer Capacity Unit (GLCU): $0.004/시간 (가장 저렴)
+
+GLCU 계산 기준 (시간당 최대값):
+• 새 연결: 600개
+• 활성 연결: 60,000개
+• 처리된 바이트: 1GB
+• 대상 평가: 1,000개
+
+적합한 사용 사례:
+• 보안 어플라이언스 통합 (방화벽, IDS/IPS)
+• 네트워크 가상 어플라이언스 (NVA)
+• 투명한 네트워크 게이트웨이
+• Layer 3 패킷 레벨 처리
+```
+
+**Classic Load Balancer (CLB)** - 레거시
+```
+고정 비용:
+• 시간당 기본 요금: $0.025/시간 ($18.00/월)
+• 데이터 처리: $0.008/GB
+
+적합한 사용 사례:
+• 레거시 애플리케이션 지원만
+• 신규 구축 시 사용 비권장
+• 기능 제한적, 비용 비효율적
+```
+
+### 2. Gateway Load Balancer 심화 분석 (SAA-C03 시험 중요)
+
+#### GWLB 아키텍처 및 동작 원리
+```
+GWLB 핵심 개념:
+• Layer 3 Gateway: IP 패킷 레벨에서 동작
+• GENEVE 프로토콜: 캡슐화를 통한 투명한 전달
+• Bump-in-the-wire: 기존 네트워크 구조 변경 없이 삽입
+• 양방향 트래픽: 인바운드/아웃바운드 모든 트래픽 처리
+
+동작 흐름:
+1. 클라이언트 → GWLB Endpoint
+2. GWLB → 보안 어플라이언스 (검사/필터링)
+3. 보안 어플라이언스 → GWLB
+4. GWLB → 실제 애플리케이션
+```
+
+#### GWLB 실제 기업 사례 - 금융 회사 보안 아키텍처
+**배경**: 규제 준수가 중요한 금융 서비스 플랫폼
+- **기존 구성**: 각 서비스별 개별 보안 어플라이언스 (복잡한 네트워크)
+- **기존 비용**: 월 $8,500 (보안 어플라이언스 + 네트워크 복잡성)
+- **GWLB 도입 후**: 월 $3,200 (62% 절감)
+
+**최적화 전략**:
+```
+1. 중앙집중식 보안 아키텍처
+   - 모든 트래픽이 GWLB를 통해 보안 검사
+   - Palo Alto 방화벽 클러스터 통합
+   - IDS/IPS 시스템 중앙화
+   - DLP 솔루션 통합
+
+2. 비용 최적화 효과
+   - 보안 어플라이언스 수량 50% 감소
+   - 네트워크 복잡성 대폭 단순화
+   - 운영 관리 비용 70% 절감
+   - GLCU 비용이 가장 저렴 ($0.004/시간)
+
+3. 성능 및 가용성 향상
+   - 자동 장애 조치 (Auto Scaling)
+   - 다중 AZ 배포로 고가용성
+   - 보안 정책 중앙 관리
+   - 규정 준수 감사 단순화
+```
+
+#### GWLB vs 기존 보안 아키텍처 비교
+```
+기존 방식 (인라인 보안 어플라이언스):
+❌ 단일 장애점 (SPOF) 위험
+❌ 복잡한 네트워크 구성
+❌ 확장성 제한
+❌ 높은 운영 복잡성
+❌ 어플라이언스별 개별 관리
+
+GWLB 방식:
+✅ 고가용성 및 자동 장애 조치
+✅ 투명한 네트워크 삽입
+✅ 자동 확장 (Auto Scaling)
+✅ 중앙집중식 관리
+✅ 벤더 중립적 (멀티 벤더 지원)
+```
+
+### 3. 시험 출제 관점에서의 로드 밸런서 선택 기준
+
+#### SAA-C03 시험에서 자주 출제되는 시나리오별 선택 가이드
+```
+웹 애플리케이션 (HTTP/HTTPS):
+→ ALB 선택
+• 경로 기반 라우팅 (/api/*, /admin/*)
+• 호스트 기반 라우팅 (api.example.com)
+• SSL 종료 및 인증서 관리
+• WAF 통합 가능
+
+고성능 TCP/UDP 애플리케이션:
+→ NLB 선택
+• 게임 서버 (낮은 지연시간 필수)
+• IoT 데이터 수집 (대용량 연결)
+• 데이터베이스 연결 (정적 IP 필요)
+• 실시간 스트리밍
+
+보안 검사가 필요한 모든 트래픽:
+→ GWLB 선택
+• 방화벽을 통한 모든 트래픽 검사
+• IDS/IPS 시스템 통합
+• 규정 준수 요구사항 (금융, 의료)
+• Zero Trust 아키텍처 구현
+
+레거시 애플리케이션:
+→ CLB (비권장, 마이그레이션 권장)
+• 기존 EC2-Classic 환경
+• 단순한 로드 밸런싱만 필요
+• 신규 구축 시 절대 선택하지 말 것
+```
 
 ## 🚀 로드 밸런서 통합 최적화 전략
 
@@ -367,13 +531,18 @@ NLB (Network Load Balancer):
 • NLCU: $0.006/시간 (ALB보다 25% 저렴)
 • 적용: TCP/UDP 트래픽
 
+GWLB (Gateway Load Balancer): ⭐ SAA-C03 필수
+• 기본 요금: $0.0225/시간 ($16.20/월)
+• GLCU: $0.004/시간 (가장 저렴한 LCU)
+• 적용: 보안 어플라이언스 통합, Layer 3 패킷 처리
+
 CLB (Classic Load Balancer):
 • 기본 요금: $0.025/시간 ($18.00/월)
 • 데이터 처리: $0.008/GB
-• 적용: 레거시 지원만
+• 적용: 레거시 지원만 (신규 사용 비권장)
 ```
 
-#### LCU/NLCU 계산 기준
+#### LCU/NLCU/GLCU 계산 기준
 ```
 LCU (시간당 최대값):
 • 새 연결: 25개
@@ -384,6 +553,12 @@ LCU (시간당 최대값):
 NLCU (시간당 최대값):
 • 새 연결: 800개
 • 활성 연결: 100,000개
+• 처리된 바이트: 1GB
+• 대상 평가: 1,000개
+
+GLCU (시간당 최대값): ⭐ SAA-C03 필수
+• 새 연결: 600개
+• 활성 연결: 60,000개
 • 처리된 바이트: 1GB
 • 대상 평가: 1,000개
 ```
@@ -1151,7 +1326,26 @@ D) 헬스 체크 경로를 더 복잡한 로직으로 변경
 - C) 단일 AZ는 가용성 위험 증가
 - D) 복잡한 헬스 체크는 오히려 비용 증가
 
-### 문제 5 (시험 출제 빈도: 중간)
+### 문제 5 (시험 출제 빈도: 높음)
+금융 회사에서 모든 인바운드 및 아웃바운드 트래픽이 보안 어플라이언스(방화벽, IDS/IPS)를 통과해야 하는 규정 준수 요구사항이 있습니다. 현재 각 서비스별로 개별 보안 어플라이언스를 운영하고 있어 복잡성과 비용이 높습니다. 가장 적절한 아키텍처는?
+
+A) Application Load Balancer와 WAF 조합
+B) Network Load Balancer와 Security Groups 조합  
+C) Gateway Load Balancer와 중앙집중식 보안 어플라이언스
+D) 각 서비스에 개별 Classic Load Balancer 배치
+
+**정답: C) Gateway Load Balancer와 중앙집중식 보안 어플라이언스**
+
+**상세 해설:**
+- GWLB는 Layer 3에서 동작하여 모든 IP 패킷을 투명하게 보안 어플라이언스로 전달
+- GENEVE 프로토콜을 사용하여 기존 네트워크 구조 변경 없이 보안 계층 삽입
+- 중앙집중식 보안 정책 관리로 규정 준수 요구사항 충족
+- 보안 어플라이언스의 Auto Scaling과 고가용성 제공
+- A) WAF는 웹 애플리케이션 보안만 담당, 모든 트래픽 검사 불가
+- B) Security Groups는 stateful 방화벽이지만 고급 보안 검사 기능 제한
+- D) 개별 CLB는 복잡성과 비용만 증가
+
+### 문제 6 (시험 출제 빈도: 중간)
 레거시 애플리케이션이 Classic Load Balancer(CLB)를 사용하고 있어 월 $25의 기본 요금과 추가 데이터 처리 비용이 발생하고 있습니다. 애플리케이션은 HTTP 트래픽만 처리하며 고급 라우팅 기능은 필요하지 않습니다. 가장 적절한 마이그레이션 전략은?
 
 A) CLB를 그대로 유지 (안정성 우선)
@@ -1178,6 +1372,7 @@ D) 여러 CLB를 병렬로 구성
 - [Elastic Load Balancing 요금](https://aws.amazon.com/elasticloadbalancing/pricing/)
 - [Application Load Balancer 사용 설명서](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/)
 - [Network Load Balancer 사용 설명서](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/)
+- [Gateway Load Balancer 사용 설명서](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/)
 
 ### 성능 최적화
 - [로드 밸런서 성능 최적화](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html)
@@ -1193,3 +1388,9 @@ D) 여러 CLB를 병렬로 구성
 - [CLB에서 ALB로 마이그레이션](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-migrate-classic-to-application.html)
 - [로드 밸런서 비교](https://aws.amazon.com/elasticloadbalancing/features/)
 - [아키텍처 모범 사례](https://aws.amazon.com/architecture/well-architected/)
+
+### Gateway Load Balancer 전용 자료
+- [Gateway Load Balancer 개요](https://aws.amazon.com/elasticloadbalancing/gateway-load-balancer/)
+- [GWLB 아키텍처 가이드](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html)
+- [보안 어플라이언스 통합 가이드](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/getting-started.html)
+- [GENEVE 프로토콜 이해](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/how-elastic-load-balancing-works.html)

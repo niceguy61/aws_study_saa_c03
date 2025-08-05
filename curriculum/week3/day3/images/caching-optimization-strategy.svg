@@ -1,0 +1,109 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="staticGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dynamicGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="apiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB74D;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">캐싱 최적화 전략</text>
+  
+  <!-- Main Strategy Box -->
+  <rect x="300" y="60" width="200" height="50" fill="#9C27B0" rx="10"/>
+  <text x="400" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">캐싱 최적화 전략</text>
+  
+  <!-- Static Content Branch -->
+  <path d="M 350 110 L 200 150" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <rect x="120" y="160" width="160" height="50" fill="url(#staticGrad)" rx="10"/>
+  <text x="200" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">정적 콘텐츠</text>
+  
+  <!-- Static Content Details -->
+  <rect x="50" y="230" width="100" height="40" fill="url(#staticGrad)" rx="5"/>
+  <text x="100" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">TTL: 1년</text>
+  
+  <rect x="160" y="230" width="120" height="40" fill="url(#staticGrad)" rx="5"/>
+  <text x="220" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">캐시 키: 단순화</text>
+  
+  <rect x="290" y="230" width="100" height="40" fill="url(#staticGrad)" rx="5"/>
+  <text x="340" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">압축: 활성화</text>
+  
+  <!-- Dynamic Content Branch -->
+  <path d="M 400 110 L 400 150" stroke="#2196F3" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <rect x="320" y="160" width="160" height="50" fill="url(#dynamicGrad)" rx="10"/>
+  <text x="400" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">동적 콘텐츠</text>
+  
+  <!-- Dynamic Content Details -->
+  <rect x="250" y="230" width="100" height="40" fill="url(#dynamicGrad)" rx="5"/>
+  <text x="300" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">TTL: 1시간</text>
+  
+  <rect x="360" y="230" width="100" height="40" fill="url(#dynamicGrad)" rx="5"/>
+  <text x="410" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">조건부 캐싱</text>
+  
+  <rect x="470" y="230" width="100" height="40" fill="url(#dynamicGrad)" rx="5"/>
+  <text x="520" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">개인화 제외</text>
+  
+  <!-- API Response Branch -->
+  <path d="M 450 110 L 600 150" stroke="#FF9800" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <rect x="520" y="160" width="160" height="50" fill="url(#apiGrad)" rx="10"/>
+  <text x="600" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">API 응답</text>
+  
+  <!-- API Response Details -->
+  <rect x="450" y="230" width="100" height="40" fill="url(#apiGrad)" rx="5"/>
+  <text x="500" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">TTL: 5분</text>
+  
+  <rect x="560" y="230" width="100" height="40" fill="url(#apiGrad)" rx="5"/>
+  <text x="610" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">에러 캐싱</text>
+  
+  <rect x="670" y="230" width="120" height="40" fill="url(#apiGrad)" rx="5"/>
+  <text x="730" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">헤더 기반 캐싱</text>
+  
+  <!-- Best Practices -->
+  <rect x="50" y="320" width="700" height="220" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="400" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">캐싱 최적화 모범 사례</text>
+  
+  <!-- Practice 1 -->
+  <rect x="80" y="360" width="200" height="80" fill="white" stroke="#4CAF50" stroke-width="2" rx="5"/>
+  <text x="180" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4CAF50">정적 자산 최적화</text>
+  <text x="90" y="405" font-family="Arial, sans-serif" font-size="11" fill="#333">• 버전 관리로 캐시 무효화</text>
+  <text x="90" y="420" font-family="Arial, sans-serif" font-size="11" fill="#333">• 파일명에 해시값 포함</text>
+  <text x="90" y="435" font-family="Arial, sans-serif" font-size="11" fill="#333">• 긴 TTL로 캐시 효율성 극대화</text>
+  
+  <!-- Practice 2 -->
+  <rect x="300" y="360" width="200" height="80" fill="white" stroke="#2196F3" stroke-width="2" rx="5"/>
+  <text x="400" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2196F3">동적 콘텐츠 최적화</text>
+  <text x="310" y="405" font-family="Arial, sans-serif" font-size="11" fill="#333">• Cache-Control 헤더 활용</text>
+  <text x="310" y="420" font-family="Arial, sans-serif" font-size="11" fill="#333">• 사용자별 개인화 데이터 제외</text>
+  <text x="310" y="435" font-family="Arial, sans-serif" font-size="11" fill="#333">• 조건부 요청으로 효율성 향상</text>
+  
+  <!-- Practice 3 -->
+  <rect x="520" y="360" width="200" height="80" fill="white" stroke="#FF9800" stroke-width="2" rx="5"/>
+  <text x="620" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FF9800">API 응답 최적화</text>
+  <text x="530" y="405" font-family="Arial, sans-serif" font-size="11" fill="#333">• 에러 응답도 짧은 시간 캐싱</text>
+  <text x="530" y="420" font-family="Arial, sans-serif" font-size="11" fill="#333">• 헤더 기반 캐시 키 설정</text>
+  <text x="530" y="435" font-family="Arial, sans-serif" font-size="11" fill="#333">• 압축으로 전송량 최소화</text>
+  
+  <!-- Performance Impact -->
+  <rect x="80" y="460" width="640" height="60" fill="#e3f2fd" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="400" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1976D2">성능 및 비용 영향</text>
+  <text x="100" y="505" font-family="Arial, sans-serif" font-size="13" fill="#333">• 캐시 히트율 90% 달성 시: 오리진 요청 90% 감소, 월 비용 60% 절감</text>
+  <text x="100" y="520" font-family="Arial, sans-serif" font-size="13" fill="#333">• 응답 시간 70% 개선, 사용자 경험 대폭 향상</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

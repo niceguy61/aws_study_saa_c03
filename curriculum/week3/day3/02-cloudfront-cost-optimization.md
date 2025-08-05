@@ -425,19 +425,7 @@ TTL 설정 원칙:
 
 ### 3. 캐시 히트율과 비용 관계
 
-```mermaid
-graph LR
-    A[캐시 히트율] --> B[오리진 요청 감소]
-    B --> C[데이터 전송 비용 절감]
-    B --> D[오리진 서버 부하 감소]
-    
-    E[캐시 미스] --> F[오리진 요청 증가]
-    F --> G[데이터 전송 비용 증가]
-    F --> H[응답 시간 증가]
-    
-    style A fill:#e1f5fe
-    style E fill:#ffebee
-```
+![캐시 히트율과 비용 관계](images/cache-hit-rate-cost-relationship.svg)
 
 ## 🏗️ 실습: CloudFront 비용 최적화
 
@@ -461,19 +449,7 @@ graph LR
    - TTL 설정 (Default, Maximum, Minimum)
    - 캐시 키 정책 설정
 
-```mermaid
-graph TB
-    subgraph "Price Class 선택 기준"
-        A[사용자 지역 분석] --> B{주요 사용자 위치}
-        B -->|북미/유럽 90%+| C[Price Class 100]
-        B -->|아시아 포함 필요| D[Price Class 200]
-        B -->|전 세계 고른 분포| E[Price Class All]
-    end
-    
-    C --> F[최대 30% 비용 절감]
-    D --> G[10-15% 비용 절감]
-    E --> H[최고 성능, 최고 비용]
-```
+![Price Class 선택 기준](images/price-class-selection-criteria.svg)
 
 ### 실습 2: 캐싱 정책 최적화
 
@@ -495,24 +471,7 @@ graph TB
    - gzip, brotli 압축으로 전송량 50-80% 감소
    - 압축 가능한 콘텐츠 유형 확인
 
-```mermaid
-graph TB
-    A[캐싱 최적화 전략] --> B[정적 콘텐츠]
-    A --> C[동적 콘텐츠]
-    A --> D[API 응답]
-    
-    B --> B1[TTL: 1년]
-    B --> B2[캐시 키: 단순화]
-    B --> B3[압축: 활성화]
-    
-    C --> C1[TTL: 1시간]
-    C --> C2[조건부 캐싱]
-    C --> C3[개인화 제외]
-    
-    D --> D1[TTL: 5분]
-    D --> D2[에러 캐싱]
-    D --> D3[헤더 기반 캐싱]
-```
+![캐싱 최적화 전략](images/caching-optimization-strategy.svg)
 
 ### 실습 3: CloudWatch를 통한 성능 및 비용 모니터링
 
@@ -556,18 +515,7 @@ graph TB
 ### 2. 오리진 최적화
 
 #### S3 오리진 최적화
-```mermaid
-graph TB
-    A[S3 오리진 최적화] --> B[Transfer Acceleration]
-    A --> C[멀티파트 업로드]
-    A --> D[압축 저장]
-    A --> E[적절한 스토리지 클래스]
-    
-    B --> B1[업로드 속도 향상]
-    C --> C1[대용량 파일 효율적 업로드]
-    D --> D1[저장 공간 및 전송량 절약]
-    E --> E1[자주 액세스하지 않는 파일은 IA 클래스]
-```
+![S3 오리진 최적화](images/s3-origin-optimization.svg)
 
 #### ALB/ELB 오리진 최적화
 **강사 설명 포인트:**

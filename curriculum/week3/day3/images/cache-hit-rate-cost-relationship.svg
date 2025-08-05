@@ -1,0 +1,70 @@
+<svg width="800" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="missGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EF5350;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">캐시 히트율과 비용 관계</text>
+  
+  <!-- Cache Hit Path -->
+  <rect x="50" y="80" width="120" height="40" fill="url(#hitGrad)" rx="5"/>
+  <text x="110" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">캐시 히트율 ↑</text>
+  
+  <path d="M 170 100 L 200 100" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <rect x="210" y="60" width="140" height="40" fill="url(#hitGrad)" rx="5"/>
+  <text x="280" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">오리진 요청 감소</text>
+  
+  <path d="M 280 100 L 280 130" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <rect x="210" y="140" width="140" height="40" fill="url(#hitGrad)" rx="5"/>
+  <text x="280" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">데이터 전송 비용 절감</text>
+  
+  <path d="M 350 80 L 380 80" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <rect x="390" y="60" width="140" height="40" fill="url(#hitGrad)" rx="5"/>
+  <text x="460" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">오리진 서버 부하 감소</text>
+  
+  <!-- Cache Miss Path -->
+  <rect x="50" y="220" width="120" height="40" fill="url(#missGrad)" rx="5"/>
+  <text x="110" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">캐시 미스 ↑</text>
+  
+  <path d="M 170 240 L 200 240" stroke="#F44336" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <rect x="210" y="200" width="140" height="40" fill="url(#missGrad)" rx="5"/>
+  <text x="280" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">오리진 요청 증가</text>
+  
+  <path d="M 280 240 L 280 270" stroke="#F44336" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <rect x="210" y="280" width="140" height="40" fill="url(#missGrad)" rx="5"/>
+  <text x="280" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">데이터 전송 비용 증가</text>
+  
+  <path d="M 350 220 L 380 220" stroke="#F44336" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <rect x="390" y="200" width="140" height="40" fill="url(#missGrad)" rx="5"/>
+  <text x="460" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">응답 시간 증가</text>
+  
+  <!-- Cost Impact -->
+  <rect x="580" y="120" width="180" height="120" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="670" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">비용 영향</text>
+  
+  <text x="590" y="170" font-family="Arial, sans-serif" font-size="12" fill="#333">캐시 히트율 90%:</text>
+  <text x="590" y="185" font-family="Arial, sans-serif" font-size="11" fill="#4CAF50">• 월 $1,000 절감</text>
+  
+  <text x="590" y="205" font-family="Arial, sans-serif" font-size="12" fill="#333">캐시 히트율 60%:</text>
+  <text x="590" y="220" font-family="Arial, sans-serif" font-size="11" fill="#F44336">• 월 $3,000 추가 비용</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

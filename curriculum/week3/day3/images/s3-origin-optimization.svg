@@ -1,0 +1,74 @@
+<svg width="800" height="500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s3Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accelerationGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="multipartGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB74D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="compressionGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#9C27B0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#BA68C8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">S3 오리진 최적화 전략</text>
+  
+  <!-- Main S3 Optimization Box -->
+  <rect x="300" y="60" width="200" height="50" fill="url(#s3Grad)" rx="10"/>
+  <text x="400" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">S3 오리진 최적화</text>
+  
+  <!-- Transfer Acceleration -->
+  <path d="M 350 110 L 200 150" stroke="#2196F3" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <rect x="120" y="160" width="160" height="50" fill="url(#accelerationGrad)" rx="10"/>
+  <text x="200" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Transfer Acceleration</text>
+  
+  <rect x="120" y="220" width="160" height="40" fill="#e3f2fd" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="200" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1976D2">업로드 속도 향상</text>
+  
+  <!-- Multipart Upload -->
+  <path d="M 400 110 L 400 150" stroke="#FF9800" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <rect x="320" y="160" width="160" height="50" fill="url(#multipartGrad)" rx="10"/>
+  <text x="400" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">멀티파트 업로드</text>
+  
+  <rect x="320" y="220" width="160" height="40" fill="#fff3e0" stroke="#FF9800" stroke-width="1" rx="5"/>
+  <text x="400" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#f57c00">대용량 파일 효율적 업로드</text>
+  
+  <!-- Compression -->
+  <path d="M 450 110 L 600 150" stroke="#9C27B0" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <rect x="520" y="160" width="160" height="50" fill="url(#compressionGrad)" rx="10"/>
+  <text x="600" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">압축 저장</text>
+  
+  <rect x="520" y="220" width="160" height="40" fill="#f3e5f5" stroke="#9C27B0" stroke-width="1" rx="5"/>
+  <text x="600" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7b1fa2">저장 공간 및 전송량 절약</text>
+  
+  <!-- Storage Class Optimization -->
+  <rect x="300" y="290" width="200" height="50" fill="#4CAF50" rx="10"/>
+  <text x="400" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">적절한 스토리지 클래스</text>
+  
+  <rect x="300" y="350" width="200" height="40" fill="#e8f5e8" stroke="#4CAF50" stroke-width="1" rx="5"/>
+  <text x="400" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2e7d32">자주 액세스하지 않는 파일은 IA 클래스</text>
+  
+  <!-- Optimization Details -->
+  <rect x="50" y="420" width="700" height="60" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="400" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">최적화 효과</text>
+  <text x="70" y="465" font-family="Arial, sans-serif" font-size="13" fill="#333">• Transfer Acceleration: 업로드 속도 50-500% 향상 (지역에 따라)</text>
+  <text x="70" y="480" font-family="Arial, sans-serif" font-size="13" fill="#333">• 멀티파트 업로드: 100MB 이상 파일의 안정성 및 성능 향상, 실패 시 부분 재시작</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>
