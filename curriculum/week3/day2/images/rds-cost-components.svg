@@ -1,0 +1,84 @@
+<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="900" height="500" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">RDS 비용 구성 요소 및 최적화 포인트</text>
+  
+  <!-- 인스턴스 비용 -->
+  <rect x="50" y="70" width="180" height="120" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
+  <text x="140" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="white">인스턴스 비용</text>
+  <text x="140" y="115" text-anchor="middle" font-size="11" fill="white">• 인스턴스 유형</text>
+  <text x="140" y="130" text-anchor="middle" font-size="11" fill="white">• 온디맨드 vs 예약</text>
+  <text x="140" y="145" text-anchor="middle" font-size="11" fill="white">• Multi-AZ 배포</text>
+  <text x="140" y="160" text-anchor="middle" font-size="11" fill="white">• 엔진 유형</text>
+  <text x="140" y="175" text-anchor="middle" font-size="10" fill="#e8f4fd">최대 72% 절약 가능</text>
+  
+  <!-- 스토리지 비용 -->
+  <rect x="260" y="70" width="180" height="120" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="350" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="white">스토리지 비용</text>
+  <text x="350" y="115" text-anchor="middle" font-size="11" fill="white">• gp2 vs gp3</text>
+  <text x="350" y="130" text-anchor="middle" font-size="11" fill="white">• Provisioned IOPS</text>
+  <text x="350" y="145" text-anchor="middle" font-size="11" fill="white">• 스토리지 크기</text>
+  <text x="350" y="160" text-anchor="middle" font-size="11" fill="white">• 자동 확장</text>
+  <text x="350" y="175" text-anchor="middle" font-size="10" fill="#d5f4e6">20% 절약 가능</text>
+  
+  <!-- 백업 비용 -->
+  <rect x="470" y="70" width="180" height="120" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="560" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="white">백업 비용</text>
+  <text x="560" y="115" text-anchor="middle" font-size="11" fill="white">• 자동 백업</text>
+  <text x="560" y="130" text-anchor="middle" font-size="11" fill="white">• 백업 보존 기간</text>
+  <text x="560" y="145" text-anchor="middle" font-size="11" fill="white">• 스냅샷</text>
+  <text x="560" y="160" text-anchor="middle" font-size="11" fill="white">• 크로스 리전 복제</text>
+  <text x="560" y="175" text-anchor="middle" font-size="10" fill="#fef9e7">30% 절약 가능</text>
+  
+  <!-- 데이터 전송 비용 -->
+  <rect x="680" y="70" width="180" height="120" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
+  <text x="770" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="white">데이터 전송</text>
+  <text x="770" y="115" text-anchor="middle" font-size="11" fill="white">• 아웃바운드 전송</text>
+  <text x="770" y="130" text-anchor="middle" font-size="11" fill="white">• 크로스 AZ 전송</text>
+  <text x="770" y="145" text-anchor="middle" font-size="11" fill="white">• 읽기 복제본</text>
+  <text x="770" y="160" text-anchor="middle" font-size="11" fill="white">• VPC 엔드포인트</text>
+  <text x="770" y="175" text-anchor="middle" font-size="10" fill="#fadbd8">50% 절약 가능</text>
+  
+  <!-- 최적화 전략 섹션 -->
+  <rect x="50" y="220" width="810" height="200" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
+  <text x="455" y="245" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">비용 최적화 전략</text>
+  
+  <!-- 단기 최적화 -->
+  <rect x="70" y="260" width="240" height="140" fill="#e8f5e8" stroke="#27ae60" stroke-width="1" rx="5"/>
+  <text x="190" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">단기 최적화 (1-3개월)</text>
+  <text x="80" y="300" font-size="11" fill="#27ae60">• 인스턴스 사이징 최적화</text>
+  <text x="80" y="315" font-size="11" fill="#27ae60">• gp2 → gp3 마이그레이션</text>
+  <text x="80" y="330" font-size="11" fill="#27ae60">• 백업 보존 기간 조정</text>
+  <text x="80" y="345" font-size="11" fill="#27ae60">• 사용하지 않는 인스턴스 정리</text>
+  <text x="80" y="360" font-size="11" fill="#27ae60">• 읽기 복제본 최적화</text>
+  <text x="80" y="375" font-size="11" fill="#27ae60">• 모니터링 강화</text>
+  <text x="190" y="390" text-anchor="middle" font-size="10" font-weight="bold" fill="#27ae60">예상 절약: 20-30%</text>
+  
+  <!-- 중기 최적화 -->
+  <rect x="330" y="260" width="240" height="140" fill="#fff3e0" stroke="#f39c12" stroke-width="1" rx="5"/>
+  <text x="450" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#f39c12">중기 최적화 (3-6개월)</text>
+  <text x="340" y="300" font-size="11" fill="#f39c12">• 예약 인스턴스 구매</text>
+  <text x="340" y="315" font-size="11" fill="#f39c12">• Aurora Serverless 도입</text>
+  <text x="340" y="330" font-size="11" fill="#f39c12">• 읽기 복제본 전략 수립</text>
+  <text x="340" y="345" font-size="11" fill="#f39c12">• 캐싱 레이어 구축</text>
+  <text x="340" y="360" font-size="11" fill="#f39c12">• 데이터 아카이빙</text>
+  <text x="340" y="375" font-size="11" fill="#f39c12">• 성능 튜닝</text>
+  <text x="450" y="390" text-anchor="middle" font-size="10" font-weight="bold" fill="#f39c12">예상 절약: 40-50%</text>
+  
+  <!-- 장기 최적화 -->
+  <rect x="590" y="260" width="240" height="140" fill="#e3f2fd" stroke="#3498db" stroke-width="1" rx="5"/>
+  <text x="710" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#3498db">장기 최적화 (6개월+)</text>
+  <text x="600" y="300" font-size="11" fill="#3498db">• 아키텍처 재설계</text>
+  <text x="600" y="315" font-size="11" fill="#3498db">• 마이크로서비스 분리</text>
+  <text x="600" y="330" font-size="11" fill="#3498db">• NoSQL 마이그레이션</text>
+  <text x="600" y="345" font-size="11" fill="#3498db">• 멀티 리전 최적화</text>
+  <text x="600" y="360" font-size="11" fill="#3498db">• 자동화 구축</text>
+  <text x="600" y="375" font-size="11" fill="#3498db">• 예측 분석 도입</text>
+  <text x="710" y="390" text-anchor="middle" font-size="10" font-weight="bold" fill="#3498db">예상 절약: 60-70%</text>
+  
+  <!-- 총 절약 효과 -->
+  <text x="455" y="450" text-anchor="middle" font-size="16" font-weight="bold" fill="#e74c3c">체계적 최적화로 최대 70% 비용 절감 달성 가능</text>
+  <text x="455" y="470" text-anchor="middle" font-size="12" fill="#7f8c8d">단계별 접근으로 안정성 보장하면서 비용 효율성 극대화</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="400" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">RDS 읽기 복제본 최적화 아키텍처</text>
+  
+  <!-- 마스터 DB -->
+  <rect x="50" y="80" width="150" height="100" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
+  <text x="125" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Master DB</text>
+  <text x="125" y="130" text-anchor="middle" font-size="11" fill="white">쓰기 전용</text>
+  <text x="125" y="145" text-anchor="middle" font-size="11" fill="white">db.m5.large</text>
+  <text x="125" y="160" text-anchor="middle" font-size="11" fill="white">$0.192/시간</text>
+  
+  <!-- 읽기 복제본들 -->
+  <!-- 복제본 1 -->
+  <rect x="280" y="60" width="120" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
+  <text x="340" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Read Replica 1</text>
+  <text x="340" y="100" text-anchor="middle" font-size="10" fill="white">읽기 전용</text>
+  <text x="340" y="115" text-anchor="middle" font-size="10" fill="white">db.t3.medium</text>
+  <text x="340" y="130" text-anchor="middle" font-size="10" fill="white">$0.068/시간</text>
+  
+  <!-- 복제본 2 -->
+  <rect x="280" y="160" width="120" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
+  <text x="340" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Read Replica 2</text>
+  <text x="340" y="200" text-anchor="middle" font-size="10" fill="white">분석 전용</text>
+  <text x="340" y="215" text-anchor="middle" font-size="10" fill="white">db.r5.large</text>
+  <text x="340" y="230" text-anchor="middle" font-size="10" fill="white">$0.240/시간</text>
+  
+  <!-- 복제본 3 -->
+  <rect x="280" y="260" width="120" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
+  <text x="340" y="285" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Read Replica 3</text>
+  <text x="340" y="300" text-anchor="middle" font-size="10" fill="white">크로스 리전</text>
+  <text x="340" y="315" text-anchor="middle" font-size="10" fill="white">db.t3.small</text>
+  <text x="340" y="330" text-anchor="middle" font-size="10" fill="white">$0.034/시간</text>
+  
+  <!-- 애플리케이션들 -->
+  <!-- 웹 앱 -->
+  <rect x="480" y="60" width="100" height="60" fill="#27ae60" stroke="#229954" stroke-width="2" rx="8"/>
+  <text x="530" y="85" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Web App</text>
+  <text x="530" y="105" text-anchor="middle" font-size="10" fill="white">일반 조회</text>
+  
+  <!-- 분석 도구 -->
+  <rect x="480" y="160" width="100" height="60" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="8"/>
+  <text x="530" y="185" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Analytics</text>
+  <text x="530" y="205" text-anchor="middle" font-size="10" fill="white">복잡한 쿼리</text>
+  
+  <!-- 백업/DR -->
+  <rect x="480" y="260" width="100" height="60" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="8"/>
+  <text x="530" y="285" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Backup/DR</text>
+  <text x="530" y="305" text-anchor="middle" font-size="10" fill="white">재해 복구</text>
+  
+  <!-- 연결선 -->
+  <defs>
+    <marker id="dbArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+  </defs>
+  
+  <!-- 마스터 → 복제본 -->
+  <line x1="200" y1="100" x2="280" y2="100" stroke="#e74c3c" stroke-width="2" marker-end="url(#dbArrow)"/>
+  <line x1="200" y1="130" x2="280" y2="200" stroke="#e74c3c" stroke-width="2" marker-end="url(#dbArrow)"/>
+  <line x1="200" y1="160" x2="280" y2="300" stroke="#e74c3c" stroke-width="2" marker-end="url(#dbArrow)"/>
+  
+  <!-- 복제본 → 애플리케이션 -->
+  <line x1="400" y1="100" x2="480" y2="90" stroke="#3498db" stroke-width="2" marker-end="url(#dbArrow)"/>
+  <line x1="400" y1="200" x2="480" y2="190" stroke="#3498db" stroke-width="2" marker-end="url(#dbArrow)"/>
+  <line x1="400" y1="300" x2="480" y2="290" stroke="#3498db" stroke-width="2" marker-end="url(#dbArrow)"/>
+  
+  <!-- 비용 최적화 효과 -->
+  <rect x="620" y="80" width="150" height="200" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="8"/>
+  <text x="695" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">비용 최적화 효과</text>
+  
+  <text x="630" y="130" font-size="11" fill="#27ae60">✓ 마스터 부하 50% 감소</text>
+  <text x="630" y="150" font-size="11" fill="#27ae60">✓ 워크로드별 인스턴스 최적화</text>
+  <text x="630" y="170" font-size="11" fill="#27ae60">✓ 크로스 리전 DR 구축</text>
+  <text x="630" y="190" font-size="11" fill="#27ae60">✓ 분석 워크로드 분리</text>
+  
+  <text x="695" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">총 비용:</text>
+  <text x="695" y="240" text-anchor="middle" font-size="11" fill="#e74c3c">기존: $4,608/월</text>
+  <text x="695" y="255" text-anchor="middle" font-size="11" fill="#27ae60">최적화: $3,110/월</text>
+  <text x="695" y="270" text-anchor="middle" font-size="11" font-weight="bold" fill="#27ae60">32% 절약</text>
+</svg>

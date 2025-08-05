@@ -11,60 +11,7 @@
 ### 1. EBS 볼륨 유형 개요
 > **비유**: 자동차 선택 - 경차, 중형차, 스포츠카 각각의 용도와 비용
 
-<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
-  <!-- 배경 -->
-  <rect width="900" height="500" fill="#f8f9fa"/>
-  
-  <!-- 제목 -->
-  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">EBS 볼륨 유형별 성능 vs 비용 매트릭스</text>
-  
-  <!-- 성능 축 (Y축) -->
-  <line x1="80" y1="80" x2="80" y2="420" stroke="#34495e" stroke-width="3"/>
-  <text x="65" y="250" text-anchor="middle" font-size="14" fill="#34495e" transform="rotate(-90 65 250)">성능 (IOPS)</text>
-  <text x="90" y="90" font-size="12" fill="#e74c3c">높음</text>
-  <text x="90" y="410" font-size="12" fill="#27ae60">낮음</text>
-  
-  <!-- 비용 축 (X축) -->
-  <line x1="80" y1="420" x2="820" y2="420" stroke="#34495e" stroke-width="3"/>
-  <text x="450" y="450" text-anchor="middle" font-size="14" fill="#34495e">비용 ($/GB/월)</text>
-  <text x="90" y="435" font-size="12" fill="#27ae60">낮음</text>
-  <text x="810" y="435" font-size="12" fill="#e74c3c">높음</text>
-  
-  <!-- 볼륨 유형 박스들 -->
-  <!-- sc1 (Cold HDD) -->
-  <rect x="100" y="350" width="120" height="60" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2" rx="8"/>
-  <text x="160" y="370" text-anchor="middle" font-size="12" font-weight="bold" fill="white">sc1</text>
-  <text x="160" y="385" text-anchor="middle" font-size="10" fill="white">$0.015/GB</text>
-  <text x="160" y="400" text-anchor="middle" font-size="10" fill="white">250 MiB/s</text>
-  
-  <!-- st1 (Throughput Optimized) -->
-  <rect x="250" y="300" width="120" height="60" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="8"/>
-  <text x="310" y="320" text-anchor="middle" font-size="12" font-weight="bold" fill="white">st1</text>
-  <text x="310" y="335" text-anchor="middle" font-size="10" fill="white">$0.045/GB</text>
-  <text x="310" y="350" text-anchor="middle" font-size="10" fill="white">500 MiB/s</text>
-  
-  <!-- gp3 -->
-  <rect x="400" y="200" width="120" height="60" fill="#27ae60" stroke="#229954" stroke-width="2" rx="8"/>
-  <text x="460" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="white">gp3</text>
-  <text x="460" y="235" text-anchor="middle" font-size="10" fill="white">$0.08/GB</text>
-  <text x="460" y="250" text-anchor="middle" font-size="10" fill="white">16,000 IOPS</text>
-  
-  <!-- gp2 -->
-  <rect x="550" y="220" width="120" height="60" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
-  <text x="610" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="white">gp2</text>
-  <text x="610" y="255" text-anchor="middle" font-size="10" fill="white">$0.10/GB</text>
-  <text x="610" y="270" text-anchor="middle" font-size="10" fill="white">16,000 IOPS</text>
-  
-  <!-- io2 -->
-  <rect x="700" y="100" width="120" height="60" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="8"/>
-  <text x="760" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="white">io2</text>
-  <text x="760" y="135" text-anchor="middle" font-size="10" fill="white">$0.125/GB</text>
-  <text x="760" y="150" text-anchor="middle" font-size="10" fill="white">64,000 IOPS</text>
-  
-  <!-- 최적 선택 영역 표시 -->
-  <ellipse cx="460" cy="230" rx="80" ry="40" fill="none" stroke="#e74c3c" stroke-width="3" stroke-dasharray="5,5"/>
-  <text x="460" y="290" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">최적 가성비</text>
-</svg>
+![EBS 볼륨 유형별 성능 vs 비용 매트릭스](images/ebs-volume-types-matrix.png)
 
 #### 범용 SSD (General Purpose SSD)
 
@@ -88,56 +35,7 @@
 
 ### 2. gp2 vs gp3 상세 비교
 
-<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
-  <!-- 배경 -->
-  <rect width="800" height="400" fill="#f8f9fa"/>
-  
-  <!-- 제목 -->
-  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">gp2 vs gp3 성능 및 비용 비교</text>
-  
-  <!-- gp2 섹션 -->
-  <rect x="50" y="60" width="320" height="280" fill="#e3f2fd" stroke="#2196f3" stroke-width="2" rx="10"/>
-  <text x="210" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#1976d2">gp2 (이전 세대)</text>
-  
-  <!-- gp2 특징 -->
-  <text x="70" y="110" font-size="12" fill="#1976d2">• 성능과 용량 연동</text>
-  <text x="70" y="130" font-size="12" fill="#1976d2">• 3 IOPS/GB (최소 100)</text>
-  <text x="70" y="150" font-size="12" fill="#1976d2">• 버스트 크레딧 시스템</text>
-  <text x="70" y="170" font-size="12" fill="#1976d2">• 비용: $0.10/GB/월</text>
-  
-  <!-- gp2 성능 그래프 -->
-  <rect x="70" y="190" width="280" height="120" fill="#fff" stroke="#2196f3" stroke-width="1"/>
-  <text x="210" y="210" text-anchor="middle" font-size="12" font-weight="bold" fill="#1976d2">볼륨 크기별 성능</text>
-  
-  <!-- gp2 성능 곡선 -->
-  <path d="M 80 290 Q 150 250 220 220 Q 280 200 340 200" stroke="#2196f3" stroke-width="3" fill="none"/>
-  <text x="80" y="305" font-size="10" fill="#1976d2">100GB</text>
-  <text x="150" y="265" font-size="10" fill="#1976d2">500GB</text>
-  <text x="220" y="235" font-size="10" fill="#1976d2">1TB</text>
-  <text x="280" y="215" font-size="10" fill="#1976d2">5TB+</text>
-  
-  <!-- gp3 섹션 -->
-  <rect x="430" y="60" width="320" height="280" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="10"/>
-  <text x="590" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#388e3c">gp3 (최신 권장)</text>
-  
-  <!-- gp3 특징 -->
-  <text x="450" y="110" font-size="12" fill="#388e3c">• 성능과 용량 독립</text>
-  <text x="450" y="130" font-size="12" fill="#388e3c">• 기본 3,000 IOPS</text>
-  <text x="450" y="150" font-size="12" fill="#388e3c">• 독립적 성능 조정</text>
-  <text x="450" y="170" font-size="12" fill="#388e3c">• 비용: $0.08/GB/월</text>
-  
-  <!-- gp3 성능 그래프 -->
-  <rect x="450" y="190" width="280" height="120" fill="#fff" stroke="#4caf50" stroke-width="1"/>
-  <text x="590" y="210" text-anchor="middle" font-size="12" font-weight="bold" fill="#388e3c">일관된 기본 성능</text>
-  
-  <!-- gp3 성능 선 -->
-  <line x1="460" y1="250" x2="720" y2="250" stroke="#4caf50" stroke-width="4"/>
-  <text x="590" y="270" text-anchor="middle" font-size="12" fill="#388e3c">3,000 IOPS (모든 크기)</text>
-  <text x="590" y="290" text-anchor="middle" font-size="10" fill="#388e3c">추가 성능: 최대 16,000 IOPS</text>
-  
-  <!-- 비용 절감 표시 -->
-  <text x="400" y="370" text-anchor="middle" font-size="16" font-weight="bold" fill="#e74c3c">gp3 마이그레이션으로 평균 20% 비용 절감</text>
-</svg>
+![gp2 vs gp3 성능 및 비용 비교](images/gp2-vs-gp3-comparison.png)
 
 ## 🏗️ AWS 콘솔에서 EBS 최적화 실습
 
@@ -207,60 +105,7 @@
    - 대용량 볼륨은 더 오래 소요 가능
 ```
 
-<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
-  <!-- 배경 -->
-  <rect width="800" height="300" fill="#f8f9fa"/>
-  
-  <!-- 제목 -->
-  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">gp2 → gp3 마이그레이션 프로세스</text>
-  
-  <!-- 단계별 프로세스 -->
-  <!-- 1단계 -->
-  <rect x="50" y="60" width="120" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
-  <text x="110" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">1. 현황 분석</text>
-  <text x="110" y="105" text-anchor="middle" font-size="10" fill="white">볼륨 타입</text>
-  <text x="110" y="120" text-anchor="middle" font-size="10" fill="white">성능 메트릭</text>
-  <text x="110" y="135" text-anchor="middle" font-size="10" fill="white">비용 계산</text>
-  
-  <!-- 2단계 -->
-  <rect x="220" y="60" width="120" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="8"/>
-  <text x="280" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">2. 볼륨 수정</text>
-  <text x="280" y="105" text-anchor="middle" font-size="10" fill="white">gp3 선택</text>
-  <text x="280" y="120" text-anchor="middle" font-size="10" fill="white">IOPS 설정</text>
-  <text x="280" y="135" text-anchor="middle" font-size="10" fill="white">처리량 설정</text>
-  
-  <!-- 3단계 -->
-  <rect x="390" y="60" width="120" height="80" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="8"/>
-  <text x="450" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">3. 진행 모니터링</text>
-  <text x="450" y="105" text-anchor="middle" font-size="10" fill="white">상태 확인</text>
-  <text x="450" y="120" text-anchor="middle" font-size="10" fill="white">성능 추적</text>
-  <text x="450" y="135" text-anchor="middle" font-size="10" fill="white">완료 대기</text>
-  
-  <!-- 4단계 -->
-  <rect x="560" y="60" width="120" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="8"/>
-  <text x="620" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">4. 효과 검증</text>
-  <text x="620" y="105" text-anchor="middle" font-size="10" fill="white">비용 절감</text>
-  <text x="620" y="120" text-anchor="middle" font-size="10" fill="white">성능 개선</text>
-  <text x="620" y="135" text-anchor="middle" font-size="10" fill="white">안정성 확인</text>
-  
-  <!-- 화살표 -->
-  <defs>
-    <marker id="processArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
-    </marker>
-  </defs>
-  
-  <line x1="170" y1="100" x2="220" y2="100" stroke="#34495e" stroke-width="3" marker-end="url(#processArrow)"/>
-  <line x1="340" y1="100" x2="390" y2="100" stroke="#34495e" stroke-width="3" marker-end="url(#processArrow)"/>
-  <line x1="510" y1="100" x2="560" y2="100" stroke="#34495e" stroke-width="3" marker-end="url(#processArrow)"/>
-  
-  <!-- 무중단 표시 -->
-  <rect x="200" y="180" width="400" height="40" fill="#d5f4e6" stroke="#27ae60" stroke-width="2" rx="20"/>
-  <text x="400" y="205" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">✓ 무중단 마이그레이션 (다운타임 없음)</text>
-  
-  <!-- 비용 절감 -->
-  <text x="400" y="250" text-anchor="middle" font-size="16" font-weight="bold" fill="#e74c3c">평균 20% 비용 절감 + 성능 향상</text>
-</svg>
+![gp2 → gp3 마이그레이션 프로세스](images/gp2-to-gp3-migration-process.png)
 
 ### 실습 3: EBS 스냅샷 수명 주기 관리
 

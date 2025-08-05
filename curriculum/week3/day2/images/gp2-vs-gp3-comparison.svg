@@ -1,0 +1,50 @@
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="400" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">gp2 vs gp3 성능 및 비용 비교</text>
+  
+  <!-- gp2 섹션 -->
+  <rect x="50" y="60" width="320" height="280" fill="#e3f2fd" stroke="#2196f3" stroke-width="2" rx="10"/>
+  <text x="210" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#1976d2">gp2 (이전 세대)</text>
+  
+  <!-- gp2 특징 -->
+  <text x="70" y="110" font-size="12" fill="#1976d2">• 성능과 용량 연동</text>
+  <text x="70" y="130" font-size="12" fill="#1976d2">• 3 IOPS/GB (최소 100)</text>
+  <text x="70" y="150" font-size="12" fill="#1976d2">• 버스트 크레딧 시스템</text>
+  <text x="70" y="170" font-size="12" fill="#1976d2">• 비용: $0.10/GB/월</text>
+  
+  <!-- gp2 성능 그래프 -->
+  <rect x="70" y="190" width="280" height="120" fill="#fff" stroke="#2196f3" stroke-width="1"/>
+  <text x="210" y="210" text-anchor="middle" font-size="12" font-weight="bold" fill="#1976d2">볼륨 크기별 성능</text>
+  
+  <!-- gp2 성능 곡선 -->
+  <path d="M 80 290 Q 150 250 220 220 Q 280 200 340 200" stroke="#2196f3" stroke-width="3" fill="none"/>
+  <text x="80" y="305" font-size="10" fill="#1976d2">100GB</text>
+  <text x="150" y="265" font-size="10" fill="#1976d2">500GB</text>
+  <text x="220" y="235" font-size="10" fill="#1976d2">1TB</text>
+  <text x="280" y="215" font-size="10" fill="#1976d2">5TB+</text>
+  
+  <!-- gp3 섹션 -->
+  <rect x="430" y="60" width="320" height="280" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="10"/>
+  <text x="590" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#388e3c">gp3 (최신 권장)</text>
+  
+  <!-- gp3 특징 -->
+  <text x="450" y="110" font-size="12" fill="#388e3c">• 성능과 용량 독립</text>
+  <text x="450" y="130" font-size="12" fill="#388e3c">• 기본 3,000 IOPS</text>
+  <text x="450" y="150" font-size="12" fill="#388e3c">• 독립적 성능 조정</text>
+  <text x="450" y="170" font-size="12" fill="#388e3c">• 비용: $0.08/GB/월</text>
+  
+  <!-- gp3 성능 그래프 -->
+  <rect x="450" y="190" width="280" height="120" fill="#fff" stroke="#4caf50" stroke-width="1"/>
+  <text x="590" y="210" text-anchor="middle" font-size="12" font-weight="bold" fill="#388e3c">일관된 기본 성능</text>
+  
+  <!-- gp3 성능 선 -->
+  <line x1="460" y1="250" x2="720" y2="250" stroke="#4caf50" stroke-width="4"/>
+  <text x="590" y="270" text-anchor="middle" font-size="12" fill="#388e3c">3,000 IOPS (모든 크기)</text>
+  <text x="590" y="290" text-anchor="middle" font-size="10" fill="#388e3c">추가 성능: 최대 16,000 IOPS</text>
+  
+  <!-- 비용 절감 표시 -->
+  <text x="400" y="370" text-anchor="middle" font-size="16" font-weight="bold" fill="#e74c3c">gp3 마이그레이션으로 평균 20% 비용 절감</text>
+</svg>
