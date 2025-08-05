@@ -1,0 +1,81 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="500" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">3-2-1 백업 전략 AWS 구현 아키텍처</text>
+  
+  <!-- 원본 데이터 -->
+  <rect x="50" y="80" width="120" height="80" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
+  <text x="110" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">원본 데이터</text>
+  <text x="110" y="130" text-anchor="middle" font-size="11" fill="white">EC2 + EBS</text>
+  <text x="110" y="145" text-anchor="middle" font-size="11" fill="white">RDS</text>
+  
+  <!-- 복사본 1 (로컬) -->
+  <rect x="220" y="80" width="120" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
+  <text x="280" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="white">복사본 1</text>
+  <text x="280" y="125" text-anchor="middle" font-size="11" fill="white">EBS Snapshots</text>
+  <text x="280" y="140" text-anchor="middle" font-size="11" fill="white">RDS Snapshots</text>
+  <text x="280" y="155" text-anchor="middle" font-size="11" fill="white">동일 리전</text>
+  
+  <!-- 복사본 2 (다른 미디어) -->
+  <rect x="390" y="80" width="120" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="450" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="white">복사본 2</text>
+  <text x="450" y="125" text-anchor="middle" font-size="11" fill="white">S3 Standard</text>
+  <text x="450" y="140" text-anchor="middle" font-size="11" fill="white">AWS Backup</text>
+  <text x="450" y="155" text-anchor="middle" font-size="11" fill="white">다른 스토리지</text>
+  
+  <!-- 복사본 3 (오프사이트) -->
+  <rect x="560" y="80" width="120" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="620" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="white">복사본 3</text>
+  <text x="620" y="125" text-anchor="middle" font-size="11" fill="white">크로스 리전</text>
+  <text x="620" y="140" text-anchor="middle" font-size="11" fill="white">S3 Glacier</text>
+  <text x="620" y="155" text-anchor="middle" font-size="11" fill="white">오프사이트</text>
+  
+  <!-- 화살표 -->
+  <defs>
+    <marker id="backupArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+  </defs>
+  
+  <line x1="170" y1="120" x2="220" y2="120" stroke="#34495e" stroke-width="3" marker-end="url(#backupArrow)"/>
+  <line x1="340" y1="120" x2="390" y2="120" stroke="#34495e" stroke-width="3" marker-end="url(#backupArrow)"/>
+  <line x1="510" y1="120" x2="560" y2="120" stroke="#34495e" stroke-width="3" marker-end="url(#backupArrow)"/>
+  
+  <!-- 복구 시나리오 -->
+  <rect x="50" y="200" width="680" height="250" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
+  <text x="390" y="225" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">복구 시나리오별 전략</text>
+  
+  <!-- 시나리오 1: 파일 손실 -->
+  <rect x="70" y="250" width="200" height="80" fill="#e8f5e8" stroke="#27ae60" stroke-width="1" rx="5"/>
+  <text x="170" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#27ae60">파일 손실/손상</text>
+  <text x="80" y="290" font-size="11" fill="#27ae60">• 복구 시간: 즉시</text>
+  <text x="80" y="305" font-size="11" fill="#27ae60">• 사용: EBS Snapshots</text>
+  <text x="80" y="320" font-size="11" fill="#27ae60">• 비용: 최소</text>
+  
+  <!-- 시나리오 2: 시스템 장애 -->
+  <rect x="290" y="250" width="200" height="80" fill="#fff3e0" stroke="#f39c12" stroke-width="1" rx="5"/>
+  <text x="390" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#f39c12">시스템 장애</text>
+  <text x="300" y="290" font-size="11" fill="#f39c12">• 복구 시간: 1-2시간</text>
+  <text x="300" y="305" font-size="11" fill="#f39c12">• 사용: AWS Backup</text>
+  <text x="300" y="320" font-size="11" fill="#f39c12">• 비용: 중간</text>
+  
+  <!-- 시나리오 3: 재해 복구 -->
+  <rect x="510" y="250" width="200" height="80" fill="#ffebee" stroke="#f44336" stroke-width="1" rx="5"/>
+  <text x="610" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#f44336">재해 복구</text>
+  <text x="520" y="290" font-size="11" fill="#f44336">• 복구 시간: 4-12시간</text>
+  <text x="520" y="305" font-size="11" fill="#f44336">• 사용: 크로스 리전</text>
+  <text x="520" y="320" font-size="11" fill="#f44336">• 비용: 높음</text>
+  
+  <!-- 규정 준수 아카이브 -->
+  <rect x="70" y="350" width="640" height="80" fill="#f3e5f5" stroke="#9c27b0" stroke-width="1" rx="5"/>
+  <text x="390" y="375" text-anchor="middle" font-size="14" font-weight="bold" fill="#9c27b0">규정 준수 아카이브 (7년 보관)</text>
+  <text x="80" y="395" font-size="12" fill="#9c27b0">• 1년차: S3 Standard-IA ($0.0125/GB/월)</text>
+  <text x="80" y="410" font-size="12" fill="#9c27b0">• 2-3년차: S3 Glacier Flexible Retrieval ($0.0036/GB/월)</text>
+  <text x="80" y="425" font-size="12" fill="#9c27b0">• 4-7년차: S3 Glacier Deep Archive ($0.00099/GB/월)</text>
+  
+  <!-- 총 비용 효과 -->
+  <text x="390" y="470" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">3-2-1 전략으로 데이터 보호 + 70% 아카이브 비용 절감</text>
+</svg>
+</svg>

@@ -1,0 +1,71 @@
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="800" height="400" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">CloudFormation 기반 백업 인프라 자동화</text>
+  
+  <!-- CloudFormation -->
+  <rect x="50" y="80" width="150" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="125" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">CloudFormation</text>
+  <text x="125" y="130" text-anchor="middle" font-size="11" fill="white">IaC 템플릿</text>
+  <text x="125" y="145" text-anchor="middle" font-size="11" fill="white">자동 배포</text>
+  
+  <!-- AWS Backup -->
+  <rect x="250" y="60" width="120" height="60" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
+  <text x="310" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">AWS Backup</text>
+  <text x="310" y="105" text-anchor="middle" font-size="10" fill="white">백업 계획</text>
+  
+  <!-- DLM -->
+  <rect x="250" y="140" width="120" height="60" fill="#27ae60" stroke="#229954" stroke-width="2" rx="8"/>
+  <text x="310" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="white">DLM</text>
+  <text x="310" y="185" text-anchor="middle" font-size="10" fill="white">스냅샷 관리</text>
+  
+  <!-- S3 Lifecycle -->
+  <rect x="250" y="220" width="120" height="60" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="8"/>
+  <text x="310" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="white">S3 Lifecycle</text>
+  <text x="310" y="265" text-anchor="middle" font-size="10" fill="white">아카이브 정책</text>
+  
+  <!-- IAM Roles -->
+  <rect x="250" y="300" width="120" height="60" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="8"/>
+  <text x="310" y="325" text-anchor="middle" font-size="12" font-weight="bold" fill="white">IAM Roles</text>
+  <text x="310" y="345" text-anchor="middle" font-size="10" fill="white">권한 관리</text>
+  
+  <!-- 모니터링 -->
+  <rect x="420" y="80" width="150" height="80" fill="#34495e" stroke="#2c3e50" stroke-width="2" rx="10"/>
+  <text x="495" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">모니터링</text>
+  <text x="495" y="130" text-anchor="middle" font-size="11" fill="white">CloudWatch</text>
+  <text x="495" y="145" text-anchor="middle" font-size="11" fill="white">SNS 알림</text>
+  
+  <!-- 자동화 결과 -->
+  <rect x="620" y="80" width="150" height="280" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="10"/>
+  <text x="695" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">자동화 효과</text>
+  
+  <text x="630" y="130" font-size="11" fill="#27ae60">✓ 일관된 백업 정책</text>
+  <text x="630" y="150" font-size="11" fill="#27ae60">✓ 인적 오류 제거</text>
+  <text x="630" y="170" font-size="11" fill="#27ae60">✓ 규정 준수 보장</text>
+  <text x="630" y="190" font-size="11" fill="#27ae60">✓ 비용 투명성</text>
+  <text x="630" y="210" font-size="11" fill="#27ae60">✓ 신속한 배포</text>
+  <text x="630" y="230" font-size="11" fill="#27ae60">✓ 버전 관리</text>
+  <text x="630" y="250" font-size="11" fill="#27ae60">✓ 롤백 가능</text>
+  
+  <text x="695" y="280" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">관리 비용</text>
+  <text x="695" y="300" text-anchor="middle" font-size="11" fill="#e74c3c">90% 절감</text>
+  
+  <text x="695" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">배포 시간</text>
+  <text x="695" y="350" text-anchor="middle" font-size="11" fill="#3498db">95% 단축</text>
+  
+  <!-- 연결선 -->
+  <defs>
+    <marker id="autoArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+  </defs>
+  
+  <line x1="200" y1="120" x2="250" y2="90" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
+  <line x1="200" y1="120" x2="250" y2="170" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
+  <line x1="200" y1="120" x2="250" y2="250" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
+  <line x1="200" y1="120" x2="250" y2="330" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
+  <line x1="370" y1="180" x2="420" y2="120" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
+</svg>
+</svg>
