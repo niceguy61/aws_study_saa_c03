@@ -341,7 +341,7 @@ def lambda_handler(event, context):
             'statusCode': 500,
             'body': json.dumps(f'오류 발생: {str(e)}')
         }
-
+```
 ### 3. AWS Trusted Advisor + EBS 최적화 연계
 
 #### Trusted Advisor API를 통한 자동 최적화
