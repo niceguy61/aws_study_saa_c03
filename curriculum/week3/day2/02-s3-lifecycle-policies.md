@@ -11,91 +11,6 @@
 ### 1. 수명 주기 정책이란?
 > **비유**: 자동 정리 시스템 - 시간이 지나면 자동으로 물건을 정리하고 보관하는 시스템
 
-<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
-  <!-- 배경 -->
-  <rect width="900" height="400" fill="#f8f9fa"/>
-  
-  <!-- 제목 -->
-  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">S3 수명 주기 정책 자동 전환 흐름</text>
-  
-  <!-- 타임라인 -->
-  <line x1="50" y1="100" x2="850" y2="100" stroke="#34495e" stroke-width="3"/>
-  
-  <!-- 시간 마커 -->
-  <circle cx="50" cy="100" r="5" fill="#e74c3c"/>
-  <circle cx="200" cy="100" r="5" fill="#f39c12"/>
-  <circle cx="350" cy="100" r="5" fill="#3498db"/>
-  <circle cx="500" cy="100" r="5" fill="#9b59b6"/>
-  <circle cx="650" cy="100" r="5" fill="#e91e63"/>
-  <circle cx="800" cy="100" r="5" fill="#95a5a6"/>
-  
-  <!-- 시간 레이블 -->
-  <text x="50" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">0일</text>
-  <text x="200" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">30일</text>
-  <text x="350" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">90일</text>
-  <text x="500" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">180일</text>
-  <text x="650" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">365일</text>
-  <text x="800" y="85" text-anchor="middle" font-size="12" fill="#2c3e50">7년</text>
-  
-  <!-- 스토리지 클래스 박스 -->
-  <!-- Standard -->
-  <rect x="50" y="130" width="140" height="80" fill="#e8f5e8" stroke="#27ae60" stroke-width="2" rx="8"/>
-  <text x="120" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">Standard</text>
-  <text x="120" y="175" text-anchor="middle" font-size="11" fill="#27ae60">$0.023/GB</text>
-  <text x="120" y="190" text-anchor="middle" font-size="10" fill="#27ae60">빈번한 액세스</text>
-  <text x="120" y="205" text-anchor="middle" font-size="10" fill="#27ae60">밀리초 검색</text>
-  
-  <!-- Standard-IA -->
-  <rect x="200" y="230" width="140" height="80" fill="#fff3e0" stroke="#f39c12" stroke-width="2" rx="8"/>
-  <text x="270" y="255" text-anchor="middle" font-size="14" font-weight="bold" fill="#f39c12">Standard-IA</text>
-  <text x="270" y="275" text-anchor="middle" font-size="11" fill="#f39c12">$0.0125/GB</text>
-  <text x="270" y="290" text-anchor="middle" font-size="10" fill="#f39c12">가끔 액세스</text>
-  <text x="270" y="305" text-anchor="middle" font-size="10" fill="#f39c12">30일 최소 저장</text>
-  
-  <!-- Glacier IR -->
-  <rect x="350" y="130" width="140" height="80" fill="#e3f2fd" stroke="#3498db" stroke-width="2" rx="8"/>
-  <text x="420" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">Glacier IR</text>
-  <text x="420" y="175" text-anchor="middle" font-size="11" fill="#3498db">$0.004/GB</text>
-  <text x="420" y="190" text-anchor="middle" font-size="10" fill="#3498db">분기별 액세스</text>
-  <text x="420" y="205" text-anchor="middle" font-size="10" fill="#3498db">90일 최소 저장</text>
-  
-  <!-- Glacier Flexible -->
-  <rect x="500" y="230" width="140" height="80" fill="#f3e5f5" stroke="#9b59b6" stroke-width="2" rx="8"/>
-  <text x="570" y="255" text-anchor="middle" font-size="14" font-weight="bold" fill="#9b59b6">Glacier</text>
-  <text x="570" y="275" text-anchor="middle" font-size="11" fill="#9b59b6">$0.0036/GB</text>
-  <text x="570" y="290" text-anchor="middle" font-size="10" fill="#9b59b6">연 1-2회 액세스</text>
-  <text x="570" y="305" text-anchor="middle" font-size="10" fill="#9b59b6">1분-12시간 검색</text>
-  
-  <!-- Deep Archive -->
-  <rect x="650" y="130" width="140" height="80" fill="#fce4ec" stroke="#e91e63" stroke-width="2" rx="8"/>
-  <text x="720" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#e91e63">Deep Archive</text>
-  <text x="720" y="175" text-anchor="middle" font-size="11" fill="#e91e63">$0.00099/GB</text>
-  <text x="720" y="190" text-anchor="middle" font-size="10" fill="#e91e63">장기 아카이브</text>
-  <text x="720" y="205" text-anchor="middle" font-size="10" fill="#e91e63">12-48시간 검색</text>
-  
-  <!-- 삭제 -->
-  <rect x="800" y="230" width="80" height="60" fill="#ecf0f1" stroke="#95a5a6" stroke-width="2" rx="8"/>
-  <text x="840" y="255" text-anchor="middle" font-size="14" font-weight="bold" fill="#95a5a6">삭제</text>
-  <text x="840" y="275" text-anchor="middle" font-size="10" fill="#95a5a6">자동 만료</text>
-  
-  <!-- 화살표 -->
-  <defs>
-    <marker id="arrow" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
-      <polygon points="0 0, 12 4, 0 8" fill="#e74c3c"/>
-    </marker>
-  </defs>
-  
-  <path d="M 190 170 Q 195 200 200 255" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 340 270 Q 345 200 350 170" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 490 170 Q 495 200 500 255" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 640 270 Q 645 200 650 170" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 790 170 Q 795 200 800 255" stroke="#e74c3c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  
-  <!-- 비용 절감 표시 -->
-  <text x="450" y="360" text-anchor="middle" font-size="16" font-weight="bold" fill="#27ae60">자동 전환으로 최대 96% 비용 절감 달성</text>
-  <text x="450" y="380" text-anchor="middle" font-size="12" fill="#7f8c8d">($0.023/GB → $0.00099/GB)</text>
-</svg>
-
 #### 핵심 기능
 - **자동 전환**: 시간 경과에 따른 스토리지 클래스 자동 변경
 - **자동 삭제**: 지정된 기간 후 객체 자동 삭제
@@ -924,10 +839,13 @@ def generate_lifecycle_optimization_report():
 
 가장 비용 효율적인 수명 주기 정책은?
 
-- A. 30일 후 Standard-IA, 90일 후 Glacier Instant Retrieval, 730일 후 삭제
-- B. 30일 후 Standard-IA, 90일 후 Glacier Flexible Retrieval, 730일 후 삭제  
-- C. 즉시 Intelligent Tiering 적용, 730일 후 삭제
-- D. 30일 후 One Zone-IA, 90일 후 Deep Archive, 730일 후 삭제
+A. 30일 후 Standard-IA, 90일 후 Glacier Instant Retrieval, 730일 후 삭제
+
+B. 30일 후 Standard-IA, 90일 후 Glacier Flexible Retrieval, 730일 후 삭제  
+
+C. 즉시 Intelligent Tiering 적용, 730일 후 삭제
+
+D. 30일 후 One Zone-IA, 90일 후 Deep Archive, 730일 후 삭제
 
 ### 문제 2 (복수 응답형)
 **MediaStream**은 동영상 콘텐츠 플랫폼을 운영하며 S3 버전 관리를 사용합니다. 다음 요구사항을 만족하는 수명 주기 정책을 선택하세요. (2개 선택)
@@ -938,9 +856,13 @@ def generate_lifecycle_optimization_report():
 - **멀티파트 업로드**: 실패한 업로드가 많아 정리 필요
 
 A. 현재 버전은 30일 후 Standard-IA로 전환
+
 B. 이전 버전은 즉시 Standard-IA로 전환
+
 C. 이전 버전은 90일 후 Glacier Flexible Retrieval로 전환
+
 D. 불완전한 멀티파트 업로드는 7일 후 자동 삭제
+
 E. 모든 버전에 Intelligent Tiering 적용
 
 ### 문제 3 (선다형)
@@ -953,10 +875,13 @@ E. 모든 버전에 Intelligent Tiering 적용
 
 태그 기반 수명 주기 정책으로 가장 적절한 전략은?
 
-- A. 1년 후 Standard-IA, 3년 후 Glacier Flexible Retrieval
-- B. 1년 후 Glacier Instant Retrieval, 3년 후 Deep Archive
-- C. 6개월 후 Standard-IA, 1년 후 Deep Archive
-- D. 즉시 Intelligent Tiering 적용
+A. 1년 후 Standard-IA, 3년 후 Glacier Flexible Retrieval
+
+B. 1년 후 Glacier Instant Retrieval, 3년 후 Deep Archive
+
+C. 6개월 후 Standard-IA, 1년 후 Deep Archive
+
+D. 즉시 Intelligent Tiering 적용
 
 **정답 및 해설은 별도 파일에서 확인하세요: [quiz-answers-day2.md](quiz-answers-day2.md)**
 
