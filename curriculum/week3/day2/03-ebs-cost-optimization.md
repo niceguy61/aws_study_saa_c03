@@ -698,7 +698,6 @@ def setup_ebs_cost_anomaly_detection():
         print(f"이상 감지 설정 오류: {e}")
         return None
 ```
-```
 
 ## 🎯 SAA-C03 시험 대비 실전 문제
 
