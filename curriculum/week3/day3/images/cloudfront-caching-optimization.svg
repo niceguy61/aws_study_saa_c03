@@ -1,0 +1,113 @@
+<svg width="900" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cacheHitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="cacheMissGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EF5350;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="optimizedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#333">CloudFront 캐싱 최적화 전략</text>
+  
+  <!-- Before Optimization -->
+  <rect x="50" y="60" width="380" height="200" fill="#ffebee" stroke="#f44336" stroke-width="2" rx="10"/>
+  <text x="240" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#d32f2f">최적화 전 (캐시 히트율 60%)</text>
+  
+  <!-- Cache Hit (60%) -->
+  <rect x="70" y="100" width="180" height="30" fill="url(#cacheHitGrad)" rx="5"/>
+  <text x="160" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">캐시 히트 60%</text>
+  
+  <!-- Cache Miss (40%) -->
+  <rect x="250" y="100" width="120" height="30" fill="url(#cacheMissGrad)" rx="5"/>
+  <text x="310" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">캐시 미스 40%</text>
+  
+  <!-- Cost breakdown before -->
+  <text x="70" y="155" font-family="Arial, sans-serif" font-size="12" fill="#333">• 오리진 요청: 40% (높은 비용)</text>
+  <text x="70" y="175" font-family="Arial, sans-serif" font-size="12" fill="#333">• 오리진 서버 부하: 높음</text>
+  <text x="70" y="195" font-family="Arial, sans-serif" font-size="12" fill="#333">• 응답 시간: 평균 800ms</text>
+  <text x="70" y="215" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#d32f2f">월 비용: $18,000</text>
+  <text x="70" y="235" font-family="Arial, sans-serif" font-size="12" fill="#333">• CloudFront: $7,200</text>
+  <text x="70" y="250" font-family="Arial, sans-serif" font-size="12" fill="#333">• 오리진 전송: $10,800</text>
+  
+  <!-- After Optimization -->
+  <rect x="470" y="60" width="380" height="200" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="10"/>
+  <text x="660" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2e7d32">최적화 후 (캐시 히트율 92%)</text>
+  
+  <!-- Cache Hit (92%) -->
+  <rect x="490" y="100" width="276" height="30" fill="url(#cacheHitGrad)" rx="5"/>
+  <text x="628" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">캐시 히트 92%</text>
+  
+  <!-- Cache Miss (8%) -->
+  <rect x="766" y="100" width="24" height="30" fill="url(#cacheMissGrad)" rx="5"/>
+  <text x="778" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">8%</text>
+  
+  <!-- Cost breakdown after -->
+  <text x="490" y="155" font-family="Arial, sans-serif" font-size="12" fill="#333">• 오리진 요청: 8% (낮은 비용)</text>
+  <text x="490" y="175" font-family="Arial, sans-serif" font-size="12" fill="#333">• 오리진 서버 부하: 낮음</text>
+  <text x="490" y="195" font-family="Arial, sans-serif" font-size="12" fill="#333">• 응답 시간: 평균 150ms</text>
+  <text x="490" y="215" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2e7d32">월 비용: $7,200</text>
+  <text x="490" y="235" font-family="Arial, sans-serif" font-size="12" fill="#333">• CloudFront: $5,040</text>
+  <text x="490" y="250" font-family="Arial, sans-serif" font-size="12" fill="#333">• 오리진 전송: $2,160</text>
+  
+  <!-- Optimization Strategies -->
+  <rect x="50" y="290" width="800" height="280" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="450" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">캐시 최적화 전략</text>
+  
+  <!-- Strategy 1: TTL Optimization -->
+  <rect x="80" y="340" width="170" height="100" fill="url(#optimizedGrad)" rx="5"/>
+  <text x="165" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">TTL 최적화</text>
+  <text x="90" y="385" font-family="Arial, sans-serif" font-size="11" fill="white">• 정적 자산: 1년</text>
+  <text x="90" y="400" font-family="Arial, sans-serif" font-size="11" fill="white">• 이미지: 30일</text>
+  <text x="90" y="415" font-family="Arial, sans-serif" font-size="11" fill="white">• API 응답: 5분</text>
+  <text x="90" y="430" font-family="Arial, sans-serif" font-size="11" fill="white">• 동적 콘텐츠: 1분</text>
+  
+  <!-- Strategy 2: Cache Key Optimization -->
+  <rect x="270" y="340" width="170" height="100" fill="url(#optimizedGrad)" rx="5"/>
+  <text x="355" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">캐시 키 최적화</text>
+  <text x="280" y="385" font-family="Arial, sans-serif" font-size="11" fill="white">• 불필요한 헤더 제거</text>
+  <text x="280" y="400" font-family="Arial, sans-serif" font-size="11" fill="white">• 쿼리 스트링 정규화</text>
+  <text x="280" y="415" font-family="Arial, sans-serif" font-size="11" fill="white">• 쿠키 필터링</text>
+  <text x="280" y="430" font-family="Arial, sans-serif" font-size="11" fill="white">• 대소문자 정규화</text>
+  
+  <!-- Strategy 3: Origin Shield -->
+  <rect x="460" y="340" width="170" height="100" fill="url(#optimizedGrad)" rx="5"/>
+  <text x="545" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">오리진 실드</text>
+  <text x="470" y="385" font-family="Arial, sans-serif" font-size="11" fill="white">• 중앙 집중식 캐싱</text>
+  <text x="470" y="400" font-family="Arial, sans-serif" font-size="11" fill="white">• 오리진 요청 감소</text>
+  <text x="470" y="415" font-family="Arial, sans-serif" font-size="11" fill="white">• 캐시 효율성 향상</text>
+  <text x="470" y="430" font-family="Arial, sans-serif" font-size="11" fill="white">• 15% 추가 절감</text>
+  
+  <!-- Strategy 4: Compression -->
+  <rect x="650" y="340" width="170" height="100" fill="url(#optimizedGrad)" rx="5"/>
+  <text x="735" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">압축 최적화</text>
+  <text x="660" y="385" font-family="Arial, sans-serif" font-size="11" fill="white">• Gzip 압축 활성화</text>
+  <text x="660" y="400" font-family="Arial, sans-serif" font-size="11" fill="white">• Brotli 압축 지원</text>
+  <text x="660" y="415" font-family="Arial, sans-serif" font-size="11" fill="white">• 이미지 최적화</text>
+  <text x="660" y="430" font-family="Arial, sans-serif" font-size="11" fill="white">• 40% 크기 감소</text>
+  
+  <!-- Performance Metrics -->
+  <rect x="80" y="460" width="740" height="90" fill="#e3f2fd" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="450" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1976D2">최적화 성과 지표</text>
+  
+  <text x="100" y="510" font-family="Arial, sans-serif" font-size="13" fill="#333">• 캐시 히트율: 60% → 92% (32%p 향상)</text>
+  <text x="100" y="525" font-family="Arial, sans-serif" font-size="13" fill="#333">• 응답 시간: 800ms → 150ms (81% 개선)</text>
+  <text x="100" y="540" font-family="Arial, sans-serif" font-size="13" fill="#333">• 월 비용: $18,000 → $7,200 (60% 절감)</text>
+  
+  <text x="450" y="510" font-family="Arial, sans-serif" font-size="13" fill="#333">• 오리진 서버 부하: 90% 감소</text>
+  <text x="450" y="525" font-family="Arial, sans-serif" font-size="13" fill="#333">• 대역폭 사용량: 40% 감소</text>
+  <text x="450" y="540" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1976D2">• 연간 절감액: $129,600</text>
+  
+  <!-- Key Takeaways -->
+  <rect x="50" y="590" width="800" height="80" fill="#fff3cd" stroke="#ffeaa7" stroke-width="1" rx="5"/>
+  <text x="450" y="615" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#856404">🎯 SAA-C03 시험 포인트</text>
+  <text x="70" y="640" font-family="Arial, sans-serif" font-size="13" fill="#856404">• TTL 설정이 캐시 효율성의 핵심 (정적 자산: 긴 TTL, 동적 콘텐츠: 짧은 TTL)</text>
+  <text x="70" y="655" font-family="Arial, sans-serif" font-size="13" fill="#856404">• 오리진 실드는 추가 비용이 있지만 대용량 트래픽에서 전체 비용 절감 효과</text>
+</svg>

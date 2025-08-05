@@ -1,0 +1,94 @@
+<svg width="800" height="500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="beforeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EF5350;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="afterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">VPC 엔드포인트 비용 절감 효과</text>
+  
+  <!-- Before Section -->
+  <rect x="50" y="60" width="300" height="350" fill="#ffebee" stroke="#f44336" stroke-width="2" rx="10"/>
+  <text x="200" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#d32f2f">VPC 엔드포인트 사용 전</text>
+  
+  <!-- EC2 -->
+  <rect x="80" y="110" width="80" height="40" fill="#2196F3" rx="5"/>
+  <text x="120" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">EC2</text>
+  
+  <!-- Arrow to NAT Gateway -->
+  <path d="M 160 130 L 190 130" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- NAT Gateway -->
+  <rect x="200" y="110" width="80" height="40" fill="#FF9800" rx="5"/>
+  <text x="240" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">NAT</text>
+  <text x="240" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">Gateway</text>
+  
+  <!-- Arrow to Internet -->
+  <path d="M 240 150 L 240 180" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Internet -->
+  <ellipse cx="240" cy="200" rx="40" ry="20" fill="#9E9E9E"/>
+  <text x="240" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">Internet</text>
+  
+  <!-- Arrow to S3 -->
+  <path d="M 240 220 L 240 250" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- S3 -->
+  <rect x="200" y="260" width="80" height="40" fill="#4CAF50" rx="5"/>
+  <text x="240" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">S3</text>
+  
+  <!-- Cost breakdown before -->
+  <rect x="70" y="320" width="260" height="80" fill="#fff3e0" stroke="#ff9800" stroke-width="1" rx="5"/>
+  <text x="200" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e65100">월 비용 (10TB 전송 기준)</text>
+  <text x="80" y="360" font-family="Arial, sans-serif" font-size="12" fill="#333">• NAT Gateway 데이터 처리: $450</text>
+  <text x="80" y="375" font-family="Arial, sans-serif" font-size="12" fill="#333">• 인터넷 아웃바운드: $900</text>
+  <text x="80" y="390" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#d32f2f">총 비용: $1,350/월</text>
+  
+  <!-- After Section -->
+  <rect x="450" y="60" width="300" height="350" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="10"/>
+  <text x="600" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2e7d32">VPC 엔드포인트 사용 후</text>
+  
+  <!-- EC2 -->
+  <rect x="480" y="110" width="80" height="40" fill="#2196F3" rx="5"/>
+  <text x="520" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">EC2</text>
+  
+  <!-- Direct arrow to VPC Endpoint -->
+  <path d="M 520 150 L 520 200" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <text x="530" y="175" font-family="Arial, sans-serif" font-size="10" fill="#2e7d32">직접 연결</text>
+  
+  <!-- VPC Endpoint -->
+  <rect x="480" y="210" width="80" height="40" fill="#9C27B0" rx="5"/>
+  <text x="520" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">VPC</text>
+  <text x="520" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">Endpoint</text>
+  
+  <!-- Arrow to S3 -->
+  <path d="M 560 230 L 590 230" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <!-- S3 -->
+  <rect x="600" y="210" width="80" height="40" fill="#4CAF50" rx="5"/>
+  <text x="640" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">S3</text>
+  
+  <!-- Cost breakdown after -->
+  <rect x="470" y="320" width="260" height="80" fill="#e8f5e8" stroke="#4caf50" stroke-width="1" rx="5"/>
+  <text x="600" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2e7d32">월 비용 (10TB 전송 기준)</text>
+  <text x="480" y="360" font-family="Arial, sans-serif" font-size="12" fill="#333">• VPC 엔드포인트: 무료 (S3 Gateway)</text>
+  <text x="480" y="375" font-family="Arial, sans-serif" font-size="12" fill="#333">• 데이터 전송: 무료</text>
+  <text x="480" y="390" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2e7d32">총 비용: $0/월</text>
+  
+  <!-- Savings highlight -->
+  <rect x="250" y="440" width="300" height="40" fill="#4CAF50" rx="20"/>
+  <text x="400" y="465" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">💰 월 $1,350 절감 (100% 비용 절감)</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

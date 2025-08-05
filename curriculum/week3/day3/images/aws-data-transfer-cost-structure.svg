@@ -1,0 +1,95 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="1000" height="600" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#2c3e50">AWS 데이터 전송 비용 구조</text>
+  
+  <!-- 인바운드 전송 (무료) -->
+  <rect x="50" y="70" width="200" height="150" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="150" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="white">인바운드 전송</text>
+  <text x="150" y="120" text-anchor="middle" font-size="14" fill="white">인터넷 → AWS</text>
+  <text x="150" y="140" text-anchor="middle" font-size="18" font-weight="bold" fill="white">무료</text>
+  <text x="150" y="165" text-anchor="middle" font-size="12" fill="white">모든 데이터 전송</text>
+  <text x="150" y="185" text-anchor="middle" font-size="12" fill="white">AWS 서비스 간 전송</text>
+  <text x="150" y="205" text-anchor="middle" font-size="12" fill="white">업로드 비용 없음</text>
+  
+  <!-- 아웃바운드 전송 (유료) -->
+  <rect x="300" y="70" width="200" height="150" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
+  <text x="400" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="white">아웃바운드 전송</text>
+  <text x="400" y="120" text-anchor="middle" font-size="14" fill="white">AWS → 인터넷</text>
+  <text x="400" y="140" text-anchor="middle" font-size="12" fill="white">첫 1GB/월: 무료</text>
+  <text x="400" y="160" text-anchor="middle" font-size="12" fill="white">다음 9.999TB: $0.09/GB</text>
+  <text x="400" y="180" text-anchor="middle" font-size="12" fill="white">다음 40TB: $0.085/GB</text>
+  <text x="400" y="200" text-anchor="middle" font-size="12" fill="white">150TB 초과: $0.05/GB</text>
+  
+  <!-- 리전 간 전송 -->
+  <rect x="550" y="70" width="200" height="150" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="650" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="white">리전 간 전송</text>
+  <text x="650" y="120" text-anchor="middle" font-size="14" fill="white">리전 A → 리전 B</text>
+  <text x="650" y="140" text-anchor="middle" font-size="12" fill="white">일반: $0.02/GB</text>
+  <text x="650" y="160" text-anchor="middle" font-size="12" fill="white">아시아-태평양: $0.09/GB</text>
+  <text x="650" y="180" text-anchor="middle" font-size="12" fill="white">같은 리전 내: 무료</text>
+  <text x="650" y="200" text-anchor="middle" font-size="12" fill="white">CloudFront 활용 권장</text>
+  
+  <!-- AZ 간 전송 -->
+  <rect x="800" y="70" width="150" height="150" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="10"/>
+  <text x="875" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="white">AZ 간 전송</text>
+  <text x="875" y="120" text-anchor="middle" font-size="14" fill="white">AZ-A ↔ AZ-B</text>
+  <text x="875" y="140" text-anchor="middle" font-size="12" fill="white">$0.01/GB</text>
+  <text x="875" y="160" text-anchor="middle" font-size="12" fill="white">(양방향)</text>
+  <text x="875" y="180" text-anchor="middle" font-size="12" fill="white">같은 AZ: 무료</text>
+  <text x="875" y="200" text-anchor="middle" font-size="12" fill="white">배치 최적화 중요</text>
+  
+  <!-- 비용 비교 차트 -->
+  <text x="500" y="280" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">월 100TB 전송 시 비용 비교</text>
+  
+  <!-- 차트 배경 -->
+  <rect x="100" y="300" width="800" height="250" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="10"/>
+  
+  <!-- 막대 그래프 -->
+  <!-- 인터넷 아웃바운드 -->
+  <rect x="150" y="320" width="60" height="200" fill="#e74c3c"/>
+  <text x="180" y="540" text-anchor="middle" font-size="12" fill="#2c3e50">인터넷</text>
+  <text x="180" y="555" text-anchor="middle" font-size="12" fill="#2c3e50">아웃바운드</text>
+  <text x="180" y="310" text-anchor="middle" font-size="14" font-weight="bold" fill="#e74c3c">$8,500</text>
+  
+  <!-- 리전 간 전송 -->
+  <rect x="250" y="420" width="60" height="100" fill="#f39c12"/>
+  <text x="280" y="540" text-anchor="middle" font-size="12" fill="#2c3e50">리전 간</text>
+  <text x="280" y="555" text-anchor="middle" font-size="12" fill="#2c3e50">전송</text>
+  <text x="280" y="410" text-anchor="middle" font-size="14" font-weight="bold" fill="#f39c12">$2,000</text>
+  
+  <!-- AZ 간 전송 -->
+  <rect x="350" y="470" width="60" height="50" fill="#9b59b6"/>
+  <text x="380" y="540" text-anchor="middle" font-size="12" fill="#2c3e50">AZ 간</text>
+  <text x="380" y="555" text-anchor="middle" font-size="12" fill="#2c3e50">전송</text>
+  <text x="380" y="460" text-anchor="middle" font-size="14" font-weight="bold" fill="#9b59b6">$1,000</text>
+  
+  <!-- CloudFront 사용 시 -->
+  <rect x="450" y="450" width="60" height="70" fill="#3498db"/>
+  <text x="480" y="540" text-anchor="middle" font-size="12" fill="#2c3e50">CloudFront</text>
+  <text x="480" y="555" text-anchor="middle" font-size="12" fill="#2c3e50">사용</text>
+  <text x="480" y="440" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498db">$1,400</text>
+  
+  <!-- VPC 엔드포인트 사용 시 -->
+  <rect x="550" y="500" width="60" height="20" fill="#27ae60"/>
+  <text x="580" y="540" text-anchor="middle" font-size="12" fill="#2c3e50">VPC</text>
+  <text x="580" y="555" text-anchor="middle" font-size="12" fill="#2c3e50">엔드포인트</text>
+  <text x="580" y="490" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">$40</text>
+  
+  <!-- 최적화 전략 -->
+  <text x="750" y="340" font-size="14" font-weight="bold" fill="#2c3e50">비용 최적화 전략:</text>
+  <text x="750" y="365" font-size="12" fill="#34495e">1. CloudFront CDN 활용</text>
+  <text x="750" y="385" font-size="12" fill="#34495e">2. VPC 엔드포인트 사용</text>
+  <text x="750" y="405" font-size="12" fill="#34495e">3. 같은 AZ 내 배치</text>
+  <text x="750" y="425" font-size="12" fill="#34495e">4. 데이터 압축</text>
+  <text x="750" y="445" font-size="12" fill="#34495e">5. 캐싱 전략</text>
+  <text x="750" y="465" font-size="12" fill="#34495e">6. 리전 최적화</text>
+  
+  <!-- 절약 효과 -->
+  <rect x="650" y="480" width="200" height="60" fill="#2ecc71" stroke="#27ae60" stroke-width="2" rx="5"/>
+  <text x="750" y="500" text-anchor="middle" font-size="14" font-weight="bold" fill="white">최대 95% 비용 절감</text>
+  <text x="750" y="520" text-anchor="middle" font-size="12" fill="white">$8,500 → $40 (VPC 엔드포인트)</text>
+  <text x="750" y="535" text-anchor="middle" font-size="12" fill="white">적절한 아키텍처 설계 시</text>
+</svg>

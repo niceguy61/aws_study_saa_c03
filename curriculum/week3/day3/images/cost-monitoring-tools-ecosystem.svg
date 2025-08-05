@@ -1,0 +1,151 @@
+<svg width="900" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="explorerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="budgetsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="billingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB74D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="anomalyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#9C27B0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#BA68C8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#333">AWS 비용 모니터링 도구 생태계</text>
+  
+  <!-- Cost Explorer -->
+  <rect x="50" y="60" width="200" height="150" fill="url(#explorerGrad)" rx="10"/>
+  <text x="150" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">Cost Explorer</text>
+  <text x="70" y="110" font-family="Arial, sans-serif" font-size="12" fill="white">• 과거 비용 분석</text>
+  <text x="70" y="125" font-family="Arial, sans-serif" font-size="12" fill="white">• 트렌드 및 패턴 파악</text>
+  <text x="70" y="140" font-family="Arial, sans-serif" font-size="12" fill="white">• 서비스별 비용 분석</text>
+  <text x="70" y="155" font-family="Arial, sans-serif" font-size="12" fill="white">• 예측 기능</text>
+  <text x="70" y="170" font-family="Arial, sans-serif" font-size="12" fill="white">• 권장 사항 제공</text>
+  <text x="70" y="190" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">🏦 은행 거래 내역서</text>
+  
+  <!-- AWS Budgets -->
+  <rect x="270" y="60" width="200" height="150" fill="url(#budgetsGrad)" rx="10"/>
+  <text x="370" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">AWS Budgets</text>
+  <text x="290" y="110" font-family="Arial, sans-serif" font-size="12" fill="white">• 예산 설정 및 추적</text>
+  <text x="290" y="125" font-family="Arial, sans-serif" font-size="12" fill="white">• 임계값 알림</text>
+  <text x="290" y="140" font-family="Arial, sans-serif" font-size="12" fill="white">• 자동 액션 실행</text>
+  <text x="290" y="155" font-family="Arial, sans-serif" font-size="12" fill="white">• 예측 기반 알림</text>
+  <text x="290" y="170" font-family="Arial, sans-serif" font-size="12" fill="white">• 태그 기반 예산</text>
+  <text x="290" y="190" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">💰 가계부 예산 관리</text>
+  
+  <!-- CloudWatch Billing -->
+  <rect x="490" y="60" width="200" height="150" fill="url(#billingGrad)" rx="10"/>
+  <text x="590" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">CloudWatch Billing</text>
+  <text x="510" y="110" font-family="Arial, sans-serif" font-size="12" fill="white">• 실시간 비용 메트릭</text>
+  <text x="510" y="125" font-family="Arial, sans-serif" font-size="12" fill="white">• 즉시 알람 설정</text>
+  <text x="510" y="140" font-family="Arial, sans-serif" font-size="12" fill="white">• 대시보드 시각화</text>
+  <text x="510" y="155" font-family="Arial, sans-serif" font-size="12" fill="white">• 서비스별 메트릭</text>
+  <text x="510" y="170" font-family="Arial, sans-serif" font-size="12" fill="white">• API 통합 가능</text>
+  <text x="510" y="190" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">📊 실시간 잔고 확인</text>
+  
+  <!-- Cost Anomaly Detection -->
+  <rect x="710" y="60" width="140" height="150" fill="url(#anomalyGrad)" rx="10"/>
+  <text x="780" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Cost Anomaly</text>
+  <text x="780" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">Detection</text>
+  <text x="720" y="125" font-family="Arial, sans-serif" font-size="11" fill="white">• AI 기반 이상 감지</text>
+  <text x="720" y="140" font-family="Arial, sans-serif" font-size="11" fill="white">• 자동 알림</text>
+  <text x="720" y="155" font-family="Arial, sans-serif" font-size="11" fill="white">• 근본 원인 분석</text>
+  <text x="720" y="170" font-family="Arial, sans-serif" font-size="11" fill="white">• 임계값 자동 조정</text>
+  <text x="720" y="190" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">🤖 AI 금융 어드바이저</text>
+  
+  <!-- Integration Flow -->
+  <rect x="50" y="240" width="800" height="200" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="450" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">통합 비용 모니터링 워크플로우</text>
+  
+  <!-- Step 1 -->
+  <rect x="80" y="280" width="150" height="80" fill="#e3f2fd" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="155" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1976D2">1. 실시간 모니터링</text>
+  <text x="90" y="325" font-family="Arial, sans-serif" font-size="11" fill="#333">• CloudWatch 메트릭</text>
+  <text x="90" y="340" font-family="Arial, sans-serif" font-size="11" fill="#333">• 즉시 알람 설정</text>
+  <text x="90" y="355" font-family="Arial, sans-serif" font-size="11" fill="#333">• 대시보드 모니터링</text>
+  
+  <!-- Arrow 1 -->
+  <path d="M 230 320 L 260 320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 2 -->
+  <rect x="270" y="280" width="150" height="80" fill="#e8f5e8" stroke="#4caf50" stroke-width="1" rx="5"/>
+  <text x="345" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2e7d32">2. 예산 관리</text>
+  <text x="280" y="325" font-family="Arial, sans-serif" font-size="11" fill="#333">• 월별 예산 설정</text>
+  <text x="280" y="340" font-family="Arial, sans-serif" font-size="11" fill="#333">• 임계값 알림</text>
+  <text x="280" y="355" font-family="Arial, sans-serif" font-size="11" fill="#333">• 자동 액션</text>
+  
+  <!-- Arrow 2 -->
+  <path d="M 420 320 L 450 320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 3 -->
+  <rect x="460" y="280" width="150" height="80" fill="#fff3e0" stroke="#ff9800" stroke-width="1" rx="5"/>
+  <text x="535" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f57c00">3. 이상 감지</text>
+  <text x="470" y="325" font-family="Arial, sans-serif" font-size="11" fill="#333">• AI 기반 분석</text>
+  <text x="470" y="340" font-family="Arial, sans-serif" font-size="11" fill="#333">• 패턴 학습</text>
+  <text x="470" y="355" font-family="Arial, sans-serif" font-size="11" fill="#333">• 자동 알림</text>
+  
+  <!-- Arrow 3 -->
+  <path d="M 610 320 L 640 320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 4 -->
+  <rect x="650" y="280" width="150" height="80" fill="#f3e5f5" stroke="#9c27b0" stroke-width="1" rx="5"/>
+  <text x="725" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#7b1fa2">4. 분석 및 최적화</text>
+  <text x="660" y="325" font-family="Arial, sans-serif" font-size="11" fill="#333">• Cost Explorer 분석</text>
+  <text x="660" y="340" font-family="Arial, sans-serif" font-size="11" fill="#333">• 권장 사항 적용</text>
+  <text x="660" y="355" font-family="Arial, sans-serif" font-size="11" fill="#333">• 지속적 개선</text>
+  
+  <!-- Best Practices -->
+  <rect x="50" y="460" width="800" height="200" fill="#e3f2fd" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="450" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1976D2">비용 모니터링 모범 사례</text>
+  
+  <!-- Practice 1 -->
+  <rect x="80" y="500" width="180" height="120" fill="white" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="170" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1976D2">태그 기반 추적</text>
+  <text x="90" y="545" font-family="Arial, sans-serif" font-size="11" fill="#333">• 프로젝트별 태그</text>
+  <text x="90" y="560" font-family="Arial, sans-serif" font-size="11" fill="#333">• 환경별 태그</text>
+  <text x="90" y="575" font-family="Arial, sans-serif" font-size="11" fill="#333">• 팀별 태그</text>
+  <text x="90" y="590" font-family="Arial, sans-serif" font-size="11" fill="#333">• 자동 태깅 정책</text>
+  <text x="90" y="605" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1976D2">💡 비용 할당 정확도 95%</text>
+  
+  <!-- Practice 2 -->
+  <rect x="280" y="500" width="180" height="120" fill="white" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="370" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1976D2">다층 알림 체계</text>
+  <text x="290" y="545" font-family="Arial, sans-serif" font-size="11" fill="#333">• 50% 도달: 정보 알림</text>
+  <text x="290" y="560" font-family="Arial, sans-serif" font-size="11" fill="#333">• 80% 도달: 경고 알림</text>
+  <text x="290" y="575" font-family="Arial, sans-serif" font-size="11" fill="#333">• 100% 도달: 긴급 알림</text>
+  <text x="290" y="590" font-family="Arial, sans-serif" font-size="11" fill="#333">• 120% 도달: 자동 액션</text>
+  <text x="290" y="605" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1976D2">💡 예산 초과 방지 98%</text>
+  
+  <!-- Practice 3 -->
+  <rect x="480" y="500" width="180" height="120" fill="white" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="570" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1976D2">정기 리뷰 프로세스</text>
+  <text x="490" y="545" font-family="Arial, sans-serif" font-size="11" fill="#333">• 주간 비용 리뷰</text>
+  <text x="490" y="560" font-family="Arial, sans-serif" font-size="11" fill="#333">• 월간 최적화 회의</text>
+  <text x="490" y="575" font-family="Arial, sans-serif" font-size="11" fill="#333">• 분기별 전략 수립</text>
+  <text x="490" y="590" font-family="Arial, sans-serif" font-size="11" fill="#333">• 연간 예산 계획</text>
+  <text x="490" y="605" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1976D2">💡 지속적 비용 절감</text>
+  
+  <!-- Practice 4 -->
+  <rect x="680" y="500" width="140" height="120" fill="white" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="750" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1976D2">자동화</text>
+  <text x="690" y="545" font-family="Arial, sans-serif" font-size="11" fill="#333">• 자동 리포트</text>
+  <text x="690" y="560" font-family="Arial, sans-serif" font-size="11" fill="#333">• 자동 알림</text>
+  <text x="690" y="575" font-family="Arial, sans-serif" font-size="11" fill="#333">• 자동 액션</text>
+  <text x="690" y="590" font-family="Arial, sans-serif" font-size="11" fill="#333">• 자동 최적화</text>
+  <text x="690" y="605" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1976D2">💡 운영 효율성</text>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,107 @@
+<svg width="900" height="650" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="albGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="nlbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="clbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB74D;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#333">AWS 로드 밸런서 비용 비교 및 최적화</text>
+  
+  <!-- ALB Section -->
+  <rect x="50" y="60" width="250" height="180" fill="url(#albGrad)" rx="10"/>
+  <text x="175" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">Application Load Balancer</text>
+  <text x="70" y="110" font-family="Arial, sans-serif" font-size="12" fill="white">• HTTP/HTTPS 트래픽 전용</text>
+  <text x="70" y="130" font-family="Arial, sans-serif" font-size="12" fill="white">• 고급 라우팅 기능</text>
+  <text x="70" y="150" font-family="Arial, sans-serif" font-size="12" fill="white">• SSL 종료 지원</text>
+  <text x="70" y="170" font-family="Arial, sans-serif" font-size="12" fill="white">• 마이크로서비스 최적화</text>
+  <text x="70" y="190" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">💰 기본: $16.20/월</text>
+  <text x="70" y="205" font-family="Arial, sans-serif" font-size="11" fill="white">+ LCU: $0.008/시간</text>
+  <text x="70" y="220" font-family="Arial, sans-serif" font-size="11" fill="white">중간 트래픽에 최적</text>
+  
+  <!-- NLB Section -->
+  <rect x="325" y="60" width="250" height="180" fill="url(#nlbGrad)" rx="10"/>
+  <text x="450" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">Network Load Balancer</text>
+  <text x="345" y="110" font-family="Arial, sans-serif" font-size="12" fill="white">• TCP/UDP 트래픽</text>
+  <text x="345" y="130" font-family="Arial, sans-serif" font-size="12" fill="white">• 초고성능 (수백만 RPS)</text>
+  <text x="345" y="150" font-family="Arial, sans-serif" font-size="12" fill="white">• 정적 IP 지원</text>
+  <text x="345" y="170" font-family="Arial, sans-serif" font-size="12" fill="white">• 극저지연 (마이크로초)</text>
+  <text x="345" y="190" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">💰 기본: $16.20/월</text>
+  <text x="345" y="205" font-family="Arial, sans-serif" font-size="11" fill="white">+ NLCU: $0.006/시간</text>
+  <text x="345" y="220" font-family="Arial, sans-serif" font-size="11" fill="white">대용량 트래픽 최적</text>
+  
+  <!-- CLB Section -->
+  <rect x="600" y="60" width="250" height="180" fill="url(#clbGrad)" rx="10"/>
+  <text x="725" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">Classic Load Balancer</text>
+  <text x="620" y="110" font-family="Arial, sans-serif" font-size="12" fill="white">• 레거시 지원</text>
+  <text x="620" y="130" font-family="Arial, sans-serif" font-size="12" fill="white">• 기본적인 로드 밸런싱</text>
+  <text x="620" y="150" font-family="Arial, sans-serif" font-size="12" fill="white">• 제한된 기능</text>
+  <text x="620" y="170" font-family="Arial, sans-serif" font-size="12" fill="white">• 신규 사용 비권장</text>
+  <text x="620" y="190" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">💰 기본: $18.00/월</text>
+  <text x="620" y="205" font-family="Arial, sans-serif" font-size="11" fill="white">+ 데이터 처리 비용</text>
+  <text x="620" y="220" font-family="Arial, sans-serif" font-size="11" fill="white">가장 비싼 옵션</text>
+  
+  <!-- Cost Comparison Chart -->
+  <rect x="50" y="270" width="800" height="220" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="450" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">월 비용 비교 (트래픽 규모별)</text>
+  
+  <!-- Low Traffic -->
+  <text x="80" y="330" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">소규모 트래픽 (1 LCU/NLCU)</text>
+  <rect x="100" y="340" width="60" height="25" fill="#2196F3" rx="3"/>
+  <text x="130" y="357" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">ALB</text>
+  <text x="170" y="357" font-family="Arial, sans-serif" font-size="12" fill="#333">$22/월</text>
+  
+  <rect x="100" y="370" width="55" height="25" fill="#4CAF50" rx="3"/>
+  <text x="127" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">NLB</text>
+  <text x="165" y="387" font-family="Arial, sans-serif" font-size="12" fill="#333">$20/월</text>
+  
+  <rect x="100" y="400" width="70" height="25" fill="#FF9800" rx="3"/>
+  <text x="135" y="417" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">CLB</text>
+  <text x="180" y="417" font-family="Arial, sans-serif" font-size="12" fill="#333">$25/월</text>
+  
+  <!-- Medium Traffic -->
+  <text x="320" y="330" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">중간 트래픽 (10 LCU/NLCU)</text>
+  <rect x="340" y="340" width="80" height="25" fill="#2196F3" rx="3"/>
+  <text x="380" y="357" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">ALB</text>
+  <text x="430" y="357" font-family="Arial, sans-serif" font-size="12" fill="#333">$74/월</text>
+  
+  <rect x="340" y="370" width="70" height="25" fill="#4CAF50" rx="3"/>
+  <text x="375" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">NLB</text>
+  <text x="420" y="387" font-family="Arial, sans-serif" font-size="12" fill="#333">$59/월</text>
+  
+  <rect x="340" y="400" width="90" height="25" fill="#FF9800" rx="3"/>
+  <text x="385" y="417" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">CLB</text>
+  <text x="440" y="417" font-family="Arial, sans-serif" font-size="12" fill="#333">$85/월</text>
+  
+  <!-- High Traffic -->
+  <text x="580" y="330" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">대용량 트래픽 (100 LCU/NLCU)</text>
+  <rect x="600" y="340" width="100" height="25" fill="#2196F3" rx="3"/>
+  <text x="650" y="357" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">ALB</text>
+  <text x="710" y="357" font-family="Arial, sans-serif" font-size="12" fill="#333">$592/월</text>
+  
+  <rect x="600" y="370" width="85" height="25" fill="#4CAF50" rx="3"/>
+  <text x="642" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">NLB</text>
+  <text x="695" y="387" font-family="Arial, sans-serif" font-size="12" fill="#333">$449/월</text>
+  
+  <rect x="600" y="400" width="120" height="25" fill="#FF9800" rx="3"/>
+  <text x="660" y="417" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">CLB</text>
+  <text x="730" y="417" font-family="Arial, sans-serif" font-size="12" fill="#333">$650/월</text>
+  
+  <!-- Optimization Strategies -->
+  <rect x="50" y="510" width="800" height="120" fill="#e3f2fd" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="450" y="535" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1976D2">로드 밸런서 최적화 전략</text>
+  
+  <text x="70" y="560" font-family="Arial, sans-serif" font-size="13" fill="#333">• 트래픽 패턴 분석: 소규모는 NLB, 중대규모는 ALB 고려</text>
+  <text x="70" y="580" font-family="Arial, sans-serif" font-size="13" fill="#333">• 로드 밸런서 통합: 여러 서비스를 하나의 ALB로 통합하여 고정 비용 절감</text>
+  <text x="70" y="600" font-family="Arial, sans-serif" font-size="13" fill="#333">• 타겟 그룹 최적화: 불필요한 헬스 체크 및 규칙 평가 최소화</text>
+  <text x="70" y="620" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1976D2">💡 핵심: CLB는 레거시 지원용으로만 사용, 신규 구축 시 ALB/NLB 선택</text>
+</svg>

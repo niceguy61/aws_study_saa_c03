@@ -1,0 +1,86 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="inboundGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="outboundGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EF5350;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="regionalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB74D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="azGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">AWS 데이터 전송 비용 구조</text>
+  
+  <!-- Main container -->
+  <rect x="50" y="60" width="700" height="500" fill="none" stroke="#ddd" stroke-width="2" rx="10"/>
+  
+  <!-- Inbound Transfer -->
+  <rect x="80" y="90" width="150" height="100" fill="url(#inboundGrad)" rx="5"/>
+  <text x="155" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">인바운드 전송</text>
+  <text x="155" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">인터넷 → AWS</text>
+  <text x="155" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">무료</text>
+  <text x="155" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">$0.00/GB</text>
+  
+  <!-- Outbound Transfer -->
+  <rect x="280" y="90" width="150" height="100" fill="url(#outboundGrad)" rx="5"/>
+  <text x="355" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">아웃바운드 전송</text>
+  <text x="355" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">AWS → 인터넷</text>
+  <text x="355" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">계층별 요금</text>
+  <text x="355" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">$0.09/GB~</text>
+  
+  <!-- Regional Transfer -->
+  <rect x="480" y="90" width="150" height="100" fill="url(#regionalGrad)" rx="5"/>
+  <text x="555" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">리전 간 전송</text>
+  <text x="555" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">리전 A → 리전 B</text>
+  <text x="555" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">거리별 요금</text>
+  <text x="555" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">$0.02~0.09/GB</text>
+  
+  <!-- AZ Transfer -->
+  <rect x="180" y="230" width="150" height="100" fill="url(#azGrad)" rx="5"/>
+  <text x="255" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">AZ 간 전송</text>
+  <text x="255" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">AZ-A → AZ-B</text>
+  <text x="255" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">같은 리전 내</text>
+  <text x="255" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">$0.01/GB</text>
+  
+  <!-- Cost Optimization Services -->
+  <rect x="380" y="230" width="150" height="100" fill="#9C27B0" rx="5"/>
+  <text x="455" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">비용 절약 서비스</text>
+  <text x="455" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">VPC 엔드포인트</text>
+  <text x="455" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">CloudFront</text>
+  <text x="455" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">Direct Connect</text>
+  
+  <!-- Detailed Cost Breakdown -->
+  <rect x="80" y="370" width="640" height="160" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" rx="5"/>
+  <text x="400" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">아웃바운드 데이터 전송 계층별 요금 (US-East-1)</text>
+  
+  <!-- Cost tiers -->
+  <rect x="100" y="410" width="120" height="30" fill="#4CAF50" rx="3"/>
+  <text x="160" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">첫 1GB: 무료</text>
+  
+  <rect x="240" y="410" width="120" height="30" fill="#FF9800" rx="3"/>
+  <text x="300" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">~10TB: $0.09/GB</text>
+  
+  <rect x="380" y="410" width="120" height="30" fill="#F44336" rx="3"/>
+  <text x="440" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">~50TB: $0.085/GB</text>
+  
+  <rect x="520" y="410" width="120" height="30" fill="#9C27B0" rx="3"/>
+  <text x="580" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">~150TB: $0.07/GB</text>
+  
+  <!-- Example calculation -->
+  <text x="400" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">월 50TB 전송 시 예상 비용</text>
+  <text x="400" y="490" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#666">1GB(무료) + 9.999TB($922.91) + 40TB($3,400) = $4,322.91</text>
+  
+  <!-- Warning box -->
+  <rect x="100" y="500" width="600" height="20" fill="#fff3cd" stroke="#ffeaa7" stroke-width="1" rx="3"/>
+  <text x="400" y="515" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#856404">⚠️ 시험 포인트: 같은 AZ 내 전송은 무료, VPC 엔드포인트로 S3/DynamoDB 전송 비용 제거 가능</text>
+</svg>

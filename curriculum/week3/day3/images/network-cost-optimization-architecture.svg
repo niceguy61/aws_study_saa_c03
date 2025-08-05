@@ -1,0 +1,82 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="1000" height="600" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#2c3e50">네트워크 비용 최적화 아키텍처</text>
+  
+  <!-- 사용자 영역 -->
+  <rect x="50" y="80" width="200" height="100" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
+  <text x="150" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">글로벌 사용자</text>
+  <text x="150" y="130" text-anchor="middle" font-size="11" fill="white">북미, 유럽, 아시아</text>
+  <text x="150" y="150" text-anchor="middle" font-size="11" fill="white">월 100TB 트래픽</text>
+  
+  <!-- CloudFront -->
+  <rect x="300" y="80" width="200" height="100" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
+  <text x="400" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">CloudFront CDN</text>
+  <text x="400" y="130" text-anchor="middle" font-size="11" fill="white">Price Class 200</text>
+  <text x="400" y="150" text-anchor="middle" font-size="11" fill="white">90% 캐시 히트율</text>
+  
+  <!-- ALB -->
+  <rect x="550" y="80" width="200" height="100" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="650" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Application LB</text>
+  <text x="650" y="130" text-anchor="middle" font-size="11" fill="white">통합 로드밸런서</text>
+  <text x="650" y="150" text-anchor="middle" font-size="11" fill="white">다중 서비스 라우팅</text>
+  
+  <!-- VPC Endpoint -->
+  <rect x="800" y="80" width="150" height="100" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="10"/>
+  <text x="875" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">VPC Endpoint</text>
+  <text x="875" y="130" text-anchor="middle" font-size="11" fill="white">S3, DynamoDB</text>
+  <text x="875" y="150" text-anchor="middle" font-size="11" fill="white">데이터 전송 무료</text>
+  
+  <!-- 서비스 계층 -->
+  <rect x="300" y="220" width="150" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="375" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Web Servers</text>
+  <text x="375" y="265" text-anchor="middle" font-size="10" fill="white">같은 AZ 배치</text>
+  <text x="375" y="280" text-anchor="middle" font-size="10" fill="white">AZ 간 전송 최소화</text>
+  
+  <rect x="500" y="220" width="150" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="575" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="white">API Servers</text>
+  <text x="575" y="265" text-anchor="middle" font-size="10" fill="white">압축 활성화</text>
+  <text x="575" y="280" text-anchor="middle" font-size="10" fill="white">Keep-Alive 연결</text>
+  
+  <rect x="700" y="220" width="150" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="775" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Database</text>
+  <text x="775" y="265" text-anchor="middle" font-size="10" fill="white">읽기 복제본</text>
+  <text x="775" y="280" text-anchor="middle" font-size="10" fill="white">지역별 배치</text>
+  
+  <!-- 스토리지 계층 -->
+  <rect x="400" y="340" width="200" height="80" fill="#34495e" stroke="#2c3e50" stroke-width="2" rx="10"/>
+  <text x="500" y="365" text-anchor="middle" font-size="12" font-weight="bold" fill="white">S3 + CloudFront</text>
+  <text x="500" y="385" text-anchor="middle" font-size="10" fill="white">정적 콘텐츠 캐싱</text>
+  <text x="500" y="400" text-anchor="middle" font-size="10" fill="white">오리진 요청 90% 감소</text>
+  
+  <!-- 연결선 -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+  </defs>
+  
+  <line x1="250" y1="130" x2="300" y2="130" stroke="#34495e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="500" y1="130" x2="550" y2="130" stroke="#34495e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="750" y1="130" x2="800" y2="130" stroke="#34495e" stroke-width="2" marker-end="url(#arrow)"/>
+  
+  <line x1="650" y1="180" x2="375" y2="220" stroke="#34495e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="650" y1="180" x2="575" y2="220" stroke="#34495e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="650" y1="180" x2="775" y2="220" stroke="#34495e" stroke-width="2" marker-end="url(#arrow)"/>
+  
+  <line x1="500" y1="300" x2="500" y2="340" stroke="#34495e" stroke-width="2" marker-end="url(#arrow)"/>
+  
+  <!-- 비용 절감 효과 -->
+  <rect x="100" y="460" width="800" height="120" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="10"/>
+  <text x="500" y="485" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">네트워크 비용 최적화 효과</text>
+  
+  <text x="120" y="510" font-size="12" fill="#34495e">• CloudFront CDN: 오리진 트래픽 90% 감소 → 월 $2,000 절약</text>
+  <text x="120" y="530" font-size="12" fill="#34495e">• VPC Endpoint: S3 데이터 전송 비용 100% 절약 → 월 $500 절약</text>
+  <text x="120" y="550" font-size="12" fill="#34495e">• 같은 AZ 배치: AZ 간 전송 비용 80% 감소 → 월 $300 절약</text>
+  <text x="120" y="570" font-size="12" fill="#34495e">• 압축 및 최적화: 전송량 50% 감소 → 월 $800 절약</text>
+  
+  <!-- 총 절약 효과 -->
+  <text x="500" y="595" text-anchor="middle" font-size="14" font-weight="bold" fill="#27ae60">총 월 $3,600 절약 (기존 대비 60% 비용 절감)</text>
+</svg>

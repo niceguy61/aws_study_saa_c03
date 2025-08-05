@@ -1,0 +1,122 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="1200" height="800" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="600" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#2c3e50">네트워크 집약적 기업들의 AWS 아키텍처 최적화</text>
+  
+  <!-- Zoom 사례 -->
+  <rect x="50" y="70" width="350" height="200" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
+  <text x="225" y="95" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Zoom (화상회의)</text>
+  <text x="225" y="120" text-anchor="middle" font-size="14" fill="white">월 데이터 전송: 500TB+</text>
+  
+  <!-- Zoom 최적화 전략 -->
+  <text x="70" y="145" font-size="12" fill="white">최적화 전략:</text>
+  <text x="70" y="165" font-size="11" fill="white">• CloudFront로 전 세계 엣지 배포</text>
+  <text x="70" y="180" font-size="11" fill="white">• 리전별 미디어 서버 분산</text>
+  <text x="70" y="195" font-size="11" fill="white">• Direct Connect로 ISP 직접 연결</text>
+  <text x="70" y="210" font-size="11" fill="white">• 적응형 비트레이트로 대역폭 최적화</text>
+  <text x="70" y="225" font-size="11" fill="white">• 비용 절감: 월 $45,000 → $18,000 (60%)</text>
+  
+  <!-- Twitch 사례 -->
+  <rect x="450" y="70" width="350" height="200" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="10"/>
+  <text x="625" y="95" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Twitch (라이브 스트리밍)</text>
+  <text x="625" y="120" text-anchor="middle" font-size="14" fill="white">월 데이터 전송: 1,200TB+</text>
+  
+  <!-- Twitch 최적화 전략 -->
+  <text x="470" y="145" font-size="12" fill="white">최적화 전략:</text>
+  <text x="470" y="165" font-size="11" fill="white">• 멀티 CDN 전략 (CloudFront + 타사)</text>
+  <text x="470" y="180" font-size="11" fill="white">• 트랜스코딩 서버 리전 분산</text>
+  <text x="470" y="195" font-size="11" fill="white">• S3 Transfer Acceleration 활용</text>
+  <text x="470" y="210" font-size="11" fill="white">• 시청자 위치 기반 라우팅</text>
+  <text x="470" y="225" font-size="11" fill="white">• 비용 절감: 월 $108,000 → $54,000 (50%)</text>
+  
+  <!-- Slack 사례 -->
+  <rect x="850" y="70" width="300" height="200" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
+  <text x="1000" y="95" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Slack (협업 플랫폼)</text>
+  <text x="1000" y="120" text-anchor="middle" font-size="14" fill="white">월 데이터 전송: 300TB+</text>
+  
+  <!-- Slack 최적화 전략 -->
+  <text x="870" y="145" font-size="12" fill="white">최적화 전략:</text>
+  <text x="870" y="165" font-size="11" fill="white">• 파일 공유 S3 최적화</text>
+  <text x="870" y="180" font-size="11" fill="white">• WebSocket 연결 최적화</text>
+  <text x="870" y="195" font-size="11" fill="white">• 이미지 압축 및 캐싱</text>
+  <text x="870" y="210" font-size="11" fill="white">• VPC 엔드포인트 활용</text>
+  <text x="870" y="225" font-size="11" fill="white">• 비용 절감: 월 $27,000 → $13,500 (50%)</text>
+  
+  <!-- Discord 사례 -->
+  <rect x="50" y="300" width="350" height="200" fill="#7289da" stroke="#5b6eae" stroke-width="2" rx="10"/>
+  <text x="225" y="325" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Discord (게임 커뮤니티)</text>
+  <text x="225" y="350" text-anchor="middle" font-size="14" fill="white">월 데이터 전송: 800TB+</text>
+  
+  <!-- Discord 최적화 전략 -->
+  <text x="70" y="375" font-size="12" fill="white">최적화 전략:</text>
+  <text x="70" y="395" font-size="11" fill="white">• 음성 채팅 서버 지역 분산</text>
+  <text x="70" y="410" font-size="11" fill="white">• 이미지/비디오 CDN 최적화</text>
+  <text x="70" y="425" font-size="11" fill="white">• WebRTC 최적화</text>
+  <text x="70" y="440" font-size="11" fill="white">• 게임별 서버 클러스터링</text>
+  <text x="70" y="455" font-size="11" fill="white">• 비용 절감: 월 $72,000 → $28,800 (60%)</text>
+  
+  <!-- Spotify 사례 -->
+  <rect x="450" y="300" width="350" height="200" fill="#1db954" stroke="#1ed760" stroke-width="2" rx="10"/>
+  <text x="625" y="325" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Spotify (음악 스트리밍)</text>
+  <text x="625" y="350" text-anchor="middle" font-size="14" fill="white">월 데이터 전송: 2,000TB+</text>
+  
+  <!-- Spotify 최적화 전략 -->
+  <text x="470" y="375" font-size="12" fill="white">최적화 전략:</text>
+  <text x="470" y="395" font-size="11" fill="white">• 음악 파일 글로벌 캐싱</text>
+  <text x="470" y="410" font-size="11" fill="white">• 오디오 품질별 적응형 스트리밍</text>
+  <text x="470" y="425" font-size="11" fill="white">• P2P 기술과 CDN 하이브리드</text>
+  <text x="470" y="440" font-size="11" fill="white">• 지역별 인기 콘텐츠 사전 배치</text>
+  <text x="470" y="455" font-size="11" fill="white">• 비용 절감: 월 $180,000 → $90,000 (50%)</text>
+  
+  <!-- GitHub 사례 -->
+  <rect x="850" y="300" width="300" height="200" fill="#24292e" stroke="#586069" stroke-width="2" rx="10"/>
+  <text x="1000" y="325" text-anchor="middle" font-size="18" font-weight="bold" fill="white">GitHub (코드 저장소)</text>
+  <text x="1000" y="350" text-anchor="middle" font-size="14" fill="white">월 데이터 전송: 400TB+</text>
+  
+  <!-- GitHub 최적화 전략 -->
+  <text x="870" y="375" font-size="12" fill="white">최적화 전략:</text>
+  <text x="870" y="395" font-size="11" fill="white">• Git LFS S3 최적화</text>
+  <text x="870" y="410" font-size="11" fill="white">• 패키지 레지스트리 캐싱</text>
+  <text x="870" y="425" font-size="11" fill="white">• CI/CD 아티팩트 최적화</text>
+  <text x="870" y="440" font-size="11" fill="white">• 지역별 미러 서버</text>
+  <text x="870" y="455" font-size="11" fill="white">• 비용 절감: 월 $36,000 → $18,000 (50%)</text>
+  
+  <!-- 공통 최적화 서비스 -->
+  <rect x="100" y="530" width="1000" height="220" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
+  <text x="600" y="560" text-anchor="middle" font-size="20" font-weight="bold" fill="#2c3e50">네트워크 비용 절약 핵심 AWS 서비스</text>
+  
+  <!-- 서비스 1: CloudFront -->
+  <rect x="130" y="580" width="180" height="80" fill="#ff9900" stroke="#ff7700" stroke-width="1" rx="5"/>
+  <text x="220" y="600" text-anchor="middle" font-size="14" font-weight="bold" fill="white">CloudFront</text>
+  <text x="220" y="620" text-anchor="middle" font-size="11" fill="white">글로벌 CDN</text>
+  <text x="220" y="635" text-anchor="middle" font-size="11" fill="white">70-90% 비용 절감</text>
+  <text x="220" y="650" text-anchor="middle" font-size="11" fill="white">엣지 캐싱</text>
+  
+  <!-- 서비스 2: VPC Endpoints -->
+  <rect x="330" y="580" width="180" height="80" fill="#3498db" stroke="#2980b9" stroke-width="1" rx="5"/>
+  <text x="420" y="600" text-anchor="middle" font-size="14" font-weight="bold" fill="white">VPC Endpoints</text>
+  <text x="420" y="620" text-anchor="middle" font-size="11" fill="white">프라이빗 연결</text>
+  <text x="420" y="635" text-anchor="middle" font-size="11" fill="white">95% 비용 절감</text>
+  <text x="420" y="650" text-anchor="middle" font-size="11" fill="white">인터넷 우회</text>
+  
+  <!-- 서비스 3: Direct Connect -->
+  <rect x="530" y="580" width="180" height="80" fill="#27ae60" stroke="#229954" stroke-width="1" rx="5"/>
+  <text x="620" y="600" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Direct Connect</text>
+  <text x="620" y="620" text-anchor="middle" font-size="11" fill="white">전용 네트워크</text>
+  <text x="620" y="635" text-anchor="middle" font-size="11" fill="white">50-80% 비용 절감</text>
+  <text x="620" y="650" text-anchor="middle" font-size="11" fill="white">대용량 전송</text>
+  
+  <!-- 서비스 4: S3 Transfer Acceleration -->
+  <rect x="730" y="580" width="180" height="80" fill="#e74c3c" stroke="#c0392b" stroke-width="1" rx="5"/>
+  <text x="820" y="600" text-anchor="middle" font-size="14" font-weight="bold" fill="white">S3 Transfer</text>
+  <text x="820" y="615" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Acceleration</text>
+  <text x="820" y="635" text-anchor="middle" font-size="11" fill="white">업로드 최적화</text>
+  <text x="820" y="650" text-anchor="middle" font-size="11" fill="white">50% 속도 향상</text>
+  
+  <!-- 총 절약 효과 -->
+  <rect x="300" y="680" width="600" height="60" fill="#2ecc71" stroke="#27ae60" stroke-width="3" rx="10"/>
+  <text x="600" y="705" text-anchor="middle" font-size="18" font-weight="bold" fill="white">평균 네트워크 비용 절감: 50-95%</text>
+  <text x="600" y="725" text-anchor="middle" font-size="14" fill="white">연간 수백만 달러 절약 가능 (대규모 서비스 기준)</text>
+</svg>

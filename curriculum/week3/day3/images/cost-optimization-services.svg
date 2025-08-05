@@ -1,0 +1,99 @@
+<svg width="900" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cloudFrontGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF9900;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB84D;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="vpcEndpointGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="directConnectGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="globalAcceleratorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#9C27B0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#BA68C8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#333">AWS 네트워크 비용 절약 서비스</text>
+  
+  <!-- CloudFront Section -->
+  <rect x="50" y="60" width="380" height="140" fill="url(#cloudFrontGrad)" rx="10"/>
+  <text x="240" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">Amazon CloudFront</text>
+  <text x="70" y="110" font-family="Arial, sans-serif" font-size="14" fill="white">• 전 세계 400+ 엣지 로케이션</text>
+  <text x="70" y="130" font-family="Arial, sans-serif" font-size="14" fill="white">• 오리진 요청 90% 감소 가능</text>
+  <text x="70" y="150" font-family="Arial, sans-serif" font-size="14" fill="white">• 대역폭 비용 최대 60% 절감</text>
+  <text x="70" y="170" font-family="Arial, sans-serif" font-size="14" fill="white">• 동적/정적 콘텐츠 모두 지원</text>
+  <text x="70" y="190" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">💰 절감 효과: 월 $10,000 → $4,000</text>
+  
+  <!-- VPC Endpoints Section -->
+  <rect x="470" y="60" width="380" height="140" fill="url(#vpcEndpointGrad)" rx="10"/>
+  <text x="660" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">VPC Endpoints</text>
+  <text x="490" y="110" font-family="Arial, sans-serif" font-size="14" fill="white">• S3, DynamoDB: Gateway 엔드포인트 (무료)</text>
+  <text x="490" y="130" font-family="Arial, sans-serif" font-size="14" fill="white">• 기타 서비스: Interface 엔드포인트</text>
+  <text x="490" y="150" font-family="Arial, sans-serif" font-size="14" fill="white">• 인터넷 게이트웨이 우회</text>
+  <text x="490" y="170" font-family="Arial, sans-serif" font-size="14" fill="white">• 데이터 전송 비용 완전 제거</text>
+  <text x="490" y="190" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">💰 절감 효과: 월 $5,000 → $0</text>
+  
+  <!-- Direct Connect Section -->
+  <rect x="50" y="230" width="380" height="140" fill="url(#directConnectGrad)" rx="10"/>
+  <text x="240" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">AWS Direct Connect</text>
+  <text x="70" y="280" font-family="Arial, sans-serif" font-size="14" fill="white">• 전용 네트워크 연결</text>
+  <text x="70" y="300" font-family="Arial, sans-serif" font-size="14" fill="white">• 1Gbps~100Gbps 대역폭</text>
+  <text x="70" y="320" font-family="Arial, sans-serif" font-size="14" fill="white">• 인터넷 대비 최대 90% 비용 절감</text>
+  <text x="70" y="340" font-family="Arial, sans-serif" font-size="14" fill="white">• 일관된 네트워크 성능</text>
+  <text x="70" y="360" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">💰 절감 효과: 월 $15,000 → $3,000</text>
+  
+  <!-- Global Accelerator Section -->
+  <rect x="470" y="230" width="380" height="140" fill="url(#globalAcceleratorGrad)" rx="10"/>
+  <text x="660" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">AWS Global Accelerator</text>
+  <text x="490" y="280" font-family="Arial, sans-serif" font-size="14" fill="white">• AWS 글로벌 네트워크 활용</text>
+  <text x="490" y="300" font-family="Arial, sans-serif" font-size="14" fill="white">• 지연시간 최대 60% 개선</text>
+  <text x="490" y="320" font-family="Arial, sans-serif" font-size="14" fill="white">• 애니캐스트 IP 주소 제공</text>
+  <text x="490" y="340" font-family="Arial, sans-serif" font-size="14" fill="white">• TCP/UDP 트래픽 최적화</text>
+  <text x="490" y="360" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">💰 절감 효과: 성능 향상 + 비용 최적화</text>
+  
+  <!-- Cost Comparison Chart -->
+  <rect x="50" y="400" width="800" height="250" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="450" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">서비스별 비용 절감 효과 비교</text>
+  
+  <!-- Before optimization -->
+  <rect x="80" y="450" width="150" height="30" fill="#F44336" rx="5"/>
+  <text x="155" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">최적화 전</text>
+  
+  <!-- After optimization bars -->
+  <rect x="80" y="490" width="120" height="25" fill="#FF9900" rx="3"/>
+  <text x="140" y="507" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">CloudFront</text>
+  <text x="210" y="507" font-family="Arial, sans-serif" font-size="12" fill="#333">60% 절감</text>
+  
+  <rect x="80" y="525" width="30" height="25" fill="#4CAF50" rx="3"/>
+  <text x="95" y="542" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">VPC EP</text>
+  <text x="120" y="542" font-family="Arial, sans-serif" font-size="12" fill="#333">100% 절감 (S3/DDB)</text>
+  
+  <rect x="80" y="560" width="45" height="25" fill="#2196F3" rx="3"/>
+  <text x="102" y="577" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">Direct</text>
+  <text x="135" y="577" font-family="Arial, sans-serif" font-size="12" fill="#333">80% 절감</text>
+  
+  <rect x="80" y="595" width="90" height="25" fill="#9C27B0" rx="3"/>
+  <text x="125" y="612" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">Global Acc</text>
+  <text x="180" y="612" font-family="Arial, sans-serif" font-size="12" fill="#333">성능 향상</text>
+  
+  <!-- Real-world example -->
+  <rect x="400" y="450" width="420" height="170" fill="#e3f2fd" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="610" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1976D2">실제 기업 사례: 글로벌 게임 회사</text>
+  
+  <text x="420" y="500" font-family="Arial, sans-serif" font-size="13" fill="#333">• 월 데이터 전송량: 500TB</text>
+  <text x="420" y="520" font-family="Arial, sans-serif" font-size="13" fill="#333">• 최적화 전 비용: $45,000/월</text>
+  <text x="420" y="540" font-family="Arial, sans-serif" font-size="13" fill="#333">• CloudFront 도입: $27,000/월 (40% 절감)</text>
+  <text x="420" y="560" font-family="Arial, sans-serif" font-size="13" fill="#333">• VPC 엔드포인트 추가: $22,000/월 (51% 절감)</text>
+  <text x="420" y="580" font-family="Arial, sans-serif" font-size="13" fill="#333">• Direct Connect 도입: $18,000/월 (60% 절감)</text>
+  <text x="420" y="600" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1976D2">💰 연간 절감액: $324,000</text>
+  
+  <!-- Key takeaways -->
+  <rect x="50" y="670" width="800" height="25" fill="#fff3cd" stroke="#ffeaa7" stroke-width="1" rx="5"/>
+  <text x="450" y="687" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#856404">🎯 시험 포인트: 서비스 조합으로 최대 90% 비용 절감 가능, 각 서비스의 적용 시나리오 숙지 필수</text>
+</svg>

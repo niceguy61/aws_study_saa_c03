@@ -1,0 +1,113 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="1200" height="800" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="600" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#2c3e50">데이터 집약적 기업들의 네트워크 아키텍처</text>
+  
+  <!-- 스트리밍 서비스 (Twitch 유사) -->
+  <rect x="50" y="80" width="280" height="150" fill="#9146ff" stroke="#772ce8" stroke-width="2" rx="10"/>
+  <text x="190" y="110" text-anchor="middle" font-size="16" font-weight="bold" fill="white">라이브 스트리밍 플랫폼</text>
+  <text x="190" y="130" text-anchor="middle" font-size="12" fill="white">월 데이터 전송: 50PB</text>
+  <text x="190" y="150" text-anchor="middle" font-size="11" fill="white">• CloudFront: 전 세계 엣지 로케이션</text>
+  <text x="190" y="165" text-anchor="middle" font-size="11" fill="white">• Direct Connect: 콘텐츠 업로드 최적화</text>
+  <text x="190" y="180" text-anchor="middle" font-size="11" fill="white">• 적응형 비트레이트 스트리밍</text>
+  <text x="190" y="195" text-anchor="middle" font-size="11" fill="white">• 월 네트워크 비용: $180,000</text>
+  <text x="190" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">최적화 후: $108,000 (40% 절약)</text>
+  
+  <!-- 클라우드 스토리지 서비스 (Dropbox 유사) -->
+  <rect x="360" y="80" width="280" height="150" fill="#0061ff" stroke="#0052cc" stroke-width="2" rx="10"/>
+  <text x="500" y="110" text-anchor="middle" font-size="16" font-weight="bold" fill="white">클라우드 스토리지 서비스</text>
+  <text x="500" y="130" text-anchor="middle" font-size="12" fill="white">월 데이터 전송: 30PB</text>
+  <text x="500" y="150" text-anchor="middle" font-size="11" fill="white">• S3 Transfer Acceleration</text>
+  <text x="500" y="165" text-anchor="middle" font-size="11" fill="white">• 중복 제거 및 압축</text>
+  <text x="500" y="180" text-anchor="middle" font-size="11" fill="white">• 지역별 캐싱 서버</text>
+  <text x="500" y="195" text-anchor="middle" font-size="11" fill="white">• 월 네트워크 비용: $120,000</text>
+  <text x="500" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">최적화 후: $72,000 (40% 절약)</text>
+  
+  <!-- 게임 회사 -->
+  <rect x="670" y="80" width="280" height="150" fill="#ff6b35" stroke="#e55a2b" stroke-width="2" rx="10"/>
+  <text x="810" y="110" text-anchor="middle" font-size="16" font-weight="bold" fill="white">온라인 게임 플랫폼</text>
+  <text x="810" y="130" text-anchor="middle" font-size="12" fill="white">월 데이터 전송: 20PB</text>
+  <text x="810" y="150" text-anchor="middle" font-size="11" fill="white">• Global Accelerator: 게임 지연시간 최소화</text>
+  <text x="810" y="165" text-anchor="middle" font-size="11" fill="white">• NLB: 초저지연 로드밸런싱</text>
+  <text x="810" y="180" text-anchor="middle" font-size="11" fill="white">• 게임 에셋 CDN 캐싱</text>
+  <text x="810" y="195" text-anchor="middle" font-size="11" fill="white">• 월 네트워크 비용: $85,000</text>
+  <text x="810" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">최적화 후: $51,000 (40% 절약)</text>
+  
+  <!-- 소셜 미디어 플랫폼 -->
+  <rect x="50" y="260" width="280" height="150" fill="#1da1f2" stroke="#1a91da" stroke-width="2" rx="10"/>
+  <text x="190" y="290" text-anchor="middle" font-size="16" font-weight="bold" fill="white">소셜 미디어 플랫폼</text>
+  <text x="190" y="310" text-anchor="middle" font-size="12" fill="white">월 데이터 전송: 40PB</text>
+  <text x="190" y="330" text-anchor="middle" font-size="11" fill="white">• 이미지/비디오 압축 최적화</text>
+  <text x="190" y="345" text-anchor="middle" font-size="11" fill="white">• 지능형 캐싱 (AI 기반)</text>
+  <text x="190" y="360" text-anchor="middle" font-size="11" fill="white">• 사용자 근접 엣지 배치</text>
+  <text x="190" y="375" text-anchor="middle" font-size="11" fill="white">• 월 네트워크 비용: $150,000</text>
+  <text x="190" y="390" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">최적화 후: $90,000 (40% 절약)</text>
+  
+  <!-- 전자상거래 플랫폼 -->
+  <rect x="360" y="260" width="280" height="150" fill="#ff9500" stroke="#e6850e" stroke-width="2" rx="10"/>
+  <text x="500" y="290" text-anchor="middle" font-size="16" font-weight="bold" fill="white">전자상거래 플랫폼</text>
+  <text x="500" y="310" text-anchor="middle" font-size="12" fill="white">월 데이터 전송: 15PB</text>
+  <text x="500" y="330" text-anchor="middle" font-size="11" fill="white">• 상품 이미지 WebP 변환</text>
+  <text x="500" y="345" text-anchor="middle" font-size="11" fill="white">• API 응답 캐싱</text>
+  <text x="500" y="360" text-anchor="middle" font-size="11" fill="white">• 지역별 재고 시스템</text>
+  <text x="500" y="375" text-anchor="middle" font-size="11" fill="white">• 월 네트워크 비용: $65,000</text>
+  <text x="500" y="390" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">최적화 후: $39,000 (40% 절약)</text>
+  
+  <!-- 빅데이터 분석 회사 -->
+  <rect x="670" y="260" width="280" height="150" fill="#6f42c1" stroke="#5a359a" stroke-width="2" rx="10"/>
+  <text x="810" y="290" text-anchor="middle" font-size="16" font-weight="bold" fill="white">빅데이터 분석 플랫폼</text>
+  <text x="810" y="310" text-anchor="middle" font-size="12" fill="white">월 데이터 전송: 25PB</text>
+  <text x="810" y="330" text-anchor="middle" font-size="11" fill="white">• 데이터 압축 및 파티셔닝</text>
+  <text x="810" y="345" text-anchor="middle" font-size="11" fill="white">• 리전 간 복제 최적화</text>
+  <text x="810" y="360" text-anchor="middle" font-size="11" fill="white">• VPC Endpoint 활용</text>
+  <text x="810" y="375" text-anchor="middle" font-size="11" fill="white">• 월 네트워크 비용: $95,000</text>
+  <text x="810" y="390" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">최적화 후: $57,000 (40% 절약)</text>
+  
+  <!-- 공통 최적화 전략 -->
+  <rect x="100" y="450" width="1000" height="200" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
+  <text x="600" y="480" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">공통 네트워크 비용 최적화 전략</text>
+  
+  <!-- 전략 1 -->
+  <rect x="120" y="500" width="240" height="120" fill="#3498db" stroke="#2980b9" stroke-width="1" rx="5"/>
+  <text x="240" y="520" text-anchor="middle" font-size="12" font-weight="bold" fill="white">CDN 최적화</text>
+  <text x="240" y="540" text-anchor="middle" font-size="10" fill="white">• CloudFront Price Class 선택</text>
+  <text x="240" y="555" text-anchor="middle" font-size="10" fill="white">• 캐시 히트율 90% 이상</text>
+  <text x="240" y="570" text-anchor="middle" font-size="10" fill="white">• 압축 및 이미지 최적화</text>
+  <text x="240" y="585" text-anchor="middle" font-size="10" fill="white">• 적응형 비트레이트</text>
+  <text x="240" y="605" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">평균 40-60% 절약</text>
+  
+  <!-- 전략 2 -->
+  <rect x="380" y="500" width="240" height="120" fill="#e74c3c" stroke="#c0392b" stroke-width="1" rx="5"/>
+  <text x="500" y="520" text-anchor="middle" font-size="12" font-weight="bold" fill="white">데이터 전송 최적화</text>
+  <text x="500" y="540" text-anchor="middle" font-size="10" fill="white">• VPC Endpoint 활용</text>
+  <text x="500" y="555" text-anchor="middle" font-size="10" fill="white">• 같은 AZ 내 리소스 배치</text>
+  <text x="500" y="570" text-anchor="middle" font-size="10" fill="white">• Direct Connect 활용</text>
+  <text x="500" y="585" text-anchor="middle" font-size="10" fill="white">• Transfer Acceleration</text>
+  <text x="500" y="605" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">평균 30-50% 절약</text>
+  
+  <!-- 전략 3 -->
+  <rect x="640" y="500" width="240" height="120" fill="#f39c12" stroke="#e67e22" stroke-width="1" rx="5"/>
+  <text x="760" y="520" text-anchor="middle" font-size="12" font-weight="bold" fill="white">아키텍처 최적화</text>
+  <text x="760" y="540" text-anchor="middle" font-size="10" fill="white">• 로드밸런서 통합</text>
+  <text x="760" y="555" text-anchor="middle" font-size="10" fill="white">• 마이크로서비스 최적화</text>
+  <text x="760" y="570" text-anchor="middle" font-size="10" fill="white">• API Gateway 캐싱</text>
+  <text x="760" y="585" text-anchor="middle" font-size="10" fill="white">• 지역별 서비스 배치</text>
+  <text x="760" y="605" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">평균 20-40% 절약</text>
+  
+  <!-- 전략 4 -->
+  <rect x="900" y="500" width="180" height="120" fill="#27ae60" stroke="#229954" stroke-width="1" rx="5"/>
+  <text x="990" y="520" text-anchor="middle" font-size="12" font-weight="bold" fill="white">모니터링</text>
+  <text x="990" y="540" text-anchor="middle" font-size="10" fill="white">• 실시간 비용 추적</text>
+  <text x="990" y="555" text-anchor="middle" font-size="10" fill="white">• 이상 징후 감지</text>
+  <text x="990" y="570" text-anchor="middle" font-size="10" fill="white">• 자동 알림 설정</text>
+  <text x="990" y="585" text-anchor="middle" font-size="10" fill="white">• 정기 최적화</text>
+  <text x="990" y="605" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffff00">지속적 개선</text>
+  
+  <!-- 총 효과 -->
+  <text x="600" y="690" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">업계 평균 네트워크 비용 절감 효과</text>
+  <text x="600" y="720" text-anchor="middle" font-size="20" font-weight="bold" fill="#27ae60">40-60% 비용 절약 달성 가능</text>
+  <text x="600" y="745" text-anchor="middle" font-size="14" fill="#34495e">연간 수백만 달러 절약 사례 다수</text>
+  <text x="600" y="770" text-anchor="middle" font-size="12" fill="#7f8c8d">* AWS 고객 사례 및 파트너 보고서 기준</text>
+</svg>

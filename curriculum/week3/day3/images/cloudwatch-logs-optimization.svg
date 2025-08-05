@@ -1,0 +1,129 @@
+<svg width="900" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="beforeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EF5350;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="afterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81C784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="strategyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196F3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64B5F6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#333">CloudWatch Logs 비용 최적화 전략</text>
+  
+  <!-- Before Optimization -->
+  <rect x="50" y="60" width="380" height="200" fill="#ffebee" stroke="#f44336" stroke-width="2" rx="10"/>
+  <text x="240" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#d32f2f">최적화 전: 과도한 로깅</text>
+  
+  <!-- Log levels before -->
+  <rect x="70" y="100" width="60" height="25" fill="#F44336" rx="3"/>
+  <text x="100" y="117" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">DEBUG</text>
+  <text x="140" y="117" font-family="Arial, sans-serif" font-size="11" fill="#333">40GB/월 (40%)</text>
+  
+  <rect x="70" y="130" width="50" height="25" fill="#FF5722" rx="3"/>
+  <text x="95" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">INFO</text>
+  <text x="130" y="147" font-family="Arial, sans-serif" font-size="11" fill="#333">30GB/월 (30%)</text>
+  
+  <rect x="70" y="160" width="40" height="25" fill="#FF9800" rx="3"/>
+  <text x="90" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">WARN</text>
+  <text x="120" y="177" font-family="Arial, sans-serif" font-size="11" fill="#333">20GB/월 (20%)</text>
+  
+  <rect x="70" y="190" width="30" height="25" fill="#F44336" rx="3"/>
+  <text x="85" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">ERROR</text>
+  <text x="110" y="207" font-family="Arial, sans-serif" font-size="11" fill="#333">10GB/월 (10%)</text>
+  
+  <!-- Cost breakdown before -->
+  <text x="70" y="235" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">월 비용 (100GB):</text>
+  <text x="70" y="250" font-family="Arial, sans-serif" font-size="11" fill="#333">• 수집: $50 (100GB × $0.50)</text>
+  <text x="250" y="100" font-family="Arial, sans-serif" font-size="11" fill="#333">• 저장: $3 (100GB × $0.03)</text>
+  <text x="250" y="115" font-family="Arial, sans-serif" font-size="11" fill="#333">• 총 비용: $53/월</text>
+  <text x="250" y="135" font-family="Arial, sans-serif" font-size="11" fill="#333">문제점:</text>
+  <text x="250" y="150" font-family="Arial, sans-serif" font-size="10" fill="#333">• 불필요한 DEBUG 로그</text>
+  <text x="250" y="165" font-family="Arial, sans-serif" font-size="10" fill="#333">• 중복된 INFO 로그</text>
+  <text x="250" y="180" font-family="Arial, sans-serif" font-size="10" fill="#333">• 구조화되지 않은 로그</text>
+  <text x="250" y="195" font-family="Arial, sans-serif" font-size="10" fill="#333">• 긴 보존 기간</text>
+  
+  <!-- After Optimization -->
+  <rect x="470" y="60" width="380" height="200" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="10"/>
+  <text x="660" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2e7d32">최적화 후: 선별적 로깅</text>
+  
+  <!-- Log levels after -->
+  <rect x="490" y="100" width="15" height="25" fill="#4CAF50" rx="3"/>
+  <text x="497" y="117" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">INFO</text>
+  <text x="515" y="117" font-family="Arial, sans-serif" font-size="11" fill="#333">10GB/월 (50%)</text>
+  
+  <rect x="490" y="130" width="12" height="25" fill="#FF9800" rx="3"/>
+  <text x="496" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">WARN</text>
+  <text x="510" y="147" font-family="Arial, sans-serif" font-size="11" fill="#333">6GB/월 (30%)</text>
+  
+  <rect x="490" y="160" width="8" height="25" fill="#F44336" rx="3"/>
+  <text x="494" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">ERROR</text>
+  <text x="505" y="177" font-family="Arial, sans-serif" font-size="11" fill="#333">4GB/월 (20%)</text>
+  
+  <!-- Cost breakdown after -->
+  <text x="490" y="205" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">월 비용 (20GB):</text>
+  <text x="490" y="220" font-family="Arial, sans-serif" font-size="11" fill="#333">• 수집: $10 (20GB × $0.50)</text>
+  <text x="490" y="235" font-family="Arial, sans-serif" font-size="11" fill="#333">• 저장: $0.6 (20GB × $0.03)</text>
+  <text x="490" y="250" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2e7d32">• 총 비용: $10.6/월</text>
+  
+  <text x="670" y="100" font-family="Arial, sans-serif" font-size="11" fill="#333">개선사항:</text>
+  <text x="670" y="115" font-family="Arial, sans-serif" font-size="10" fill="#333">• DEBUG 로그 제거</text>
+  <text x="670" y="130" font-family="Arial, sans-serif" font-size="10" fill="#333">• 중요 로그만 수집</text>
+  <text x="670" y="145" font-family="Arial, sans-serif" font-size="10" fill="#333">• 구조화된 JSON 로그</text>
+  <text x="670" y="160" font-family="Arial, sans-serif" font-size="10" fill="#333">• 차등 보존 기간</text>
+  <text x="670" y="175" font-family="Arial, sans-serif" font-size="10" fill="#333">• 로그 필터링</text>
+  
+  <!-- Optimization Strategies -->
+  <rect x="50" y="280" width="800" height="280" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="450" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">로그 최적화 전략</text>
+  
+  <!-- Strategy 1: Log Level Optimization -->
+  <rect x="80" y="330" width="180" height="120" fill="url(#strategyGrad)" rx="5"/>
+  <text x="170" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">1. 로그 레벨 최적화</text>
+  <text x="90" y="375" font-family="Arial, sans-serif" font-size="11" fill="white">• 프로덕션: WARN 이상만</text>
+  <text x="90" y="390" font-family="Arial, sans-serif" font-size="11" fill="white">• 스테이징: INFO 이상</text>
+  <text x="90" y="405" font-family="Arial, sans-serif" font-size="11" fill="white">• 개발: DEBUG 허용</text>
+  <text x="90" y="420" font-family="Arial, sans-serif" font-size="11" fill="white">• 동적 레벨 조정</text>
+  <text x="90" y="435" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">💰 80% 비용 절감</text>
+  
+  <!-- Strategy 2: Log Filtering -->
+  <rect x="280" y="330" width="180" height="120" fill="url(#strategyGrad)" rx="5"/>
+  <text x="370" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">2. 로그 필터링</text>
+  <text x="290" y="375" font-family="Arial, sans-serif" font-size="11" fill="white">• 중복 로그 제거</text>
+  <text x="290" y="390" font-family="Arial, sans-serif" font-size="11" fill="white">• 민감 정보 마스킹</text>
+  <text x="290" y="405" font-family="Arial, sans-serif" font-size="11" fill="white">• 불필요한 필드 제거</text>
+  <text x="290" y="420" font-family="Arial, sans-serif" font-size="11" fill="white">• 샘플링 적용</text>
+  <text x="290" y="435" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">💰 60% 비용 절감</text>
+  
+  <!-- Strategy 3: Retention Policy -->
+  <rect x="480" y="330" width="180" height="120" fill="url(#strategyGrad)" rx="5"/>
+  <text x="570" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">3. 보존 정책 최적화</text>
+  <text x="490" y="375" font-family="Arial, sans-serif" font-size="11" fill="white">• ERROR: 1년 보존</text>
+  <text x="490" y="390" font-family="Arial, sans-serif" font-size="11" fill="white">• WARN: 3개월 보존</text>
+  <text x="490" y="405" font-family="Arial, sans-serif" font-size="11" fill="white">• INFO: 1개월 보존</text>
+  <text x="490" y="420" font-family="Arial, sans-serif" font-size="11" fill="white">• 자동 아카이브</text>
+  <text x="490" y="435" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">💰 50% 비용 절감</text>
+  
+  <!-- Strategy 4: Alternative Storage -->
+  <rect x="680" y="330" width="180" height="120" fill="url(#strategyGrad)" rx="5"/>
+  <text x="770" y="355" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">4. 대안 스토리지</text>
+  <text x="690" y="375" font-family="Arial, sans-serif" font-size="11" fill="white">• S3 직접 저장</text>
+  <text x="690" y="390" font-family="Arial, sans-serif" font-size="11" fill="white">• Kinesis Firehose</text>
+  <text x="690" y="405" font-family="Arial, sans-serif" font-size="11" fill="white">• Athena로 분석</text>
+  <text x="690" y="420" font-family="Arial, sans-serif" font-size="11" fill="white">• Glacier 아카이브</text>
+  <text x="690" y="435" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">💰 90% 비용 절감</text>
+  
+  <!-- Implementation Timeline -->
+  <rect x="80" y="470" width="740" height="70" fill="#e3f2fd" stroke="#2196F3" stroke-width="1" rx="5"/>
+  <text x="450" y="495" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1976D2">구현 로드맵</text>
+  
+  <text x="100" y="515" font-family="Arial, sans-serif" font-size="12" fill="#333">1주차: 로그 레벨 조정 및 필터링 → 즉시 80% 비용 절감</text>
+  <text x="100" y="530" font-family="Arial, sans-serif" font-size="12" fill="#333">2주차: 보존 정책 최적화 및 아카이브 설정 → 추가 30% 절감</text>
+  <text x="100" y="545" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1976D2">총 절감 효과: $53 → $10.6 (80% 절감) | 연간 $509 절약</text>
+</svg>
