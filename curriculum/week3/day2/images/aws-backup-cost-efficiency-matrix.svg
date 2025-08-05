@@ -1,0 +1,67 @@
+<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="900" height="600" fill="#f8f9fa"/>
+  
+  <!-- 제목 -->
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">AWS 백업 서비스 비용 대비 효율성 매트릭스</text>
+  
+  <!-- 비용 축 (Y축) -->
+  <line x1="80" y1="80" x2="80" y2="520" stroke="#34495e" stroke-width="3"/>
+  <text x="65" y="300" text-anchor="middle" font-size="14" fill="#34495e" transform="rotate(-90 65 300)">비용 ($/GB/월)</text>
+  <text x="90" y="90" font-size="12" fill="#e74c3c">높음</text>
+  <text x="90" y="510" font-size="12" fill="#27ae60">낮음</text>
+  
+  <!-- 복구 시간 축 (X축) -->
+  <line x1="80" y1="520" x2="820" y2="520" stroke="#34495e" stroke-width="3"/>
+  <text x="450" y="550" text-anchor="middle" font-size="14" fill="#34495e">복구 시간 (RTO)</text>
+  <text x="90" y="535" font-size="12" fill="#27ae60">빠름</text>
+  <text x="810" y="535" font-size="12" fill="#e74c3c">느림</text>
+  
+  <!-- 백업 서비스 박스들 -->
+  <!-- EBS Snapshots -->
+  <rect x="120" y="200" width="140" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
+  <text x="190" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="white">EBS Snapshots</text>
+  <text x="190" y="245" text-anchor="middle" font-size="10" fill="white">$0.05/GB/월</text>
+  <text x="190" y="260" text-anchor="middle" font-size="10" fill="white">증분 백업</text>
+  <text x="190" y="275" text-anchor="middle" font-size="10" fill="white">즉시 복구</text>
+  
+  <!-- RDS Snapshots -->
+  <rect x="300" y="180" width="140" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
+  <text x="370" y="205" text-anchor="middle" font-size="13" font-weight="bold" fill="white">RDS Snapshots</text>
+  <text x="370" y="225" text-anchor="middle" font-size="10" fill="white">$0.095/GB/월</text>
+  <text x="370" y="240" text-anchor="middle" font-size="10" fill="white">자동/수동</text>
+  <text x="370" y="255" text-anchor="middle" font-size="10" fill="white">PITR 지원</text>
+  
+  <!-- AWS Backup -->
+  <rect x="480" y="160" width="140" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
+  <text x="550" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="white">AWS Backup</text>
+  <text x="550" y="205" text-anchor="middle" font-size="10" fill="white">$0.05/GB/월</text>
+  <text x="550" y="220" text-anchor="middle" font-size="10" fill="white">중앙 관리</text>
+  <text x="550" y="235" text-anchor="middle" font-size="10" fill="white">다중 서비스</text>
+  
+  <!-- S3 Glacier -->
+  <rect x="660" y="350" width="140" height="80" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="10"/>
+  <text x="730" y="375" text-anchor="middle" font-size="13" font-weight="bold" fill="white">S3 Glacier</text>
+  <text x="730" y="395" text-anchor="middle" font-size="10" fill="white">$0.004/GB/월</text>
+  <text x="730" y="410" text-anchor="middle" font-size="10" fill="white">장기 아카이브</text>
+  <text x="730" y="425" text-anchor="middle" font-size="10" fill="white">1분-12시간</text>
+  
+  <!-- Deep Archive -->
+  <rect x="660" y="450" width="140" height="80" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
+  <text x="730" y="475" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Deep Archive</text>
+  <text x="730" y="495" text-anchor="middle" font-size="10" fill="white">$0.00099/GB/월</text>
+  <text x="730" y="510" text-anchor="middle" font-size="10" fill="white">최저 비용</text>
+  <text x="730" y="525" text-anchor="middle" font-size="10" fill="white">12-48시간</text>
+  
+  <!-- Storage Gateway -->
+  <rect x="300" y="350" width="140" height="80" fill="#34495e" stroke="#2c3e50" stroke-width="2" rx="10"/>
+  <text x="370" y="375" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Storage Gateway</text>
+  <text x="370" y="395" text-anchor="middle" font-size="10" fill="white">하이브리드</text>
+  <text x="370" y="410" text-anchor="middle" font-size="10" fill="white">온프레미스 연계</text>
+  <text x="370" y="425" text-anchor="middle" font-size="10" fill="white">점진적 마이그레이션</text>
+  
+  <!-- 3-2-1 규칙 표시 -->
+  <rect x="100" y="80" width="700" height="60" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
+  <text x="450" y="105" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">3-2-1 백업 규칙 구현</text>
+  <text x="450" y="125" text-anchor="middle" font-size="12" fill="#34495e">3개 복사본 + 2개 다른 미디어 + 1개 오프사이트 = 완벽한 데이터 보호</text>
+</svg>
