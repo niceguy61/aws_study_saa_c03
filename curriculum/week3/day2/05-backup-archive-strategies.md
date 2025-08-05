@@ -11,73 +11,7 @@
 ### 1. AWS 백업 서비스 개요
 > **비유**: 보험 정책 - 다양한 보장 범위와 보험료 옵션
 
-<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <!-- 배경 -->
-  <rect width="900" height="600" fill="#f8f9fa"/>
-  
-  <!-- 제목 -->
-  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">AWS 백업 서비스 비용 대비 효율성 매트릭스</text>
-  
-  <!-- 비용 축 (Y축) -->
-  <line x1="80" y1="80" x2="80" y2="520" stroke="#34495e" stroke-width="3"/>
-  <text x="65" y="300" text-anchor="middle" font-size="14" fill="#34495e" transform="rotate(-90 65 300)">비용 ($/GB/월)</text>
-  <text x="90" y="90" font-size="12" fill="#e74c3c">높음</text>
-  <text x="90" y="510" font-size="12" fill="#27ae60">낮음</text>
-  
-  <!-- 복구 시간 축 (X축) -->
-  <line x1="80" y1="520" x2="820" y2="520" stroke="#34495e" stroke-width="3"/>
-  <text x="450" y="550" text-anchor="middle" font-size="14" fill="#34495e">복구 시간 (RTO)</text>
-  <text x="90" y="535" font-size="12" fill="#27ae60">빠름</text>
-  <text x="810" y="535" font-size="12" fill="#e74c3c">느림</text>
-  
-  <!-- 백업 서비스 박스들 -->
-  <!-- EBS Snapshots -->
-  <rect x="120" y="200" width="140" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
-  <text x="190" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="white">EBS Snapshots</text>
-  <text x="190" y="245" text-anchor="middle" font-size="10" fill="white">$0.05/GB/월</text>
-  <text x="190" y="260" text-anchor="middle" font-size="10" fill="white">증분 백업</text>
-  <text x="190" y="275" text-anchor="middle" font-size="10" fill="white">즉시 복구</text>
-  
-  <!-- RDS Snapshots -->
-  <rect x="300" y="180" width="140" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
-  <text x="370" y="205" text-anchor="middle" font-size="13" font-weight="bold" fill="white">RDS Snapshots</text>
-  <text x="370" y="225" text-anchor="middle" font-size="10" fill="white">$0.095/GB/월</text>
-  <text x="370" y="240" text-anchor="middle" font-size="10" fill="white">자동/수동</text>
-  <text x="370" y="255" text-anchor="middle" font-size="10" fill="white">PITR 지원</text>
-  
-  <!-- AWS Backup -->
-  <rect x="480" y="160" width="140" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
-  <text x="550" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="white">AWS Backup</text>
-  <text x="550" y="205" text-anchor="middle" font-size="10" fill="white">$0.05/GB/월</text>
-  <text x="550" y="220" text-anchor="middle" font-size="10" fill="white">중앙 관리</text>
-  <text x="550" y="235" text-anchor="middle" font-size="10" fill="white">다중 서비스</text>
-  
-  <!-- S3 Glacier -->
-  <rect x="660" y="350" width="140" height="80" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="10"/>
-  <text x="730" y="375" text-anchor="middle" font-size="13" font-weight="bold" fill="white">S3 Glacier</text>
-  <text x="730" y="395" text-anchor="middle" font-size="10" fill="white">$0.004/GB/월</text>
-  <text x="730" y="410" text-anchor="middle" font-size="10" fill="white">장기 아카이브</text>
-  <text x="730" y="425" text-anchor="middle" font-size="10" fill="white">1분-12시간</text>
-  
-  <!-- Deep Archive -->
-  <rect x="660" y="450" width="140" height="80" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
-  <text x="730" y="475" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Deep Archive</text>
-  <text x="730" y="495" text-anchor="middle" font-size="10" fill="white">$0.00099/GB/월</text>
-  <text x="730" y="510" text-anchor="middle" font-size="10" fill="white">최저 비용</text>
-  <text x="730" y="525" text-anchor="middle" font-size="10" fill="white">12-48시간</text>
-  
-  <!-- Storage Gateway -->
-  <rect x="300" y="350" width="140" height="80" fill="#34495e" stroke="#2c3e50" stroke-width="2" rx="10"/>
-  <text x="370" y="375" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Storage Gateway</text>
-  <text x="370" y="395" text-anchor="middle" font-size="10" fill="white">하이브리드</text>
-  <text x="370" y="410" text-anchor="middle" font-size="10" fill="white">온프레미스 연계</text>
-  <text x="370" y="425" text-anchor="middle" font-size="10" fill="white">점진적 마이그레이션</text>
-  
-  <!-- 3-2-1 규칙 표시 -->
-  <rect x="100" y="80" width="700" height="60" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
-  <text x="450" y="105" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">3-2-1 백업 규칙 구현</text>
-  <text x="450" y="125" text-anchor="middle" font-size="12" fill="#34495e">3개 복사본 + 2개 다른 미디어 + 1개 오프사이트 = 완벽한 데이터 보호</text>
-</svg>
+![AWS 백업 서비스 비용 대비 효율성 매트릭스](images/aws-backup-cost-efficiency-matrix.svg)
 
 ### 2. 백업 비용 구성 요소
 
@@ -167,53 +101,7 @@ S3 백업:
 
 ### 실습 2: 3-2-1 백업 전략 구현
 
-<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
-  <!-- 배경 -->
-  <rect width="800" height="500" fill="#f8f9fa"/>
-  
-  <!-- 제목 -->
-  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">3-2-1 백업 전략 AWS 구현 아키텍처</text>
-  
-  <!-- 원본 데이터 -->
-  <rect x="50" y="80" width="120" height="80" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="10"/>
-  <text x="110" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">원본 데이터</text>
-  <text x="110" y="130" text-anchor="middle" font-size="11" fill="white">EC2 + EBS</text>
-  <text x="110" y="145" text-anchor="middle" font-size="11" fill="white">RDS</text>
-  
-  <!-- 복사본 1 (로컬) -->
-  <rect x="220" y="80" width="120" height="80" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="10"/>
-  <text x="280" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="white">복사본 1</text>
-  <text x="280" y="125" text-anchor="middle" font-size="11" fill="white">EBS Snapshots</text>
-  <text x="280" y="140" text-anchor="middle" font-size="11" fill="white">RDS Snapshots</text>
-  <text x="280" y="155" text-anchor="middle" font-size="11" fill="white">동일 리전</text>
-  
-  <!-- 복사본 2 (다른 미디어) -->
-  <rect x="390" y="80" width="120" height="80" fill="#27ae60" stroke="#229954" stroke-width="2" rx="10"/>
-  <text x="450" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="white">복사본 2</text>
-  <text x="450" y="125" text-anchor="middle" font-size="11" fill="white">S3 Standard</text>
-  <text x="450" y="140" text-anchor="middle" font-size="11" fill="white">AWS Backup</text>
-  <text x="450" y="155" text-anchor="middle" font-size="11" fill="white">다른 스토리지</text>
-  
-  <!-- 복사본 3 (오프사이트) -->
-  <rect x="560" y="80" width="120" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
-  <text x="620" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="white">복사본 3</text>
-  <text x="620" y="125" text-anchor="middle" font-size="11" fill="white">크로스 리전</text>
-  <text x="620" y="140" text-anchor="middle" font-size="11" fill="white">S3 Glacier</text>
-  <text x="620" y="155" text-anchor="middle" font-size="11" fill="white">오프사이트</text>
-  
-  <!-- 화살표 -->
-  <defs>
-    <marker id="backupArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
-    </marker>
-  </defs>
-  
-  <line x1="170" y1="120" x2="220" y2="120" stroke="#34495e" stroke-width="3" marker-end="url(#backupArrow)"/>
-  <line x1="340" y1="120" x2="390" y2="120" stroke="#34495e" stroke-width="3" marker-end="url(#backupArrow)"/>
-  <line x1="510" y1="120" x2="560" y2="120" stroke="#34495e" stroke-width="3" marker-end="url(#backupArrow)"/>
-  
-  <!-- 복구 시나리오 -->
-  <rect x="50" y="200" width="680" height="250" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
+![3-2-1 백업 전략 AWS 구현 아키텍처](images/3-2-1-backup-strategy-architecture.svg) height="250" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
   <text x="390" y="225" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">복구 시나리오별 전략</text>
   
   <!-- 시나리오 1: 파일 손실 -->
@@ -378,76 +266,7 @@ S3 백업:
 
 ### 1. CloudFormation을 통한 백업 인프라 자동화
 
-<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
-  <!-- 배경 -->
-  <rect width="800" height="400" fill="#f8f9fa"/>
-  
-  <!-- 제목 -->
-  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">CloudFormation 기반 백업 인프라 자동화</text>
-  
-  <!-- CloudFormation -->
-  <rect x="50" y="80" width="150" height="80" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="10"/>
-  <text x="125" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">CloudFormation</text>
-  <text x="125" y="130" text-anchor="middle" font-size="11" fill="white">IaC 템플릿</text>
-  <text x="125" y="145" text-anchor="middle" font-size="11" fill="white">자동 배포</text>
-  
-  <!-- AWS Backup -->
-  <rect x="250" y="60" width="120" height="60" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8"/>
-  <text x="310" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">AWS Backup</text>
-  <text x="310" y="105" text-anchor="middle" font-size="10" fill="white">백업 계획</text>
-  
-  <!-- DLM -->
-  <rect x="250" y="140" width="120" height="60" fill="#27ae60" stroke="#229954" stroke-width="2" rx="8"/>
-  <text x="310" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="white">DLM</text>
-  <text x="310" y="185" text-anchor="middle" font-size="10" fill="white">스냅샷 관리</text>
-  
-  <!-- S3 Lifecycle -->
-  <rect x="250" y="220" width="120" height="60" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="8"/>
-  <text x="310" y="245" text-anchor="middle" font-size="12" font-weight="bold" fill="white">S3 Lifecycle</text>
-  <text x="310" y="265" text-anchor="middle" font-size="10" fill="white">아카이브 정책</text>
-  
-  <!-- IAM Roles -->
-  <rect x="250" y="300" width="120" height="60" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="8"/>
-  <text x="310" y="325" text-anchor="middle" font-size="12" font-weight="bold" fill="white">IAM Roles</text>
-  <text x="310" y="345" text-anchor="middle" font-size="10" fill="white">권한 관리</text>
-  
-  <!-- 모니터링 -->
-  <rect x="420" y="80" width="150" height="80" fill="#34495e" stroke="#2c3e50" stroke-width="2" rx="10"/>
-  <text x="495" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="white">모니터링</text>
-  <text x="495" y="130" text-anchor="middle" font-size="11" fill="white">CloudWatch</text>
-  <text x="495" y="145" text-anchor="middle" font-size="11" fill="white">SNS 알림</text>
-  
-  <!-- 자동화 결과 -->
-  <rect x="620" y="80" width="150" height="280" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="1" rx="10"/>
-  <text x="695" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">자동화 효과</text>
-  
-  <text x="630" y="130" font-size="11" fill="#27ae60">✓ 일관된 백업 정책</text>
-  <text x="630" y="150" font-size="11" fill="#27ae60">✓ 인적 오류 제거</text>
-  <text x="630" y="170" font-size="11" fill="#27ae60">✓ 규정 준수 보장</text>
-  <text x="630" y="190" font-size="11" fill="#27ae60">✓ 비용 투명성</text>
-  <text x="630" y="210" font-size="11" fill="#27ae60">✓ 신속한 배포</text>
-  <text x="630" y="230" font-size="11" fill="#27ae60">✓ 버전 관리</text>
-  <text x="630" y="250" font-size="11" fill="#27ae60">✓ 롤백 가능</text>
-  
-  <text x="695" y="280" text-anchor="middle" font-size="12" font-weight="bold" fill="#e74c3c">관리 비용</text>
-  <text x="695" y="300" text-anchor="middle" font-size="11" fill="#e74c3c">90% 절감</text>
-  
-  <text x="695" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#3498db">배포 시간</text>
-  <text x="695" y="350" text-anchor="middle" font-size="11" fill="#3498db">95% 단축</text>
-  
-  <!-- 연결선 -->
-  <defs>
-    <marker id="autoArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
-    </marker>
-  </defs>
-  
-  <line x1="200" y1="120" x2="250" y2="90" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
-  <line x1="200" y1="120" x2="250" y2="170" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
-  <line x1="200" y1="120" x2="250" y2="250" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
-  <line x1="200" y1="120" x2="250" y2="330" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
-  <line x1="370" y1="180" x2="420" y2="120" stroke="#34495e" stroke-width="2" marker-end="url(#autoArrow)"/>
-</svg>
+![CloudFormation 기반 백업 인프라 자동화](images/cloudformation-backup-automation.svg)
 
 #### CloudFormation 템플릿 예시
 ```yaml
@@ -776,6 +595,20 @@ C) 써드파티 백업 솔루션 도입
 D) 수동 백업으로 비용 절감
 
 **정답 및 해설은 별도 파일에서 확인하세요: [quiz-answers-day2.md](quiz-answers-day2.md)**
+
+## 💡 실무 팁
+
+### 백업 전략 설계 원칙
+1. **RTO/RPO 정의**: 비즈니스 요구사항에 맞는 복구 목표 설정
+2. **비용 vs 위험**: 백업 비용과 데이터 손실 위험의 균형점 찾기
+3. **자동화 우선**: 인적 오류 방지를 위한 자동화 구현
+4. **정기 테스트**: 백업 복구 테스트로 실효성 검증
+
+### 비용 최적화 체크리스트
+1. **보존 기간 최적화**: 비즈니스 요구사항에 맞는 최소 보존 기간
+2. **스토리지 클래스 활용**: 액세스 패턴에 따른 적절한 클래스 선택
+3. **중복 제거**: 불필요한 백업 정리 및 중복 데이터 제거
+4. **모니터링**: 백업 비용 추적 및 이상 징후 감지
 
 ### 3. AWS DataSync + 온프레미스 백업 최적화
 
