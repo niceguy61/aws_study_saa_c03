@@ -924,10 +924,10 @@ def generate_lifecycle_optimization_report():
 
 가장 비용 효율적인 수명 주기 정책은?
 
-A) 30일 후 Standard-IA, 90일 후 Glacier Instant Retrieval, 730일 후 삭제
-B) 30일 후 Standard-IA, 90일 후 Glacier Flexible Retrieval, 730일 후 삭제  
-C) 즉시 Intelligent Tiering 적용, 730일 후 삭제
-D) 30일 후 One Zone-IA, 90일 후 Deep Archive, 730일 후 삭제
+- A. 30일 후 Standard-IA, 90일 후 Glacier Instant Retrieval, 730일 후 삭제
+- B. 30일 후 Standard-IA, 90일 후 Glacier Flexible Retrieval, 730일 후 삭제  
+- C. 즉시 Intelligent Tiering 적용, 730일 후 삭제
+- D. 30일 후 One Zone-IA, 90일 후 Deep Archive, 730일 후 삭제
 
 ### 문제 2 (복수 응답형)
 **MediaStream**은 동영상 콘텐츠 플랫폼을 운영하며 S3 버전 관리를 사용합니다. 다음 요구사항을 만족하는 수명 주기 정책을 선택하세요. (2개 선택)
@@ -937,11 +937,11 @@ D) 30일 후 One Zone-IA, 90일 후 Deep Archive, 730일 후 삭제
 - **스토리지 최적화**: 이전 버전의 비용을 최대한 절감하고 싶음
 - **멀티파트 업로드**: 실패한 업로드가 많아 정리 필요
 
-A) 현재 버전은 30일 후 Standard-IA로 전환
-B) 이전 버전은 즉시 Standard-IA로 전환
-C) 이전 버전은 90일 후 Glacier Flexible Retrieval로 전환
-D) 불완전한 멀티파트 업로드는 7일 후 자동 삭제
-E) 모든 버전에 Intelligent Tiering 적용
+- A. 현재 버전은 30일 후 Standard-IA로 전환
+- B. 이전 버전은 즉시 Standard-IA로 전환
+- C. 이전 버전은 90일 후 Glacier Flexible Retrieval로 전환
+- D. 불완전한 멀티파트 업로드는 7일 후 자동 삭제
+- E. 모든 버전에 Intelligent Tiering 적용
 
 ### 문제 3 (선다형)
 **FinanceBank**는 거래 기록을 S3에 저장하며 다음과 같은 상황입니다:
@@ -953,10 +953,10 @@ E) 모든 버전에 Intelligent Tiering 적용
 
 태그 기반 수명 주기 정책으로 가장 적절한 전략은?
 
-A) 1년 후 Standard-IA, 3년 후 Glacier Flexible Retrieval
-B) 1년 후 Glacier Instant Retrieval, 3년 후 Deep Archive
-C) 6개월 후 Standard-IA, 1년 후 Deep Archive
-D) 즉시 Intelligent Tiering 적용
+- A. 1년 후 Standard-IA, 3년 후 Glacier Flexible Retrieval
+- B. 1년 후 Glacier Instant Retrieval, 3년 후 Deep Archive
+- C. 6개월 후 Standard-IA, 1년 후 Deep Archive
+- D. 즉시 Intelligent Tiering 적용
 
 **정답 및 해설은 별도 파일에서 확인하세요: [quiz-answers-day2.md](quiz-answers-day2.md)**
 
