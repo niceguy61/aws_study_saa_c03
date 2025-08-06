@@ -10,26 +10,9 @@
 
 ## 🎯 클라우드 아키텍처 설계 원칙
 
-![Design Principles](images/design-principles.svg)
 
 ### 1. 단일 장애점 제거 (Eliminate Single Points of Failure)
-
-```mermaid
-graph TB
-    subgraph "❌ 단일 장애점 존재"
-        A1[사용자] --> B1[단일 로드밸런서]
-        B1 --> C1[단일 웹서버]
-        C1 --> D1[단일 데이터베이스]
-        B1 --> E1[❌ 장애 시 전체 서비스 중단]
-    end
     
-    subgraph "✅ 단일 장애점 제거"
-        A2[사용자] --> B2[ALB Multi-AZ]
-        B2 --> C2[Auto Scaling Group]
-        C2 --> D2[EC2 인스턴스들]
-        D2 --> E2[RDS Multi-AZ]
-        E2 --> F2[✅ 고가용성 달성]
-    end
 ```
 
 #### 실제 구현 전략
@@ -75,7 +58,6 @@ graph LR
     end
 ```
 
-#### 확장성 패턴
 **강사 설명 포인트:**
 ```
 확장성 설계 패턴:
@@ -160,20 +142,6 @@ Uber의 마이크로서비스 전환 사례:
 ### 4. 보안 우선 설계 (Security by Design)
 
 #### 심층 방어 전략
-```mermaid
-graph TB
-    A[인터넷] --> B[WAF/Shield]
-    B --> C[CloudFront]
-    C --> D[ALB]
-    D --> E[VPC]
-    E --> F[Private Subnet]
-    F --> G[Security Groups]
-    G --> H[EC2 Instances]
-    H --> I[IAM Roles]
-    I --> J[Encrypted Storage]
-    
-    K[각 계층별 보안 통제] --> L[Zero Trust 원칙]
-```
 
 **강사 설명 포인트:**
 ```
@@ -204,29 +172,8 @@ graph TB
 
 ## 🏗️ 아키텍처 패턴별 설계 가이드
 
-![Architecture Patterns](images/architecture-patterns.svg)
 
 ### 1. 3-Tier 아키텍처
-
-```mermaid
-graph TB
-    subgraph "Presentation Tier"
-        A[CloudFront] --> B[ALB]
-        B --> C[Web Servers]
-    end
-    
-    subgraph "Application Tier"
-        C --> D[App Servers]
-        D --> E[API Gateway]
-        E --> F[Lambda Functions]
-    end
-    
-    subgraph "Data Tier"
-        F --> G[RDS]
-        F --> H[DynamoDB]
-        F --> I[S3]
-    end
-```
 
 #### 적용 시나리오
 **강사 설명 포인트:**
@@ -253,24 +200,6 @@ AWS 구현:
 ```
 
 ### 2. 마이크로서비스 아키텍처
-
-```mermaid
-graph TB
-    A[API Gateway] --> B[User Service]
-    A --> C[Order Service]
-    A --> D[Payment Service]
-    A --> E[Inventory Service]
-    
-    B --> F[User DB]
-    C --> G[Order DB]
-    D --> H[Payment DB]
-    E --> I[Inventory DB]
-    
-    J[Event Bus] --> B
-    J --> C
-    J --> D
-    J --> E
-```
 
 #### 설계 고려사항
 **강사 설명 포인트:**
@@ -305,19 +234,6 @@ AWS 서비스 매핑:
 ```
 
 ### 3. 서버리스 아키텍처
-
-```mermaid
-graph TB
-    A[CloudFront] --> B[S3 Static Website]
-    B --> C[API Gateway]
-    C --> D[Lambda Functions]
-    D --> E[DynamoDB]
-    D --> F[S3]
-    
-    G[EventBridge] --> D
-    H[SQS] --> D
-    I[SNS] --> D
-```
 
 #### 서버리스 설계 패턴
 **강사 설명 포인트:**
@@ -407,9 +323,7 @@ graph TB
 
 #### ADR 템플릿
 ```
-제목: [결정 번호] [간단한 제목]
 
-상태: [제안됨 | 승인됨 | 폐기됨 | 대체됨]
 
 컨텍스트:
 - 현재 상황 설명
@@ -473,7 +387,6 @@ ADR 예시: 데이터베이스 선택
 
 ## 🎯 SAA-C03 시험 빈출 패턴 및 Best Practices
 
-![Exam Patterns](images/exam-patterns.svg)
 
 ### 핵심 설계 원칙 (시험 빈출)
 ```
@@ -688,28 +601,12 @@ AWS 서비스 활용:
 
 ### 아키텍처 설계 체크리스트
 1. **요구사항 분석**
-   - [ ] 기능 요구사항 명확화
-   - [ ] 비기능 요구사항 정의 (성능, 가용성, 보안)
-   - [ ] 제약 조건 식별 (예산, 기술, 규정)
-   - [ ] 확장성 요구사항 분석
 
 2. **아키텍처 선택**
-   - [ ] 트래픽 패턴 분석
-   - [ ] 팀 역량 및 구조 고려
-   - [ ] 비용 예산 검토
-   - [ ] 기술 스택 호환성 확인
 
 3. **설계 검증**
-   - [ ] 확장성 테스트 계획
-   - [ ] 장애 시나리오 검토
-   - [ ] 보안 위험 평가
-   - [ ] 성능 벤치마크 설정
 
 4. **운영 고려사항**
-   - [ ] 모니터링 및 로깅 전략
-   - [ ] 배포 및 롤백 계획
-   - [ ] 재해 복구 전략
-   - [ ] 비용 모니터링 설정
 
 ### 일반적인 설계 실수와 해결방안
 ```
@@ -735,16 +632,7 @@ AWS 서비스 활용:
 ## 🔗 AWS 공식 문서 참고 자료
 
 ### 아키텍처 설계 가이드
-- [AWS 아키텍처 센터](https://aws.amazon.com/architecture/)
-- [Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
-- [클라우드 설계 패턴](https://aws.amazon.com/architecture/reference-architecture-diagrams/)
 
 ### 서비스별 아키텍처 가이드
-- [마이크로서비스 아키텍처](https://aws.amazon.com/microservices/)
-- [서버리스 아키텍처](https://aws.amazon.com/serverless/)
-- [컨테이너 아키텍처](https://aws.amazon.com/containers/)
 
 ### 시험 준비 자료
-- [SAA-C03 시험 가이드](https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Exam-Guide.pdf)
-- [AWS 아키텍처 모범 사례](https://aws.amazon.com/architecture/reference-architecture-diagrams/)
-- [AWS 설계 원칙 백서](https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html)

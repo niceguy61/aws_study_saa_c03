@@ -62,20 +62,6 @@ graph TB
 ### 핵심 원칙: "코드로 모든 것을 관리하라"
 
 #### 설계 원칙
-```mermaid
-graph LR
-    A[운영 우수성] --> B[코드로 운영 수행]
-    A --> C[문서화 자동화]
-    A --> D[작은 변경 빈번히]
-    A --> E[운영 절차 정기 개선]
-    A --> F[장애 예상 및 학습]
-    
-    B --> B1[Infrastructure as Code]
-    C --> C1[자동 문서 생성]
-    D --> D1[CI/CD 파이프라인]
-    E --> E1[정기 리뷰 및 개선]
-    F --> F1[Game Days, 장애 훈련]
-```
 
 #### 실제 구현 사례: Netflix의 Chaos Engineering
 **강사 설명 포인트:**
@@ -130,27 +116,6 @@ Netflix의 운영 우수성 사례:
 ### 핵심 원칙: "심층 방어 전략"
 
 #### 보안 계층 구조
-```mermaid
-graph TB
-    subgraph "심층 방어 (Defense in Depth)"
-        A[사용자] --> B[WAF/Shield]
-        B --> C[CloudFront]
-        C --> D[Load Balancer]
-        D --> E[VPC/Security Groups]
-        E --> F[EC2/Container]
-        F --> G[Application Security]
-        G --> H[Database Encryption]
-        H --> I[Storage Encryption]
-    end
-    
-    subgraph "보안 영역"
-        J[Identity & Access] --> J1[IAM, Cognito]
-        K[Detective Controls] --> K1[CloudTrail, GuardDuty]
-        L[Infrastructure Protection] --> L1[VPC, Security Groups]
-        M[Data Protection] --> M1[KMS, Certificate Manager]
-        N[Incident Response] --> N1[Systems Manager, Lambda]
-    end
-```
 
 #### 실제 구현 사례: Capital One의 클라우드 보안
 **강사 설명 포인트:**
@@ -210,29 +175,6 @@ Capital One의 보안 혁신 (2015-2020):
 ### 핵심 원칙: "장애를 가정하고 설계하라"
 
 #### 안정성 설계 패턴
-```mermaid
-graph TB
-    A[안정성 설계] --> B[장애 격리]
-    A --> C[자동 복구]
-    A --> D[수평 확장]
-    A --> E[변경 관리]
-    
-    B --> B1[Multi-AZ 배포]
-    B --> B2[Circuit Breaker]
-    B --> B3[Bulkhead Pattern]
-    
-    C --> C1[Auto Scaling]
-    C --> C2[Health Check]
-    C --> C3[Self-Healing]
-    
-    D --> D1[Stateless Design]
-    D --> D2[Load Balancing]
-    D --> D3[Database Sharding]
-    
-    E --> E1[Blue-Green 배포]
-    E --> E2[Canary 배포]
-    E --> E3[Feature Flags]
-```
 
 #### 실제 구현 사례: Amazon의 장애 대응
 **강사 설명 포인트:**
@@ -292,29 +234,6 @@ Amazon의 안정성 철학:
 ### 핵심 원칙: "적재적소에 적절한 기술"
 
 #### 성능 최적화 영역
-```mermaid
-graph TB
-    A[성능 효율성] --> B[컴퓨팅]
-    A --> C[스토리지]
-    A --> D[데이터베이스]
-    A --> E[네트워크]
-    
-    B --> B1[인스턴스 유형 선택]
-    B --> B2[Auto Scaling]
-    B --> B3[서버리스]
-    
-    C --> C1[스토리지 유형 최적화]
-    C --> C2[캐싱 전략]
-    C --> C3[데이터 압축]
-    
-    D --> D1[읽기 복제본]
-    D --> D2[인덱스 최적화]
-    D --> D3[파티셔닝]
-    
-    E --> E1[CDN 활용]
-    E --> E2[지역별 배포]
-    E --> E3[프로토콜 최적화]
-```
 
 #### 실제 구현 사례: Spotify의 성능 최적화
 **강사 설명 포인트:**
@@ -374,28 +293,6 @@ Spotify의 성능 최적화 여정:
 ### 핵심 원칙: "사용한 만큼만 지불하고 효율성 극대화"
 
 #### 비용 최적화 전략
-```mermaid
-graph TB
-    A[비용 최적화] --> B[Right Sizing]
-    A --> C[구매 옵션 최적화]
-    A --> D[아키텍처 최적화]
-    A --> E[지속적 모니터링]
-    
-    B --> B1[사용량 기반 크기 조정]
-    B --> B2[불필요한 리소스 제거]
-    
-    C --> C1[Reserved Instances]
-    C --> C2[Savings Plans]
-    C --> C3[Spot Instances]
-    
-    D --> D1[서버리스 활용]
-    D --> D2[관리형 서비스 사용]
-    D --> D3[데이터 전송 최적화]
-    
-    E --> E1[Cost Explorer]
-    E --> E2[AWS Budgets]
-    E --> E3[Trusted Advisor]
-```
 
 #### 실제 구현 사례: Airbnb의 비용 최적화
 **강사 설명 포인트:**

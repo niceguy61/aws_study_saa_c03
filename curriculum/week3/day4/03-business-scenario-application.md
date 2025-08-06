@@ -37,6 +37,23 @@
 
 #### 1단계: 요구사항 분석
 **강사 설명 포인트:**
+```mermaid
+graph TB
+    A[비즈니스 요구사항] --> B[기능 요구사항]
+    A --> C[비기능 요구사항]
+    
+    B --> B1[상품 카탈로그]
+    B --> B2[주문 처리]
+    B --> B3[결제 시스템]
+    B --> B4[재고 관리]
+    B --> B5[사용자 관리]
+    
+    C --> C1[성능: 응답시간 < 2초]
+    C --> C2[확장성: 20배 트래픽 대응]
+    C --> C3[가용성: 99.99%]
+    C --> C4[보안: PCI DSS 준수]
+    C --> C5[글로벌: 다중 리전]
+```
 ```
 비즈니스 요구사항 → 기술 요구사항 변환:
 
@@ -87,7 +104,6 @@ graph TB
     end
 ```
 
-#### 3단계: 서비스 매핑
 **강사 설명 포인트:**
 ```
 Frontend Layer:
@@ -181,33 +197,6 @@ PCI DSS 준수:
 ### 아키텍처 설계
 
 #### 고가용성 아키텍처
-```mermaid
-graph TB
-    subgraph "Edge Security"
-        A[CloudFront] --> B[WAF + Shield Advanced]
-        B --> C[API Gateway]
-    end
-    
-    subgraph "Processing Layer"
-        C --> D[Lambda Functions]
-        D --> E[Kinesis Data Streams]
-        E --> F[Kinesis Analytics]
-        F --> G[SageMaker]
-    end
-    
-    subgraph "Data Layer"
-        D --> H[DynamoDB Global Tables]
-        D --> I[Aurora Global Database]
-        G --> J[S3 + Glacier]
-        G --> K[Redshift]
-    end
-    
-    subgraph "Security & Compliance"
-        L[CloudHSM] --> D
-        M[CloudTrail] --> N[CloudWatch]
-        O[Config] --> P[Security Hub]
-    end
-```
 
 #### 핵심 기술 구현
 **강사 설명 포인트:**
@@ -288,33 +277,6 @@ graph TB
 ### 아키텍처 설계
 
 #### 글로벌 콘텐츠 배포
-```mermaid
-graph TB
-    subgraph "Content Ingestion"
-        A[Content Upload] --> B[MediaConvert]
-        B --> C[Multiple Formats]
-        C --> D[S3 Origin]
-    end
-    
-    subgraph "Global Distribution"
-        D --> E[CloudFront]
-        E --> F[Edge Locations]
-        F --> G[End Users]
-    end
-    
-    subgraph "Live Streaming"
-        H[Live Input] --> I[Elemental MediaLive]
-        I --> J[MediaPackage]
-        J --> K[CloudFront]
-    end
-    
-    subgraph "Analytics & Recommendations"
-        G --> L[Kinesis Data Streams]
-        L --> M[Lambda]
-        M --> N[DynamoDB]
-        N --> O[SageMaker]
-    end
-```
 
 #### 핵심 기술 구현
 **강사 설명 포인트:**
@@ -613,38 +575,6 @@ D) EKS + ElastiCache + NLB
 - [AWS 백서 모음](https://aws.amazon.com/whitepapers/)
 
 #### 2단계: 아키텍처 설계
-```mermaid
-graph TB
-    subgraph "Global Infrastructure"
-        A[Route 53] --> B[CloudFront]
-        B --> C[WAF]
-    end
-    
-    subgraph "Korea Region"
-        C --> D[ALB]
-        D --> E[Auto Scaling Group]
-        E --> F[EC2 Instances]
-        F --> G[ElastiCache]
-        F --> H[RDS Multi-AZ]
-        
-        I[API Gateway] --> J[Lambda Functions]
-        J --> K[DynamoDB]
-        J --> L[SQS]
-        L --> M[Order Processing]
-    end
-    
-    subgraph "Japan Region"
-        N[ALB] --> O[Auto Scaling Group]
-        O --> P[EC2 Instances]
-        P --> Q[RDS Read Replica]
-    end
-    
-    subgraph "Payment Processing"
-        R[Payment Gateway] --> S[Lambda]
-        S --> T[RDS Encrypted]
-        S --> U[CloudHSM]
-    end
-```
 
 #### 3단계: 서비스별 상세 설계
 **강사 설명 포인트:**
@@ -705,21 +635,6 @@ graph TB
 ### 아키텍처 설계
 
 #### 콘텐츠 처리 파이프라인
-```mermaid
-graph TB
-    A[콘텐츠 업로드] --> B[S3 Bucket]
-    B --> C[Lambda Trigger]
-    C --> D[MediaConvert]
-    D --> E[Multiple Formats]
-    E --> F[S3 Distribution]
-    
-    G[Metadata] --> H[DynamoDB]
-    I[Thumbnails] --> J[Rekognition]
-    J --> K[Auto Thumbnails]
-    
-    L[Quality Check] --> M[Step Functions]
-    M --> N[Approval Workflow]
-```
 
 #### 스트리밍 아키텍처
 **강사 설명 포인트:**
@@ -781,31 +696,6 @@ graph TB
 ### 보안 중심 아키텍처
 
 #### 보안 계층 설계
-```mermaid
-graph TB
-    subgraph "DMZ"
-        A[WAF] --> B[ALB]
-        B --> C[API Gateway]
-    end
-    
-    subgraph "Application Tier"
-        C --> D[Lambda Functions]
-        D --> E[VPC Endpoints]
-    end
-    
-    subgraph "Data Tier"
-        E --> F[RDS Encrypted]
-        E --> G[DynamoDB Encrypted]
-        F --> H[KMS]
-        G --> H
-    end
-    
-    subgraph "Monitoring"
-        I[CloudTrail] --> J[CloudWatch]
-        K[GuardDuty] --> L[Security Hub]
-        M[Config] --> N[Compliance Dashboard]
-    end
-```
 
 #### 규정 준수 아키텍처
 **강사 설명 포인트:**
@@ -873,31 +763,6 @@ graph TB
 ### 실시간 게임 아키텍처
 
 #### 게임 서버 아키텍처
-```mermaid
-graph TB
-    subgraph "Client Layer"
-        A[Mobile Game Client]
-        B[Unity/Unreal Engine]
-    end
-    
-    subgraph "Game Services"
-        C[GameLift] --> D[Game Servers]
-        E[API Gateway] --> F[Lambda Functions]
-        F --> G[DynamoDB]
-    end
-    
-    subgraph "Real-time Features"
-        H[ElastiCache] --> I[Leaderboard]
-        J[Kinesis] --> K[Real-time Analytics]
-        L[AppSync] --> M[Real-time Updates]
-    end
-    
-    subgraph "Backend Services"
-        N[Cognito] --> O[Player Authentication]
-        P[S3] --> Q[Game Assets]
-        R[CloudFront] --> S[Asset Distribution]
-    end
-```
 
 #### 실시간 처리 최적화
 **강사 설명 포인트:**
