@@ -1,0 +1,335 @@
+<svg width="1000" height="900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="examGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#232F3E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#131A22;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="patternGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9900;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6600;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="correctGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="wrongGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C62828;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1000" height="900" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#232F3E">
+    SAA-C03 시험 빈출 아키텍처 패턴
+  </text>
+  
+  <!-- Pattern 1: High Availability Web Application -->
+  <g transform="translate(50, 70)">
+    <rect x="0" y="0" width="450" height="200" rx="10" fill="url(#patternGradient)" filter="url(#shadow)"/>
+    <text x="225" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      패턴 1: 고가용성 웹 애플리케이션
+    </text>
+    
+    <!-- Architecture Diagram -->
+    <g transform="translate(20, 40)">
+      <!-- Internet -->
+      <ellipse cx="200" cy="20" rx="30" ry="10" fill="#666"/>
+      <text x="200" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">Internet</text>
+      
+      <!-- CloudFront -->
+      <rect x="170" y="40" width="60" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="200" y="53" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">CloudFront</text>
+      
+      <!-- ALB -->
+      <rect x="170" y="70" width="60" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="200" y="83" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">ALB</text>
+      
+      <!-- Multi-AZ EC2 -->
+      <rect x="120" y="100" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="145" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">EC2 (AZ-a)</text>
+      
+      <rect x="230" y="100" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="255" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">EC2 (AZ-b)</text>
+      
+      <!-- RDS Multi-AZ -->
+      <rect x="170" y="130" width="60" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="200" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">RDS Multi-AZ</text>
+      
+      <!-- Arrows -->
+      <path d="M 200 30 L 200 40" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <path d="M 200 60 L 200 70" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <path d="M 180 90 L 160 100" stroke="white" stroke-width="1.5"/>
+      <path d="M 220 90 L 240 100" stroke="white" stroke-width="1.5"/>
+      <path d="M 170 120 L 190 130" stroke="white" stroke-width="1.5"/>
+      <path d="M 230 120 L 210 130" stroke="white" stroke-width="1.5"/>
+    </g>
+    
+    <!-- Key Points -->
+    <g transform="translate(300, 50)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">핵심 포인트:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">✅ Multi-AZ 배포</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">✅ Auto Scaling Group</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">✅ Application Load Balancer</text>
+      <text x="0" y="80" font-family="Arial, sans-serif" font-size="10" fill="white">✅ RDS Multi-AZ</text>
+      <text x="0" y="95" font-family="Arial, sans-serif" font-size="10" fill="white">✅ CloudFront CDN</text>
+      <text x="0" y="110" font-family="Arial, sans-serif" font-size="10" fill="white">✅ Security Groups</text>
+      <text x="0" y="125" font-family="Arial, sans-serif" font-size="10" fill="white">✅ VPC with Public/Private Subnets</text>
+    </g>
+  </g>
+  
+  <!-- Pattern 2: Serverless Data Processing -->
+  <g transform="translate(520, 70)">
+    <rect x="0" y="0" width="430" height="200" rx="10" fill="url(#patternGradient)" filter="url(#shadow)"/>
+    <text x="215" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      패턴 2: 서버리스 데이터 처리
+    </text>
+    
+    <!-- Architecture Diagram -->
+    <g transform="translate(20, 40)">
+      <!-- S3 -->
+      <rect x="20" y="20" width="40" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="40" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">S3</text>
+      
+      <!-- Lambda -->
+      <rect x="80" y="20" width="40" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="100" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Lambda</text>
+      
+      <!-- SQS -->
+      <rect x="140" y="20" width="40" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="160" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">SQS</text>
+      
+      <!-- Lambda -->
+      <rect x="200" y="20" width="40" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="220" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Lambda</text>
+      
+      <!-- DynamoDB -->
+      <rect x="260" y="20" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="285" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">DynamoDB</text>
+      
+      <!-- Kinesis -->
+      <rect x="80" y="60" width="40" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="100" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Kinesis</text>
+      
+      <!-- Lambda -->
+      <rect x="140" y="60" width="40" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="160" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Lambda</text>
+      
+      <!-- S3 -->
+      <rect x="200" y="60" width="40" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="220" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">S3</text>
+      
+      <!-- Arrows -->
+      <path d="M 60 30 L 80 30" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <path d="M 120 30 L 140 30" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <path d="M 180 30 L 200 30" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <path d="M 240 30 L 260 30" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      
+      <path d="M 120 70 L 140 70" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <path d="M 180 70 L 200 70" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+    </g>
+    
+    <!-- Key Points -->
+    <g transform="translate(20, 110)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">핵심 포인트:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">✅ 이벤트 기반 아키텍처</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">✅ 서버리스 컴퓨팅</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">✅ 관리형 서비스 활용</text>
+      
+      <text x="200" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">✅ 자동 확장</text>
+      <text x="200" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">✅ 사용량 기반 과금</text>
+      <text x="200" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">✅ 운영 부담 최소화</text>
+    </g>
+  </g>
+  
+  <!-- Pattern 3: Disaster Recovery -->
+  <g transform="translate(50, 300)">
+    <rect x="0" y="0" width="450" height="180" rx="10" fill="url(#patternGradient)" filter="url(#shadow)"/>
+    <text x="225" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      패턴 3: 재해 복구 (Disaster Recovery)
+    </text>
+    
+    <!-- Primary Region -->
+    <g transform="translate(20, 40)">
+      <rect x="0" y="0" width="180" height="100" rx="5" fill="rgba(76, 175, 80, 0.3)" stroke="url(#correctGradient)" stroke-width="2"/>
+      <text x="90" y="15" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">Primary Region (us-east-1)</text>
+      
+      <rect x="20" y="25" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="45" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">EC2 Instances</text>
+      
+      <rect x="110" y="25" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="135" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">RDS Primary</text>
+      
+      <rect x="20" y="55" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="45" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">S3 Bucket</text>
+      
+      <rect x="110" y="55" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="135" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">EBS Snapshots</text>
+    </g>
+    
+    <!-- DR Region -->
+    <g transform="translate(250, 40)">
+      <rect x="0" y="0" width="180" height="100" rx="5" fill="rgba(255, 152, 0, 0.3)" stroke="url(#patternGradient)" stroke-width="2"/>
+      <text x="90" y="15" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">DR Region (us-west-2)</text>
+      
+      <rect x="20" y="25" width="50" height="20" rx="3" fill="#666"/>
+      <text x="45" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">AMI (Standby)</text>
+      
+      <rect x="110" y="25" width="50" height="20" rx="3" fill="url(#patternGradient)"/>
+      <text x="135" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">RDS Read Replica</text>
+      
+      <rect x="20" y="55" width="50" height="20" rx="3" fill="url(#patternGradient)"/>
+      <text x="45" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">S3 CRR</text>
+      
+      <rect x="110" y="55" width="50" height="20" rx="3" fill="#666"/>
+      <text x="135" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">EBS Snapshots</text>
+    </g>
+    
+    <!-- Replication Arrows -->
+    <path d="M 200 65 L 250 65" stroke="white" stroke-width="3" stroke-dasharray="5,5" marker-end="url(#whiteArrow)"/>
+    <text x="225" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">복제</text>
+    
+    <!-- Key Points -->
+    <g transform="translate(20, 150)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">DR 전략:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">• Pilot Light: 최소 인프라 유지</text>
+      <text x="200" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">• Warm Standby: 축소된 환경 운영</text>
+    </g>
+  </g>
+  
+  <!-- Pattern 4: Microservices with Containers -->
+  <g transform="translate(520, 300)">
+    <rect x="0" y="0" width="430" height="180" rx="10" fill="url(#patternGradient)" filter="url(#shadow)"/>
+    <text x="215" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      패턴 4: 컨테이너 기반 마이크로서비스
+    </text>
+    
+    <!-- Architecture -->
+    <g transform="translate(20, 40)">
+      <!-- ALB -->
+      <rect x="150" y="10" width="60" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="180" y="23" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">ALB</text>
+      
+      <!-- ECS Cluster -->
+      <rect x="50" y="40" width="260" height="80" rx="5" fill="rgba(33, 150, 243, 0.3)" stroke="url(#correctGradient)" stroke-width="2"/>
+      <text x="180" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">ECS Cluster</text>
+      
+      <!-- Services -->
+      <rect x="70" y="65" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="95" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">User Service</text>
+      
+      <rect x="130" y="65" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="155" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">Order Service</text>
+      
+      <rect x="190" y="65" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="215" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">Payment Service</text>
+      
+      <rect x="250" y="65" width="50" height="20" rx="3" fill="url(#correctGradient)"/>
+      <text x="275" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">Inventory Service</text>
+      
+      <!-- Auto Scaling -->
+      <rect x="70" y="90" width="50" height="15" rx="2" fill="#666"/>
+      <text x="95" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">Auto Scaling</text>
+      
+      <rect x="130" y="90" width="50" height="15" rx="2" fill="#666"/>
+      <text x="155" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">Auto Scaling</text>
+      
+      <rect x="190" y="90" width="50" height="15" rx="2" fill="#666"/>
+      <text x="215" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">Auto Scaling</text>
+      
+      <rect x="250" y="90" width="50" height="15" rx="2" fill="#666"/>
+      <text x="275" y="100" text-anchor="middle" font-family, sans-serif" font-size="7" fill="white">Auto Scaling</text>
+      
+      <!-- Arrows -->
+      <path d="M 160 30 L 120 40" stroke="white" stroke-width="1.5"/>
+      <path d="M 180 30 L 155 40" stroke="white" stroke-width="1.5"/>
+      <path d="M 200 30 L 215 40" stroke="white" stroke-width="1.5"/>
+      <path d="M 220 30 L 250 40" stroke="white" stroke-width="1.5"/>
+    </g>
+    
+    <!-- Key Points -->
+    <g transform="translate(350, 50)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">핵심 포인트:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">✅ ECS/EKS</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">✅ Service Discovery</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">✅ Auto Scaling</text>
+      <text x="0" y="80" font-family="Arial, sans-serif" font-size="10" fill="white">✅ Load Balancing</text>
+      <text x="0" y="95" font-family="Arial, sans-serif" font-size="10" fill="white">✅ Health Checks</text>
+    </g>
+  </g>
+  
+  <!-- Common Exam Questions -->
+  <g transform="translate(50, 510)">
+    <rect x="0" y="0" width="900" height="320" rx="10" fill="url(#examGradient)" filter="url(#shadow)"/>
+    <text x="450" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">
+      시험 빈출 문제 유형
+    </text>
+    
+    <!-- Question Type 1 -->
+    <g transform="translate(20, 50)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FF9900">
+        유형 1: 아키텍처 선택 문제
+      </text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="11" fill="white">
+        "회사에서 급격한 트래픽 증가에 대응할 수 있는 웹 애플리케이션을 설계해야 합니다."
+      </text>
+      
+      <text x="0" y="60" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4CAF50">정답 패턴:</text>
+      <text x="0" y="75" font-family="Arial, sans-serif" font-size="10" fill="white">• Auto Scaling Group + Application Load Balancer</text>
+      <text x="0" y="90" font-family="Arial, sans-serif" font-size="10" fill="white">• Multi-AZ 배포로 고가용성 확보</text>
+      <text x="0" y="105" font-family="Arial, sans-serif" font-size="10" fill="white">• CloudFront CDN으로 성능 최적화</text>
+      
+      <text x="450" y="60" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#F44336">오답 패턴:</text>
+      <text x="450" y="75" font-family="Arial, sans-serif" font-size="10" fill="white">• 단일 인스턴스 수직 확장</text>
+      <text x="450" y="90" font-family="Arial, sans-serif" font-size="10" fill="white">• 단일 AZ 배포</text>
+      <text x="450" y="105" font-family="Arial, sans-serif" font-size="10" fill="white">• 상태 저장 설계</text>
+    </g>
+    
+    <!-- Question Type 2 -->
+    <g transform="translate(20, 170)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FF9900">
+        유형 2: 비용 최적화 문제
+      </text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="11" fill="white">
+        "예측 가능한 워크로드에 대해 비용을 최적화하는 방법은?"
+      </text>
+      
+      <text x="0" y="60" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4CAF50">정답 패턴:</text>
+      <text x="0" y="75" font-family="Arial, sans-serif" font-size="10" fill="white">• Reserved Instances 또는 Savings Plans</text>
+      <text x="0" y="90" font-family="Arial, sans-serif" font-size="10" fill="white">• 적절한 인스턴스 타입 선택</text>
+      <text x="0" y="105" font-family="Arial, sans-serif" font-size="10" fill="white">• 스케줄링 기반 Auto Scaling</text>
+      
+      <text x="450" y="60" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#F44336">오답 패턴:</text>
+      <text x="450" y="75" font-family="Arial, sans-serif" font-size="10" fill="white">• On-Demand 인스턴스만 사용</text>
+      <text x="450" y="90" font-family="Arial, sans-serif" font-size="10" fill="white">• 과도한 인스턴스 크기</text>
+      <text x="450" y="105" font-family="Arial, sans-serif" font-size="10" fill="white">• 24/7 운영 (개발 환경)</text>
+    </g>
+    
+    <!-- Study Tips -->
+    <g transform="translate(20, 250)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FF9900">
+        시험 준비 팁
+      </text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#4CAF50">핵심 암기 사항:</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">• Well-Architected 5개 기둥과 설계 원칙</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">• 각 AWS 서비스의 적절한 사용 사례</text>
+      
+      <text x="450" y="35" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#4CAF50">문제 해결 전략:</text>
+      <text x="450" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">• 요구사항 키워드 파악 (고가용성, 비용 최적화 등)</text>
+      <text x="450" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">• 트레이드오프 고려 (성능 vs 비용, 보안 vs 편의성)</text>
+    </g>
+  </g>
+  
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="whiteArrow" markerWidth="8" markerHeight="6" 
+     refX="0" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="white" />
+    </marker>
+  </defs>
+</svg>

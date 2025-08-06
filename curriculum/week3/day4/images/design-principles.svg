@@ -1,0 +1,265 @@
+<svg width="900" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="principleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9900;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6600;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goodGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="badGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C62828;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="900" height="800" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#232F3E">
+    클라우드 아키텍처 설계 원칙
+  </text>
+  
+  <!-- Principle 1: Eliminate SPOF -->
+  <g transform="translate(50, 70)">
+    <rect x="0" y="0" width="380" height="150" rx="10" fill="url(#principleGradient)" filter="url(#shadow)"/>
+    <text x="190" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      1. 단일 장애점 제거 (Eliminate SPOF)
+    </text>
+    
+    <!-- Bad Example -->
+    <g transform="translate(20, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">❌ 잘못된 설계:</text>
+      <rect x="0" y="20" width="60" height="20" rx="3" fill="url(#badGradient)"/>
+      <text x="30" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">단일 서버</text>
+      <path d="M 60 30 L 80 30" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <rect x="80" y="20" width="60" height="20" rx="3" fill="url(#badGradient)"/>
+      <text x="110" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">단일 DB</text>
+      <text x="0" y="55" font-family="Arial, sans-serif" font-size="10" fill="white">하나 실패 시 전체 서비스 중단</text>
+    </g>
+    
+    <!-- Good Example -->
+    <g transform="translate(200, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">✅ 올바른 설계:</text>
+      <rect x="0" y="20" width="40" height="15" rx="2" fill="url(#goodGradient)"/>
+      <text x="20" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">ALB</text>
+      <rect x="0" y="40" width="40" height="15" rx="2" fill="url(#goodGradient)"/>
+      <text x="20" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">EC2-1</text>
+      <rect x="0" y="60" width="40" height="15" rx="2" fill="url(#goodGradient)"/>
+      <text x="20" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">EC2-2</text>
+      
+      <path d="M 40 27 L 60 35" stroke="white" stroke-width="1"/>
+      <path d="M 40 47 L 60 35" stroke="white" stroke-width="1"/>
+      <path d="M 40 67 L 60 35" stroke="white" stroke-width="1"/>
+      
+      <rect x="60" y="25" width="50" height="20" rx="3" fill="url(#goodGradient)"/>
+      <text x="85" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">RDS Multi-AZ</text>
+      <text x="0" y="90" font-family="Arial, sans-serif" font-size="10" fill="white">고가용성 달성</text>
+    </g>
+  </g>
+  
+  <!-- Principle 2: Design for Scalability -->
+  <g transform="translate(470, 70)">
+    <rect x="0" y="0" width="380" height="150" rx="10" fill="url(#principleGradient)" filter="url(#shadow)"/>
+    <text x="190" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      2. 확장성 설계 (Design for Scalability)
+    </text>
+    
+    <!-- Vertical Scaling -->
+    <g transform="translate(20, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">수직 확장 (Scale Up):</text>
+      <rect x="0" y="20" width="30" height="15" rx="2" fill="#666"/>
+      <text x="15" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">t3.micro</text>
+      <path d="M 30 27 L 50 27" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <rect x="50" y="20" width="30" height="15" rx="2" fill="#666"/>
+      <text x="65" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">t3.large</text>
+      <text x="0" y="55" font-family="Arial, sans-serif" font-size="10" fill="white">❌ 한계점 존재</text>
+    </g>
+    
+    <!-- Horizontal Scaling -->
+    <g transform="translate(200, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">수평 확장 (Scale Out):</text>
+      <rect x="0" y="20" width="25" height="15" rx="2" fill="url(#goodGradient)"/>
+      <text x="12" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">EC2</text>
+      <rect x="30" y="20" width="25" height="15" rx="2" fill="url(#goodGradient)"/>
+      <text x="42" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">EC2</text>
+      <rect x="60" y="20" width="25" height="15" rx="2" fill="url(#goodGradient)"/>
+      <text x="72" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">EC2</text>
+      <text x="90" y="30" font-family="Arial, sans-serif" font-size="12" fill="white">...</text>
+      <text x="0" y="55" font-family="Arial, sans-serif" font-size="10" fill="white">✅ 무제한 확장</text>
+    </g>
+  </g>
+  
+  <!-- Principle 3: Loose Coupling -->
+  <g transform="translate(50, 250)">
+    <rect x="0" y="0" width="380" height="180" rx="10" fill="url(#principleGradient)" filter="url(#shadow)"/>
+    <text x="190" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      3. 느슨한 결합 (Loose Coupling)
+    </text>
+    
+    <!-- Tight Coupling -->
+    <g transform="translate(20, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">❌ 강한 결합:</text>
+      <rect x="0" y="20" width="50" height="20" rx="3" fill="url(#badGradient)"/>
+      <text x="25" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Frontend</text>
+      <path d="M 50 30 L 70 30" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <rect x="70" y="20" width="50" height="20" rx="3" fill="url(#badGradient)"/>
+      <text x="95" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Backend</text>
+      <path d="M 95 40 L 95 60" stroke="white" stroke-width="2" marker-end="url(#whiteArrow)"/>
+      <rect x="70" y="60" width="50" height="20" rx="3" fill="url(#badGradient)"/>
+      <text x="95" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="white">Database</text>
+      <text x="0" y="100" font-family="Arial, sans-serif" font-size="10" fill="white">하나 실패 시 전체 영향</text>
+    </g>
+    
+    <!-- Loose Coupling -->
+    <g transform="translate(200, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">✅ 느슨한 결합:</text>
+      <rect x="0" y="20" width="40" height="15" rx="2" fill="url(#goodGradient)"/>
+      <text x="20" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">Frontend</text>
+      <path d="M 20 35 L 20 50" stroke="white" stroke-width="1" marker-end="url(#whiteArrow)"/>
+      <rect x="0" y="50" width="40" height="15" rx="2" fill="url(#goodGradient)"/>
+      <text x="20" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">API GW</text>
+      
+      <path d="M 40 57 L 60 45" stroke="white" stroke-width="1"/>
+      <path d="M 40 57 L 60 57" stroke="white" stroke-width="1"/>
+      <path d="M 40 57 L 60 70" stroke="white" stroke-width="1"/>
+      
+      <rect x="60" y="35" width="35" height="12" rx="2" fill="url(#goodGradient)"/>
+      <text x="77" y="43" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">Service A</text>
+      <rect x="60" y="50" width="35" height="12" rx="2" fill="url(#goodGradient)"/>
+      <text x="77" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">Service B</text>
+      <rect x="60" y="65" width="35" height="12" rx="2" fill="url(#goodGradient)"/>
+      <text x="77" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="white">Service C</text>
+      
+      <rect x="105" y="50" width="40" height="15" rx="2" fill="#9C27B0"/>
+      <text x="125" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">SQS/SNS</text>
+      <text x="0" y="100" font-family="Arial, sans-serif" font-size="10" fill="white">독립적 확장 가능</text>
+    </g>
+  </g>
+  
+  <!-- Principle 4: Security by Design -->
+  <g transform="translate(470, 250)">
+    <rect x="0" y="0" width="380" height="180" rx="10" fill="url(#principleGradient)" filter="url(#shadow)"/>
+    <text x="190" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      4. 보안 우선 설계 (Security by Design)
+    </text>
+    
+    <!-- Defense in Depth -->
+    <g transform="translate(20, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">심층 방어 전략:</text>
+      
+      <!-- Layers -->
+      <rect x="0" y="20" width="120" height="12" rx="2" fill="#F44336"/>
+      <text x="60" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">WAF/Shield (DDoS 보호)</text>
+      
+      <rect x="10" y="35" width="100" height="12" rx="2" fill="#FF5722"/>
+      <text x="60" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">CloudFront (CDN)</text>
+      
+      <rect x="20" y="50" width="80" height="12" rx="2" fill="#FF9800"/>
+      <text x="60" y="59" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">ALB (로드밸런서)</text>
+      
+      <rect x="30" y="65" width="60" height="12" rx="2" fill="#FFC107"/>
+      <text x="60" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">VPC/Security Groups</text>
+      
+      <rect x="40" y="80" width="40" height="12" rx="2" fill="#FFEB3B"/>
+      <text x="60" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">EC2 (애플리케이션)</text>
+      
+      <rect x="50" y="95" width="20" height="12" rx="2" fill="#CDDC39"/>
+      <text x="60" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">데이터</text>
+    </g>
+    
+    <!-- Security Principles -->
+    <g transform="translate(200, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">보안 원칙:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">🔐 최소 권한 원칙</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">🔒 전송/저장 데이터 암호화</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">🛡️ 네트워크 격리 (VPC)</text>
+      <text x="0" y="80" font-family="Arial, sans-serif" font-size="10" fill="white">📊 지속적 모니터링</text>
+      <text x="0" y="95" font-family="Arial, sans-serif" font-size="10" fill="white">🔍 정기적 보안 감사</text>
+      <text x="0" y="110" font-family="Arial, sans-serif" font-size="10" fill="white">⚡ 자동화된 대응</text>
+    </g>
+  </g>
+  
+  <!-- Principle 5: Automation First -->
+  <g transform="translate(50, 460)">
+    <rect x="0" y="0" width="380" height="150" rx="10" fill="url(#principleGradient)" filter="url(#shadow)"/>
+    <text x="190" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      5. 자동화 우선 (Automation First)
+    </text>
+    
+    <!-- Manual vs Automated -->
+    <g transform="translate(20, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">❌ 수동 작업:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">• 사람의 실수 가능성</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">• 일관성 부족</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">• 확장성 제한</text>
+      <text x="0" y="80" font-family="Arial, sans-serif" font-size="10" fill="white">• 느린 대응 속도</text>
+    </g>
+    
+    <g transform="translate(200, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">✅ 자동화:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">• Infrastructure as Code</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">• Auto Scaling</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">• 자동 백업/복구</text>
+      <text x="0" y="80" font-family="Arial, sans-serif" font-size="10" fill="white">• CI/CD 파이프라인</text>
+      <text x="0" y="95" font-family="Arial, sans-serif" font-size="10" fill="white">• 자동 모니터링/알림</text>
+    </g>
+  </g>
+  
+  <!-- Principle 6: Design for Failure -->
+  <g transform="translate(470, 460)">
+    <rect x="0" y="0" width="380" height="150" rx="10" fill="url(#principleGradient)" filter="url(#shadow)"/>
+    <text x="190" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      6. 실패 대비 설계 (Design for Failure)
+    </text>
+    
+    <!-- Failure Patterns -->
+    <g transform="translate(20, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">장애 대응 패턴:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">🔄 Circuit Breaker</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">⏱️ Timeout & Retry</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">🚢 Bulkhead Pattern</text>
+      <text x="0" y="80" font-family="Arial, sans-serif" font-size="10" fill="white">🔀 Graceful Degradation</text>
+    </g>
+    
+    <g transform="translate(200, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">AWS 구현:</text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="10" fill="white">• Multi-AZ 배포</text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="10" fill="white">• Auto Scaling</text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="10" fill="white">• Health Check</text>
+      <text x="0" y="80" font-family="Arial, sans-serif" font-size="10" fill="white">• 자동 페일오버</text>
+      <text x="0" y="95" font-family="Arial, sans-serif" font-size="10" fill="white">• 백업 & 복구</text>
+    </g>
+  </g>
+  
+  <!-- Key Takeaways -->
+  <g transform="translate(50, 640)">
+    <rect x="0" y="0" width="800" height="120" rx="10" fill="#232F3E" filter="url(#shadow)"/>
+    <text x="400" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      핵심 포인트 (SAA-C03 시험 관련)
+    </text>
+    
+    <text x="20" y="50" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#FF9900">설계 원칙 우선순위:</text>
+    <text x="20" y="70" font-family="Arial, sans-serif" font-size="11" fill="white">
+      1. 보안 → 2. 안정성 → 3. 성능 → 4. 비용 → 5. 운영 효율성
+    </text>
+    
+    <text x="20" y="95" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#FF9900">시험 출제 포인트:</text>
+    <text x="20" y="115" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 아키텍처 선택 근거 • 트레이드오프 분석 • AWS 서비스 매핑 • 비용 효율성 고려
+    </text>
+  </g>
+  
+  <!-- Arrow marker definitions -->
+  <defs>
+    <marker id="whiteArrow" markerWidth="8" markerHeight="6" 
+     refX="0" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="white" />
+    </marker>
+  </defs>
+</svg>

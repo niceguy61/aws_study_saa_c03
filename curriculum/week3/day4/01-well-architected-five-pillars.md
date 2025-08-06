@@ -10,6 +10,8 @@
 
 ## 🏛️ Well-Architected Framework: 건축학의 5대 원칙
 
+![Well-Architected Framework](images/well-architected-framework.svg)
+
 ### 프레임워크 개요 (건물 설계 비유)
 ```mermaid
 graph TB
@@ -552,6 +554,310 @@ D) 운영 우수성과 성능 효율성
 
 ---
 
+## 🎯 SAA-C03 시험 빈출 아키텍처 패턴
+
+### 패턴 1: 고가용성 웹 애플리케이션
+```
+시나리오: "급격한 트래픽 증가에 대응할 수 있는 웹 애플리케이션 설계"
+
+정답 아키텍처:
+Internet → CloudFront → ALB → Auto Scaling Group (Multi-AZ) → RDS Multi-AZ
+
+핵심 포인트:
+✅ Multi-AZ 배포로 고가용성 확보
+✅ Auto Scaling으로 탄력적 확장
+✅ CloudFront CDN으로 성능 최적화
+✅ Application Load Balancer로 트래픽 분산
+✅ RDS Multi-AZ로 데이터베이스 가용성 확보
+
+오답 패턴:
+❌ 단일 인스턴스 수직 확장
+❌ 단일 AZ 배포
+❌ 상태 저장(Stateful) 설계
+```
+
+### 패턴 2: 서버리스 데이터 처리
+```
+시나리오: "이벤트 기반 실시간 데이터 처리 시스템"
+
+정답 아키텍처:
+S3 → Lambda → SQS → Lambda → DynamoDB
+Kinesis → Lambda → S3
+
+핵심 포인트:
+✅ 이벤트 기반 아키텍처
+✅ 서버리스 컴퓨팅으로 자동 확장
+✅ 관리형 서비스 활용으로 운영 부담 최소화
+✅ 사용량 기반 과금으로 비용 효율성
+
+적용 사례:
+• 이미지/비디오 처리
+• 실시간 로그 분석
+• IoT 데이터 수집 및 처리
+```
+
+### 패턴 3: 재해 복구 (Disaster Recovery)
+```
+시나리오: "비즈니스 연속성을 위한 재해 복구 전략"
+
+DR 전략별 특징:
+1. Backup & Restore (RPO: 시간, RTO: 시간)
+   - 가장 저렴한 옵션
+   - S3 백업, AMI 스냅샷
+
+2. Pilot Light (RPO: 분, RTO: 시간)
+   - 핵심 시스템만 최소 운영
+   - RDS Read Replica, 최소 EC2
+
+3. Warm Standby (RPO: 분, RTO: 분)
+   - 축소된 환경 운영
+   - Auto Scaling으로 빠른 확장
+
+4. Multi-Site Active/Active (RPO: 초, RTO: 초)
+   - 가장 비싼 옵션
+   - Route 53 Health Check 활용
+```
+
+### 패턴 4: 마이크로서비스 아키텍처
+```
+시나리오: "확장 가능한 마이크로서비스 플랫폼"
+
+정답 아키텍처:
+API Gateway → ECS/EKS Cluster → Multiple Services → Individual Databases
+
+핵심 포인트:
+✅ 서비스별 독립적 확장
+✅ Container 기반 배포
+✅ Service Discovery 활용
+✅ Circuit Breaker 패턴
+✅ 분산 추적 (X-Ray)
+
+AWS 서비스 매핑:
+• 컨테이너: ECS/EKS
+• 서비스 메시: App Mesh
+• 메시징: SQS/SNS/EventBridge
+• 모니터링: CloudWatch/X-Ray
+```
+
+---
+
+## 🏗️ 시험 빈출 Best Practices
+
+### 1. 보안 Best Practices (30% 가중치)
+```
+핵심 원칙:
+• 심층 방어 전략 (Defense in Depth)
+• 최소 권한 원칙 (Principle of Least Privilege)
+• 데이터 분류 및 보호
+• 자동화된 보안 대응
+
+시험 출제 포인트:
+✅ IAM 정책 설계
+✅ VPC 보안 그룹 구성
+✅ 데이터 암호화 (전송 중/저장 시)
+✅ 네트워크 분할 전략
+✅ 보안 모니터링 및 로깅
+
+자주 나오는 서비스:
+• AWS IAM (사용자, 역할, 정책)
+• Amazon VPC (Security Groups, NACLs)
+• AWS KMS (암호화 키 관리)
+• AWS CloudTrail (API 로깅)
+• Amazon GuardDuty (위협 탐지)
+```
+
+### 2. 안정성 Best Practices (26% 가중치)
+```
+핵심 원칙:
+• 장애를 가정하고 설계
+• 자동 복구 메커니즘
+• 수평적 확장
+• 변경 관리 자동화
+
+시험 출제 포인트:
+✅ Multi-AZ 배포 전략
+✅ Auto Scaling 구성
+✅ Load Balancer 선택
+✅ 백업 및 복구 전략
+✅ 모니터링 및 알림
+
+자주 나오는 서비스:
+• Amazon EC2 Auto Scaling
+• Elastic Load Balancing (ALB, NLB, CLB)
+• Amazon RDS Multi-AZ
+• Amazon Route 53 (Health Check)
+• AWS Backup
+```
+
+### 3. 성능 효율성 Best Practices (24% 가중치)
+```
+핵심 원칙:
+• 적재적소에 적절한 기술
+• 글로벌 배포로 지연시간 최소화
+• 서버리스 아키텍처 활용
+• 지속적인 성능 모니터링
+
+시험 출제 포인트:
+✅ 인스턴스 타입 선택
+✅ 스토리지 최적화
+✅ 데이터베이스 성능 튜닝
+✅ 캐싱 전략
+✅ CDN 활용
+
+자주 나오는 서비스:
+• Amazon CloudFront (CDN)
+• Amazon ElastiCache (Redis, Memcached)
+• Amazon RDS (읽기 복제본)
+• Amazon DynamoDB (NoSQL)
+• AWS Lambda (서버리스)
+```
+
+### 4. 비용 최적화 Best Practices (20% 가중치)
+```
+핵심 원칙:
+• 사용한 만큼만 지불
+• Right Sizing
+• 구매 옵션 최적화
+• 지속적인 비용 모니터링
+
+시험 출제 포인트:
+✅ Reserved Instances vs Spot Instances
+✅ S3 스토리지 클래스 선택
+✅ 데이터 전송 비용 최적화
+✅ 자동 스케줄링
+✅ 비용 모니터링 도구
+
+자주 나오는 서비스:
+• AWS Cost Explorer
+• AWS Budgets
+• AWS Trusted Advisor
+• Amazon S3 Intelligent-Tiering
+• EC2 Spot Instances
+```
+
+---
+
+## 🎯 시험 문제 해결 전략
+
+### 문제 유형별 접근법
+
+#### 유형 1: "가장 적절한 아키텍처는?"
+```
+접근 순서:
+1. 요구사항 키워드 파악
+   - 고가용성 → Multi-AZ, Auto Scaling
+   - 비용 최적화 → Reserved Instance, Spot Instance
+   - 성능 → CloudFront, ElastiCache
+   - 보안 → VPC, IAM, 암호화
+
+2. 제약 조건 확인
+   - 예산 제한
+   - 규정 준수 요구사항
+   - 기존 시스템과의 호환성
+
+3. 트레이드오프 고려
+   - 성능 vs 비용
+   - 보안 vs 편의성
+   - 복잡성 vs 유지보수성
+```
+
+#### 유형 2: "문제를 해결하는 방법은?"
+```
+문제 해결 프로세스:
+1. 현재 상황 분석
+2. 근본 원인 파악
+3. 해결책 옵션 비교
+4. 최적 솔루션 선택
+
+예시:
+문제: "데이터베이스 성능 저하"
+분석: CPU 사용률 높음, 읽기 쿼리 많음
+해결책: RDS 읽기 복제본 추가
+```
+
+### 자주 틀리는 함정 문제
+```
+함정 1: 과도한 엔지니어링
+❌ 모든 상황에 최고 사양 선택
+✅ 요구사항에 맞는 적절한 선택
+
+함정 2: 비용 무시
+❌ 성능만 고려한 설계
+✅ 비용 효율성도 함께 고려
+
+함정 3: 단일 AZ 배포
+❌ 비용 절약을 위한 단일 AZ
+✅ 고가용성을 위한 Multi-AZ
+
+함정 4: 보안 후순위
+❌ 기능 구현 후 보안 적용
+✅ 설계 단계부터 보안 고려
+```
+
+---
+
+## 💡 실무 적용 시나리오
+
+### 시나리오 1: 스타트업 MVP 아키텍처
+```
+요구사항:
+- 제한된 예산 ($1,000/월)
+- 빠른 개발 및 배포
+- 초기 사용자 1,000명 예상
+
+권장 아키텍처:
+• Frontend: S3 + CloudFront
+• Backend: Lambda + API Gateway
+• Database: DynamoDB
+• 인증: Cognito
+• 모니터링: CloudWatch
+
+예상 비용: $200-400/월
+확장 계획: 사용자 증가 시 ECS/RDS로 전환
+```
+
+### 시나리오 2: 엔터프라이즈 웹 애플리케이션
+```
+요구사항:
+- 99.9% 가용성 SLA
+- 일일 활성 사용자 100만명
+- 엄격한 보안 요구사항
+- 글로벌 서비스
+
+권장 아키텍처:
+• CDN: CloudFront (글로벌 배포)
+• Load Balancer: ALB (Multi-AZ)
+• Compute: EC2 Auto Scaling Group
+• Database: RDS Multi-AZ + 읽기 복제본
+• 캐싱: ElastiCache
+• 보안: WAF + Shield + GuardDuty
+
+예상 비용: $10,000-50,000/월
+```
+
+### 시나리오 3: 데이터 분석 플랫폼
+```
+요구사항:
+- 대용량 데이터 처리 (TB 단위)
+- 실시간 분석 필요
+- 배치 처리 지원
+- 비용 효율성 중요
+
+권장 아키텍처:
+• 데이터 수집: Kinesis Data Streams
+• 실시간 처리: Kinesis Analytics
+• 배치 처리: EMR (Spot Instances)
+• 저장: S3 (Intelligent-Tiering)
+• 분석: Athena + QuickSight
+• 워크플로우: Step Functions
+
+비용 최적화:
+- Spot Instances로 50-90% 비용 절감
+- S3 Lifecycle 정책으로 스토리지 비용 최적화
+```
+
+---
+
 ## 🔗 AWS 공식 문서 참고 자료
 
 ### Well-Architected Framework
@@ -570,3 +876,8 @@ D) 운영 우수성과 성능 효율성
 - [AWS 아키텍처 센터](https://aws.amazon.com/architecture/)
 - [Well-Architected 파트너 프로그램](https://aws.amazon.com/architecture/well-architected/partners/)
 - [고객 사례 연구](https://aws.amazon.com/solutions/case-studies/)
+
+### 시험 준비 자료
+- [SAA-C03 시험 가이드](https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Exam-Guide.pdf)
+- [AWS 아키텍처 모범 사례](https://aws.amazon.com/architecture/reference-architecture-diagrams/)
+- [AWS 백서 모음](https://aws.amazon.com/whitepapers/)

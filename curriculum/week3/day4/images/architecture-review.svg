@@ -1,0 +1,359 @@
+<svg width="1000" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="reviewGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9900;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6600;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goodGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="warningGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFC107;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8F00;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="criticalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C62828;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1000" height="800" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#232F3E">
+    AWS Well-Architected 아키텍처 리뷰 프로세스
+  </text>
+  
+  <!-- Review Process Flow -->
+  <g transform="translate(50, 70)">
+    <!-- Step 1: Define Workload -->
+    <rect x="0" y="0" width="180" height="100" rx="10" fill="url(#reviewGradient)" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+      1. 워크로드 정의
+    </text>
+    <text x="90" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 워크로드 이름 및 설명
+    </text>
+    <text x="90" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 환경 (Prod/Dev/Test)
+    </text>
+    <text x="90" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 산업 및 리전 선택
+    </text>
+    <text x="90" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 아키텍처 다이어그램
+    </text>
+    
+    <!-- Arrow 1 -->
+    <path d="M 180 50 L 220 50" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+    
+    <!-- Step 2: Answer Questions -->
+    <rect x="220" y="0" width="180" height="100" rx="10" fill="url(#reviewGradient)" filter="url(#shadow)"/>
+    <text x="310" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+      2. 질문 응답
+    </text>
+    <text x="310" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 5개 기둥별 질문
+    </text>
+    <text x="310" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 현재 상태 평가
+    </text>
+    <text x="310" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 증거 자료 첨부
+    </text>
+    <text x="310" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 우선순위 설정
+    </text>
+    
+    <!-- Arrow 2 -->
+    <path d="M 400 50 L 440 50" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+    
+    <!-- Step 3: Review Results -->
+    <rect x="440" y="0" width="180" height="100" rx="10" fill="url(#reviewGradient)" filter="url(#shadow)"/>
+    <text x="530" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+      3. 결과 분석
+    </text>
+    <text x="530" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 위험도 평가
+    </text>
+    <text x="530" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 개선 권장사항
+    </text>
+    <text x="530" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 우선순위 매트릭스
+    </text>
+    <text x="530" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 액션 플랜 수립
+    </text>
+    
+    <!-- Arrow 3 -->
+    <path d="M 620 50 L 660 50" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+    
+    <!-- Step 4: Implement -->
+    <rect x="660" y="0" width="180" height="100" rx="10" fill="url(#reviewGradient)" filter="url(#shadow)"/>
+    <text x="750" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+      4. 개선 실행
+    </text>
+    <text x="750" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 개선 계획 실행
+    </text>
+    <text x="750" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 진행 상황 추적
+    </text>
+    <text x="750" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 정기적 재검토
+    </text>
+    <text x="750" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      • 지속적 개선
+    </text>
+  </g>
+  
+  <!-- Risk Assessment Matrix -->
+  <g transform="translate(50, 200)">
+    <text x="0" y="20" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#232F3E">
+      위험도 평가 매트릭스
+    </text>
+    
+    <!-- High Risk -->
+    <rect x="0" y="40" width="200" height="80" rx="5" fill="url(#criticalGradient)" filter="url(#shadow)"/>
+    <text x="100" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+      🔴 High Risk (HRI)
+    </text>
+    <text x="100" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      즉시 해결 필요
+    </text>
+    <text x="100" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      비즈니스 영향 심각
+    </text>
+    <text x="100" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      예: 단일 장애점, 보안 취약점
+    </text>
+    
+    <!-- Medium Risk -->
+    <rect x="220" y="40" width="200" height="80" rx="5" fill="url(#warningGradient)" filter="url(#shadow)"/>
+    <text x="320" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+      🟡 Medium Risk (MRI)
+    </text>
+    <text x="320" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      계획된 해결 필요
+    </text>
+    <text x="320" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      성능/비용 영향
+    </text>
+    <text x="320" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      예: 모니터링 부족, 비효율적 설계
+    </text>
+    
+    <!-- Low Risk -->
+    <rect x="440" y="40" width="200" height="80" rx="5" fill="url(#goodGradient)" filter="url(#shadow)"/>
+    <text x="540" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+      🟢 Low Risk (LRI)
+    </text>
+    <text x="540" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      개선 권장
+    </text>
+    <text x="540" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      최적화 기회
+    </text>
+    <text x="540" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+      예: 문서화, 자동화 개선
+    </text>
+  </g>
+  
+  <!-- Common Issues by Pillar -->
+  <g transform="translate(50, 340)">
+    <text x="0" y="20" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#232F3E">
+      기둥별 주요 발견사항 및 개선방안
+    </text>
+    
+    <!-- Operational Excellence -->
+    <g transform="translate(0, 40)">
+      <rect x="0" y="0" width="180" height="120" rx="5" fill="rgba(76, 175, 80, 0.1)" stroke="#4CAF50" stroke-width="2"/>
+      <text x="90" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2E7D32">
+        운영 우수성
+      </text>
+      <text x="10" y="40" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#F44336">주요 문제:</text>
+      <text x="10" y="55" font-family="Arial, sans-serif" font-size="9" fill="#666">• 수동 배포 프로세스</text>
+      <text x="10" y="70" font-family="Arial, sans-serif" font-size="9" fill="#666">• 모니터링 부족</text>
+      
+      <text x="10" y="90" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4CAF50">개선방안:</text>
+      <text x="10" y="105" font-family="Arial, sans-serif" font-size="9" fill="#666">• CI/CD 파이프라인 구축</text>
+      <text x="10" y="120" font-family="Arial, sans-serif" font-size="9" fill="#666">• CloudWatch 대시보드</text>
+    </g>
+    
+    <!-- Security -->
+    <g transform="translate(200, 40)">
+      <rect x="0" y="0" width="180" height="120" rx="5" fill="rgba(244, 67, 54, 0.1)" stroke="#F44336" stroke-width="2"/>
+      <text x="90" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#C62828">
+        보안
+      </text>
+      <text x="10" y="40" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#F44336">주요 문제:</text>
+      <text x="10" y="55" font-family="Arial, sans-serif" font-size="9" fill="#666">• 과도한 권한 부여</text>
+      <text x="10" y="70" font-family="Arial, sans-serif" font-size="9" fill="#666">• 암호화 미적용</text>
+      
+      <text x="10" y="90" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4CAF50">개선방안:</text>
+      <text x="10" y="105" font-family="Arial, sans-serif" font-size="9" fill="#666">• 최소 권한 원칙 적용</text>
+      <text x="10" y="120" font-family="Arial, sans-serif" font-size="9" fill="#666">• KMS 암호화 활성화</text>
+    </g>
+    
+    <!-- Reliability -->
+    <g transform="translate(400, 40)">
+      <rect x="0" y="0" width="180" height="120" rx="5" fill="rgba(33, 150, 243, 0.1)" stroke="#2196F3" stroke-width="2"/>
+      <text x="90" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1565C0">
+        안정성
+      </text>
+      <text x="10" y="40" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#F44336">주요 문제:</text>
+      <text x="10" y="55" font-family="Arial, sans-serif" font-size="9" fill="#666">• 단일 AZ 배포</text>
+      <text x="10" y="70" font-family="Arial, sans-serif" font-size="9" fill="#666">• 백업 전략 부재</text>
+      
+      <text x="10" y="90" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4CAF50">개선방안:</text>
+      <text x="10" y="105" font-family="Arial, sans-serif" font-size="9" fill="#666">• Multi-AZ 배포</text>
+      <text x="10" y="120" font-family="Arial, sans-serif" font-size="9" fill="#666">• 자동 백업 설정</text>
+    </g>
+    
+    <!-- Performance -->
+    <g transform="translate(600, 40)">
+      <rect x="0" y="0" width="180" height="120" rx="5" fill="rgba(156, 39, 176, 0.1)" stroke="#9C27B0" stroke-width="2"/>
+      <text x="90" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#6A1B9A">
+        성능 효율성
+      </text>
+      <text x="10" y="40" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#F44336">주요 문제:</text>
+      <text x="10" y="55" font-family="Arial, sans-serif" font-size="9" fill="#666">• 부적절한 인스턴스 타입</text>
+      <text x="10" y="70" font-family="Arial, sans-serif" font-size="9" fill="#666">• 캐싱 전략 부재</text>
+      
+      <text x="10" y="90" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4CAF50">개선방안:</text>
+      <text x="10" y="105" font-family="Arial, sans-serif" font-size="9" fill="#666">• 워크로드 맞춤 인스턴스</text>
+      <text x="10" y="120" font-family="Arial, sans-serif" font-size="9" fill="#666">• ElastiCache 도입</text>
+    </g>
+    
+    <!-- Cost Optimization -->
+    <g transform="translate(800, 40)">
+      <rect x="0" y="0" width="180" height="120" rx="5" fill="rgba(255, 152, 0, 0.1)" stroke="#FF9800" stroke-width="2"/>
+      <text x="90" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#E65100">
+        비용 최적화
+      </text>
+      <text x="10" y="40" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#F44336">주요 문제:</text>
+      <text x="10" y="55" font-family="Arial, sans-serif" font-size="9" fill="#666">• On-Demand만 사용</text>
+      <text x="10" y="70" font-family="Arial, sans-serif" font-size="9" fill="#666">• 과도한 프로비저닝</text>
+      
+      <text x="10" y="90" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4CAF50">개선방안:</text>
+      <text x="10" y="105" font-family="Arial, sans-serif" font-size="9" fill="#666">• Reserved Instances</text>
+      <text x="10" y="120" font-family="Arial, sans-serif" font-size="9" fill="#666">• Right Sizing</text>
+    </g>
+  </g>
+  
+  <!-- Action Plan Template -->
+  <g transform="translate(50, 520)">
+    <rect x="0" y="0" width="900" height="200" rx="10" fill="#232F3E" filter="url(#shadow)"/>
+    <text x="450" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white">
+      액션 플랜 템플릿
+    </text>
+    
+    <!-- Priority Matrix -->
+    <g transform="translate(20, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FF9900">
+        우선순위 매트릭스
+      </text>
+      
+      <!-- High Priority -->
+      <rect x="0" y="25" width="200" height="60" rx="5" fill="url(#criticalGradient)"/>
+      <text x="100" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+        높음 (즉시 실행)
+      </text>
+      <text x="100" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+        • 보안 취약점 해결
+      </text>
+      <text x="100" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+        • 단일 장애점 제거
+      </text>
+      
+      <!-- Medium Priority -->
+      <rect x="220" y="25" width="200" height="60" rx="5" fill="url(#warningGradient)"/>
+      <text x="320" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+        중간 (3개월 내)
+      </text>
+      <text x="320" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+        • 성능 최적화
+      </text>
+      <text x="320" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+        • 모니터링 강화
+      </text>
+      
+      <!-- Low Priority -->
+      <rect x="440" y="25" width="200" height="60" rx="5" fill="url(#goodGradient)"/>
+      <text x="540" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+        낮음 (6개월 내)
+      </text>
+      <text x="540" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+        • 비용 최적화
+      </text>
+      <text x="540" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+        • 문서화 개선
+      </text>
+    </g>
+    
+    <!-- Implementation Steps -->
+    <g transform="translate(680, 40)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FF9900">
+        실행 단계
+      </text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="11" fill="white">
+        1. 현재 상태 베이스라인 설정
+      </text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="11" fill="white">
+        2. 개선 작업 우선순위 결정
+      </text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="11" fill="white">
+        3. 리소스 및 일정 계획
+      </text>
+      <text x="0" y="80" font-family="Arial, sans-serif" font-size="11" fill="white">
+        4. 단계별 구현 및 테스트
+      </text>
+      <text x="0" y="95" font-family="Arial, sans-serif" font-size="11" fill="white">
+        5. 결과 측정 및 검증
+      </text>
+      <text x="0" y="110" font-family="Arial, sans-serif" font-size="11" fill="white">
+        6. 정기적 재검토 일정 수립
+      </text>
+    </g>
+    
+    <!-- Success Metrics -->
+    <g transform="translate(20, 120)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FF9900">
+        성공 지표 (KPI)
+      </text>
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 가용성: 99.9% → 99.99% 향상
+      </text>
+      <text x="0" y="50" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 응답시간: 평균 2초 → 1초 단축
+      </text>
+      <text x="0" y="65" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 비용: 월 20% 절감 목표
+      </text>
+      
+      <text x="400" y="35" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 보안 사고: 0건 유지
+      </text>
+      <text x="400" y="50" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 배포 시간: 50% 단축
+      </text>
+      <text x="400" y="65" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 자동화율: 80% 달성
+      </text>
+    </g>
+  </g>
+  
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+     refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666" />
+    </marker>
+  </defs>
+</svg>
