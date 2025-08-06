@@ -196,28 +196,8 @@ AWS 콘솔 → Billing → Cost Explorer → Launch Cost Explorer
 ```
 
 #### 3. 태그 기반 비용 분석
-```mermaid
-graph TB
-    subgraph "태그 전략"
-        A[Environment] --> A1[Production]
-        A --> A2[Development]
-        A --> A3[Testing]
-        
-        B[Project] --> B1[WebApp]
-        B --> B2[MobileApp]
-        B --> B3[DataPipeline]
-        
-        C[Owner] --> C1[TeamA]
-        C --> C2[TeamB]
-        C --> C3[TeamC]
-    end
-    
-    subgraph "비용 할당"
-        A1 --> D1[70% 비용]
-        A2 --> D2[20% 비용]
-        A3 --> D3[10% 비용]
-    end
-```
+
+![태그 기반 비용 할당](images/tag-based-cost-allocation.svg)
 
 **강사 시연 내용:**
 ```
@@ -343,23 +323,8 @@ def detect_cost_anomalies():
 ```
 
 #### 2. 사용량 예산 (Usage Budget)
-```mermaid
-graph TB
-    A[사용량 예산] --> B[EC2 인스턴스 시간]
-    A --> C[S3 스토리지 용량]
-    A --> D[데이터 전송량]
-    A --> E[Lambda 실행 횟수]
-    
-    B --> B1[월 1,000시간 제한]
-    C --> C1[월 100GB 제한]
-    D --> D1[월 50GB 제한]
-    E --> E1[월 100만회 제한]
-    
-    B1 --> F[80% 도달 시 알림]
-    C1 --> F
-    D1 --> F
-    E1 --> F
-```
+
+![사용량 예산 구조](images/usage-budget-structure.svg)
 
 **강사 시연 내용:**
 ```
@@ -442,24 +407,8 @@ aws budgets put-budget-action \
 ```
 
 #### 2. 비용 알람 설정
-```mermaid
-graph TB
-    A[빌링 알람 설정] --> B[임계값 설정]
-    A --> C[알림 대상 설정]
-    A --> D[액션 설정]
-    
-    B --> B1[$100 - 경고]
-    B --> B2[$500 - 주의]
-    B --> B3[$1000 - 위험]
-    
-    C --> C1[개발팀 이메일]
-    C --> C2[관리자 SMS]
-    C --> C3[Slack 채널]
-    
-    D --> D1[이메일 발송]
-    D --> D2[Lambda 함수 실행]
-    D --> D3[Auto Scaling 중지]
-```
+
+![빌링 알람 설정](images/billing-alarm-setup.svg)
 
 **강사 시연 내용:**
 ```bash

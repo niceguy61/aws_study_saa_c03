@@ -1,0 +1,107 @@
+<svg width="800" height="550" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="alarmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e91e63;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f06292;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="thresholdGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffb74d;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="notificationGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2196f3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#64b5f6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="actionGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4caf50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81c784;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">빌링 알람 설정 구조</text>
+  
+  <!-- Main Alarm Box -->
+  <rect x="300" y="60" width="200" height="50" fill="url(#alarmGrad)" rx="10"/>
+  <text x="400" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">빌링 알람 설정</text>
+  
+  <!-- Three Main Categories -->
+  <rect x="100" y="150" width="150" height="40" fill="url(#thresholdGrad)" rx="5"/>
+  <text x="175" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">임계값 설정</text>
+  
+  <rect x="325" y="150" width="150" height="40" fill="url(#notificationGrad)" rx="5"/>
+  <text x="400" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">알림 대상 설정</text>
+  
+  <rect x="550" y="150" width="150" height="40" fill="url(#actionGrad)" rx="5"/>
+  <text x="625" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">액션 설정</text>
+  
+  <!-- Threshold Details -->
+  <rect x="50" y="230" width="100" height="30" fill="#fff3e0" stroke="#ff9800" stroke-width="2" rx="5"/>
+  <text x="100" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#f57c00">$100 - 경고</text>
+  
+  <rect x="175" y="230" width="100" height="30" fill="#fff3e0" stroke="#ff9800" stroke-width="2" rx="5"/>
+  <text x="225" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#f57c00">$500 - 주의</text>
+  
+  <rect x="100" y="280" width="100" height="30" fill="#fff3e0" stroke="#ff9800" stroke-width="2" rx="5"/>
+  <text x="150" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#f57c00">$1000 - 위험</text>
+  
+  <!-- Notification Details -->
+  <rect x="275" y="230" width="100" height="30" fill="#e3f2fd" stroke="#2196f3" stroke-width="2" rx="5"/>
+  <text x="325" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1976d2">개발팀 이메일</text>
+  
+  <rect x="400" y="230" width="100" height="30" fill="#e3f2fd" stroke="#2196f3" stroke-width="2" rx="5"/>
+  <text x="450" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1976d2">관리자 SMS</text>
+  
+  <rect x="337" y="280" width="100" height="30" fill="#e3f2fd" stroke="#2196f3" stroke-width="2" rx="5"/>
+  <text x="387" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1976d2">Slack 채널</text>
+  
+  <!-- Action Details -->
+  <rect x="500" y="230" width="100" height="30" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="5"/>
+  <text x="550" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2e7d32">이메일 발송</text>
+  
+  <rect x="625" y="230" width="100" height="30" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="5"/>
+  <text x="675" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2e7d32">Lambda 함수</text>
+  <text x="675" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2e7d32">실행</text>
+  
+  <rect x="562" y="280" width="100" height="30" fill="#e8f5e8" stroke="#4caf50" stroke-width="2" rx="5"/>
+  <text x="612" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2e7d32">Auto Scaling</text>
+  <text x="612" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2e7d32">중지</text>
+  
+  <!-- Connection Lines -->
+  <!-- From main alarm to categories -->
+  <line x1="350" y1="110" x2="175" y2="150" stroke="#666" stroke-width="2"/>
+  <line x1="400" y1="110" x2="400" y2="150" stroke="#666" stroke-width="2"/>
+  <line x1="450" y1="110" x2="625" y2="150" stroke="#666" stroke-width="2"/>
+  
+  <!-- From categories to details -->
+  <line x1="150" y1="190" x2="100" y2="230" stroke="#666" stroke-width="2"/>
+  <line x1="175" y1="190" x2="150" y2="280" stroke="#666" stroke-width="2"/>
+  <line x1="200" y1="190" x2="225" y2="230" stroke="#666" stroke-width="2"/>
+  
+  <line x1="375" y1="190" x2="325" y2="230" stroke="#666" stroke-width="2"/>
+  <line x1="400" y1="190" x2="387" y2="280" stroke="#666" stroke-width="2"/>
+  <line x1="425" y1="190" x2="450" y2="230" stroke="#666" stroke-width="2"/>
+  
+  <line x1="600" y1="190" x2="550" y2="230" stroke="#666" stroke-width="2"/>
+  <line x1="625" y1="190" x2="612" y2="280" stroke="#666" stroke-width="2"/>
+  <line x1="650" y1="190" x2="675" y2="230" stroke="#666" stroke-width="2"/>
+  
+  <!-- Best Practices Box -->
+  <rect x="50" y="360" width="700" height="150" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="400" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">빌링 알람 설정 모범 사례</text>
+  
+  <text x="70" y="410" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">1. 다단계 임계값 설정</text>
+  <text x="90" y="425" font-family="Arial, sans-serif" font-size="11" fill="#666">• 경고($100) → 주의($500) → 위험($1000) 단계별 알림</text>
+  
+  <text x="70" y="445" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">2. 다양한 알림 채널 활용</text>
+  <text x="90" y="460" font-family="Arial, sans-serif" font-size="11" fill="#666">• 이메일, SMS, Slack 등 복수 채널로 알림 전송</text>
+  
+  <text x="400" y="410" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">3. 자동화된 대응 액션</text>
+  <text x="420" y="425" font-family="Arial, sans-serif" font-size="11" fill="#666">• Lambda 함수를 통한 자동 리소스 제어</text>
+  
+  <text x="400" y="445" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">4. 서비스별 세분화</text>
+  <text x="420" y="460" font-family="Arial, sans-serif" font-size="11" fill="#666">• EC2, S3, RDS 등 서비스별 개별 알람 설정</text>
+  
+  <text x="70" y="480" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">5. 정기적인 임계값 검토</text>
+  <text x="90" y="495" font-family="Arial, sans-serif" font-size="11" fill="#666">• 월별 사용 패턴에 따른 임계값 조정</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="budgetGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3f51b5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7986cb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="serviceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4caf50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#81c784;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="limitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffb74d;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="alertGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f44336;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef5350;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">사용량 예산 (Usage Budget) 구조</text>
+  
+  <!-- Main Budget Box -->
+  <rect x="300" y="60" width="200" height="50" fill="url(#budgetGrad)" rx="10"/>
+  <text x="400" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">사용량 예산</text>
+  
+  <!-- Service Categories -->
+  <rect x="50" y="150" width="150" height="40" fill="url(#serviceGrad)" rx="5"/>
+  <text x="125" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">EC2 인스턴스 시간</text>
+  
+  <rect x="250" y="150" width="150" height="40" fill="url(#serviceGrad)" rx="5"/>
+  <text x="325" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">S3 스토리지 용량</text>
+  
+  <rect x="450" y="150" width="150" height="40" fill="url(#serviceGrad)" rx="5"/>
+  <text x="525" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">데이터 전송량</text>
+  
+  <rect x="650" y="150" width="150" height="40" fill="url(#serviceGrad)" rx="5"/>
+  <text x="725" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">Lambda 실행 횟수</text>
+  
+  <!-- Usage Limits -->
+  <rect x="50" y="230" width="150" height="35" fill="url(#limitGrad)" rx="5"/>
+  <text x="125" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">월 1,000시간 제한</text>
+  
+  <rect x="250" y="230" width="150" height="35" fill="url(#limitGrad)" rx="5"/>
+  <text x="325" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">월 100GB 제한</text>
+  
+  <rect x="450" y="230" width="150" height="35" fill="url(#limitGrad)" rx="5"/>
+  <text x="525" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">월 50GB 제한</text>
+  
+  <rect x="650" y="230" width="150" height="35" fill="url(#limitGrad)" rx="5"/>
+  <text x="725" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white">월 100만회 제한</text>
+  
+  <!-- Alert Box -->
+  <rect x="300" y="320" width="200" height="50" fill="url(#alertGrad)" rx="10"/>
+  <text x="400" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">80% 도달 시 알림</text>
+  
+  <!-- Connection Lines -->
+  <!-- From main budget to services -->
+  <line x1="400" y1="110" x2="125" y2="150" stroke="#666" stroke-width="2"/>
+  <line x1="400" y1="110" x2="325" y2="150" stroke="#666" stroke-width="2"/>
+  <line x1="400" y1="110" x2="525" y2="150" stroke="#666" stroke-width="2"/>
+  <line x1="400" y1="110" x2="725" y2="150" stroke="#666" stroke-width="2"/>
+  
+  <!-- From services to limits -->
+  <line x1="125" y1="190" x2="125" y2="230" stroke="#666" stroke-width="2"/>
+  <line x1="325" y1="190" x2="325" y2="230" stroke="#666" stroke-width="2"/>
+  <line x1="525" y1="190" x2="525" y2="230" stroke="#666" stroke-width="2"/>
+  <line x1="725" y1="190" x2="725" y2="230" stroke="#666" stroke-width="2"/>
+  
+  <!-- From limits to alert -->
+  <line x1="125" y1="265" x2="350" y2="320" stroke="#666" stroke-width="2"/>
+  <line x1="325" y1="265" x2="375" y2="320" stroke="#666" stroke-width="2"/>
+  <line x1="525" y1="265" x2="425" y2="320" stroke="#666" stroke-width="2"/>
+  <line x1="725" y1="265" x2="450" y2="320" stroke="#666" stroke-width="2"/>
+  
+  <!-- Usage Examples -->
+  <rect x="50" y="420" width="700" height="150" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" rx="10"/>
+  <text x="400" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">사용량 예산 설정 예시</text>
+  
+  <text x="70" y="470" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">1. EC2 인스턴스 시간 예산</text>
+  <text x="90" y="485" font-family="Arial, sans-serif" font-size="11" fill="#666">• 예산 유형: Usage budget</text>
+  <text x="90" y="500" font-family="Arial, sans-serif" font-size="11" fill="#666">• 서비스: Amazon EC2-Instance</text>
+  <text x="90" y="515" font-family="Arial, sans-serif" font-size="11" fill="#666">• 사용량 유형: Hrs (시간)</text>
+  
+  <text x="400" y="470" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">2. S3 스토리지 용량 예산</text>
+  <text x="420" y="485" font-family="Arial, sans-serif" font-size="11" fill="#666">• 예산 유형: Usage budget</text>
+  <text x="420" y="500" font-family="Arial, sans-serif" font-size="11" fill="#666">• 서비스: Amazon S3</text>
+  <text x="420" y="515" font-family="Arial, sans-serif" font-size="11" fill="#666">• 사용량 유형: GB-Month</text>
+  
+  <text x="70" y="540" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">3. 알림 설정</text>
+  <text x="90" y="555" font-family="Arial, sans-serif" font-size="11" fill="#666">• 80% 도달 시: 이메일 알림 + Slack 통합</text>
+  
+  <text x="400" y="540" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">4. 자동 액션 (선택사항)</text>
+  <text x="420" y="555" font-family="Arial, sans-serif" font-size="11" fill="#666">• 100% 도달 시: 리소스 자동 중지</text>
+</svg>
