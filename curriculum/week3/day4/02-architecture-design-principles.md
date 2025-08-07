@@ -50,8 +50,8 @@ graph LR
     
     subgraph "수평 확장 (Scale Out)"
         B1[t3.micro] --> B2[t3.micro + t3.micro]
-        B2 --> B3[+ t3.micro]
-        B3 --> B4[+ t3.micro]
+        B2 --> B3[t3.micro + t3.micro]
+        B3 --> B4[t3.micro + t3.micro]
         B4 --> B5[✅ 무제한 확장]
     end
 ```
