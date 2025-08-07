@@ -12,8 +12,6 @@
 
 
 ### 1. 단일 장애점 제거 (Eliminate Single Points of Failure)
-    
-```
 
 #### 실제 구현 전략
 **강사 설명 포인트:**
