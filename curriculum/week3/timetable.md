@@ -36,7 +36,7 @@
 - [아키텍처 설계 원칙](day4/02-architecture-design-principles.md)
 - [실제 비즈니스 시나리오 적용](day4/03-business-scenario-application.md)
 - [아키텍처 리뷰 실습](day4/04-architecture-review-lab.md)
-- [주간 과제 설명](day4/05-weekly-assignment.md)
+- [SAA-C03 고급 서비스 심화](day4/05-advanced-services-deep-dive.md)
 - [일일 정리](day4/06-daily-summary.md)
 
 ### Day 5: 종합 정리 & 시험 준비
