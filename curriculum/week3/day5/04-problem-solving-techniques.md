@@ -1,4 +1,4 @@
-# 📝 Day 5-3: 실전 문제 해결 테크닉 및 함정 문제 대응법
+# 📝 Day 5-4: 실전 문제 해결 테크닉 및 함정 문제 대응법
 
 ## 📚 학습 목표
 - SAA-C03 시험에서 자주 나오는 함정 문제 유형 분석 및 대응법 습득
@@ -259,6 +259,273 @@ graph TB
 ✅ S3 수명 주기 정책
 ✅ VPC 엔드포인트 활용
 ✅ 비용 모니터링 및 알림
+```
+
+---
+
+## 📋 시험 출제 서비스 중 미다룬 핵심 내용 총정리
+
+### 분석 (Analytics) 서비스
+```
+Amazon Athena:
+✅ S3 데이터를 SQL로 직접 쿼리
+✅ 서버리스, 사용한 만큼만 과금
+✅ 사용 사례: 로그 분석, 데이터 레이크 쿼리
+
+AWS Glue:
+✅ 서버리스 ETL 서비스
+✅ 데이터 카탈로그 자동 생성
+✅ 사용 사례: 데이터 변환, 스키마 발견
+
+Amazon EMR:
+✅ 관리형 Hadoop/Spark 클러스터
+✅ 빅데이터 처리 및 분석
+✅ 사용 사례: 대용량 데이터 처리, ML 워크로드
+
+Amazon Kinesis:
+✅ 실시간 스트리밍 데이터 처리
+✅ Kinesis Data Streams, Data Firehose, Analytics
+✅ 사용 사례: 실시간 분석, IoT 데이터 수집
+
+Amazon QuickSight:
+✅ 서버리스 BI 서비스
+✅ 대화형 대시보드 및 시각화
+✅ 사용 사례: 비즈니스 인텔리전스, 데이터 시각화
+```
+
+### 애플리케이션 통합 서비스
+```
+Amazon AppFlow:
+✅ SaaS 애플리케이션과 AWS 서비스 간 데이터 전송
+✅ 코드 없는 데이터 통합
+✅ 사용 사례: Salesforce, ServiceNow 데이터 동기화
+
+AWS AppSync:
+✅ 관리형 GraphQL API 서비스
+✅ 실시간 데이터 동기화
+✅ 사용 사례: 모바일/웹 앱 백엔드
+
+Amazon EventBridge:
+✅ 서버리스 이벤트 버스
+✅ 사용자 정의 이벤트 라우팅
+✅ 사용 사례: 마이크로서비스 통합, 이벤트 기반 아키텍처
+
+Amazon MQ:
+✅ 관리형 메시지 브로커
+✅ Apache ActiveMQ, RabbitMQ 지원
+✅ 사용 사례: 기존 온프레미스 메시징 시스템 마이그레이션
+
+AWS Step Functions:
+✅ 서버리스 워크플로우 오케스트레이션
+✅ 시각적 워크플로우 설계
+✅ 사용 사례: 복잡한 비즈니스 프로세스 자동화
+```
+
+### 컨테이너 서비스
+```
+Amazon ECS Anywhere:
+✅ 온프레미스에서 ECS 태스크 실행
+✅ 하이브리드 컨테이너 환경
+✅ 사용 사례: 온프레미스 컨테이너 관리
+
+Amazon EKS Anywhere:
+✅ 온프레미스에서 Kubernetes 클러스터 실행
+✅ AWS 관리형 Kubernetes
+✅ 사용 사례: 하이브리드 Kubernetes 환경
+
+Amazon EKS Distro:
+✅ AWS에서 사용하는 동일한 Kubernetes 배포판
+✅ 온프레미스 또는 다른 클라우드에서 실행
+✅ 사용 사례: 일관된 Kubernetes 환경
+```
+
+### 데이터베이스 서비스 (추가)
+```
+Amazon DocumentDB:
+✅ MongoDB 호환 문서 데이터베이스
+✅ 완전 관리형, Multi-AZ 지원
+✅ 사용 사례: MongoDB 워크로드 마이그레이션
+
+Amazon Keyspaces:
+✅ Apache Cassandra 호환 데이터베이스
+✅ 서버리스, 자동 스케일링
+✅ 사용 사례: 고성능 NoSQL 애플리케이션
+
+Amazon Neptune:
+✅ 완전 관리형 그래프 데이터베이스
+✅ Gremlin, SPARQL 쿼리 지원
+✅ 사용 사례: 소셜 네트워크, 추천 엔진
+
+Amazon QLDB:
+✅ 완전 관리형 원장 데이터베이스
+✅ 불변성, 암호화 검증 가능한 트랜잭션 로그
+✅ 사용 사례: 금융 거래, 공급망 추적
+```
+
+### Machine Learning 서비스
+```
+Amazon Comprehend:
+✅ 자연어 처리 서비스
+✅ 감정 분석, 엔티티 인식
+✅ 사용 사례: 고객 피드백 분석
+
+Amazon Forecast:
+✅ 시계열 예측 서비스
+✅ 머신러닝 기반 예측
+✅ 사용 사례: 수요 예측, 재고 계획
+
+Amazon Kendra:
+✅ 지능형 검색 서비스
+✅ 자연어 쿼리 지원
+✅ 사용 사례: 기업 문서 검색
+
+Amazon Rekognition:
+✅ 이미지 및 비디오 분석
+✅ 객체 인식, 얼굴 분석
+✅ 사용 사례: 콘텐츠 조정, 보안 시스템
+
+Amazon Textract:
+✅ 문서에서 텍스트 및 데이터 추출
+✅ OCR 및 양식 인식
+✅ 사용 사례: 문서 디지털화, 데이터 추출
+```
+
+### 관리 및 거버넌스 (추가)
+```
+AWS Compute Optimizer:
+✅ 리소스 사용률 분석 및 권장사항
+✅ EC2, EBS, Lambda 최적화
+✅ 사용 사례: 비용 최적화, 성능 개선
+
+AWS License Manager:
+✅ 소프트웨어 라이선스 관리
+✅ 라이선스 사용량 추적
+✅ 사용 사례: 라이선스 규정 준수
+
+Amazon Managed Grafana:
+✅ 완전 관리형 Grafana 서비스
+✅ 다중 데이터 소스 지원
+✅ 사용 사례: 운영 대시보드, 메트릭 시각화
+
+AWS Proton:
+✅ 컨테이너 및 서버리스 애플리케이션 배포 서비스
+✅ 인프라 템플릿 관리
+✅ 사용 사례: 표준화된 애플리케이션 배포
+```
+
+### 마이그레이션 및 전송 (추가)
+```
+AWS Application Discovery Service:
+✅ 온프레미스 애플리케이션 및 의존성 발견
+✅ 마이그레이션 계획 수립 지원
+✅ 사용 사례: 마이그레이션 평가
+
+AWS Application Migration Service:
+✅ 리프트 앤 시프트 마이그레이션
+✅ 최소한의 다운타임으로 마이그레이션
+✅ 사용 사례: 물리적/가상 서버 마이그레이션
+
+AWS Migration Hub:
+✅ 마이그레이션 진행 상황 추적
+✅ 중앙 집중식 마이그레이션 관리
+✅ 사용 사례: 대규모 마이그레이션 프로젝트
+```
+
+### 네트워킹 (추가)
+```
+AWS Client VPN:
+✅ 관리형 클라이언트 기반 VPN
+✅ OpenVPN 기반
+✅ 사용 사례: 원격 사용자 VPC 액세스
+
+AWS Global Accelerator:
+✅ 글로벌 네트워크 성능 개선
+✅ Anycast IP 주소 제공
+✅ 사용 사례: 글로벌 애플리케이션 가속화
+
+AWS PrivateLink:
+✅ VPC 간 프라이빗 연결
+✅ 인터넷을 거치지 않는 서비스 액세스
+✅ 사용 사례: 보안이 중요한 서비스 간 통신
+
+AWS Transit Gateway:
+✅ VPC 및 온프레미스 네트워크 중앙 연결
+✅ 허브 앤 스포크 모델
+✅ 사용 사례: 복잡한 네트워크 토폴로지 단순화
+```
+
+### 보안 서비스 (추가)
+```
+AWS Audit Manager:
+✅ 규정 준수 감사 자동화
+✅ 증거 수집 및 평가
+✅ 사용 사례: SOC, PCI DSS 감사
+
+Amazon Detective:
+✅ 보안 조사 및 분석
+✅ 보안 이벤트 근본 원인 분석
+✅ 사용 사례: 보안 인시던트 조사
+
+AWS Firewall Manager:
+✅ 중앙 집중식 방화벽 관리
+✅ WAF, Shield, Security Groups 관리
+✅ 사용 사례: 조직 전체 보안 정책 관리
+
+Amazon Inspector:
+✅ 애플리케이션 보안 평가
+✅ 취약점 스캔 및 보고
+✅ 사용 사례: 보안 취약점 식별
+
+Amazon Macie:
+✅ 데이터 보안 및 프라이버시 서비스
+✅ 민감한 데이터 자동 발견
+✅ 사용 사례: 데이터 분류 및 보호
+
+AWS Network Firewall:
+✅ 관리형 네트워크 방화벽
+✅ VPC 레벨 보안
+✅ 사용 사례: 네트워크 트래픽 필터링
+
+AWS RAM (Resource Access Manager):
+✅ AWS 리소스 공유
+✅ 조직 간 리소스 공유
+✅ 사용 사례: 계정 간 리소스 공유
+```
+
+### 스토리지 (추가)
+```
+AWS Storage Gateway:
+✅ 하이브리드 클라우드 스토리지
+✅ File Gateway, Volume Gateway, Tape Gateway
+✅ 사용 사례: 온프레미스와 클라우드 스토리지 통합
+
+Amazon FSx:
+✅ 완전 관리형 파일 시스템
+✅ Windows File Server, Lustre, NetApp ONTAP, OpenZFS
+✅ 사용 사례: 고성능 컴퓨팅, 엔터프라이즈 애플리케이션
+```
+
+### 시험에서 자주 혼동되는 서비스 비교
+```
+CloudWatch vs CloudTrail vs Config:
+- CloudWatch: 메트릭 모니터링, 알람, 로그
+- CloudTrail: API 호출 로그, 보안 감사
+- Config: 리소스 구성 변경 추적, 규정 준수
+
+Kinesis vs SQS vs SNS:
+- Kinesis: 실시간 스트리밍 데이터 처리
+- SQS: 메시지 큐, 비동기 처리
+- SNS: 발행-구독 메시징, 알림
+
+ELB 유형별 차이:
+- ALB: HTTP/HTTPS, Layer 7, 고급 라우팅
+- NLB: TCP/UDP, Layer 4, 초고성능
+- CLB: 레거시, Layer 4/7 기본 기능
+
+RDS vs DynamoDB vs Redshift:
+- RDS: 관계형 데이터베이스, OLTP
+- DynamoDB: NoSQL, 키-값/문서, 서버리스
+- Redshift: 데이터 웨어하우스, OLAP, 분석
 ```
 
 ---
