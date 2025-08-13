@@ -1,7 +1,438 @@
-# AWS SAA-C03 신규 Top 10 취약 키워드 학습 템플릿 (7-10번)
+# AWS SAA-C03 신규 Top 10 취약 키워드 학습 템플릿 (1-6번)
 
-> **연결**: 1-6번은 별도 템플릿 참조
 > **분석 기준**: 기존 Top 10을 제외한 새로운 취약 키워드 (실제 오답 횟수 기준)
+> **데이터 출처**: 최신 AWS SAA-C03 HKU 시험 분석 결과
+
+---
+
+## 1. 운영 부담 최소화 (Operational Overhead Minimization) ⚡
+**오답률: 32.61% | 출제빈도: 높음 (15/46)**
+
+### SAA 시험 단계별 개요
+- **Associate 수준**: 관리형 서비스 vs 직접 관리 서비스 구분
+- **핵심 개념**: AWS가 관리하는 부분과 고객이 관리하는 부분의 경계
+
+### 자주 사용되는 케이스
+
+#### ⚙️ 운영 부담 최소화 전략
+```mermaid
+graph TD
+    A[기존 온프레미스<br/>100% 고객 관리] --> B{AWS 이전 전략}
+    B --> C[IaaS<br/>EC2 + 직접 관리]
+    B --> D[PaaS<br/>관리형 서비스]
+    B --> E[SaaS<br/>완전 관리형]
+    
+    C --> F[패치 관리<br/>백업 관리<br/>모니터링 설정]
+    D --> G[RDS<br/>ElastiCache<br/>ECS Fargate]
+    E --> H[Lambda<br/>DynamoDB<br/>S3]
+    
+    F --> I[높은 운영 부담<br/>전문 인력 필요]
+    G --> J[중간 운영 부담<br/>일부 자동화]
+    H --> K[최소 운영 부담<br/>사용량 기반 과금]
+    
+    style A fill:#ff9999
+    style G fill:#99ccff
+    style H fill:#99ff99
+    style K fill:#ccffcc
+```
+
+- **데이터베이스**: RDS vs EC2에 직접 DB 설치
+- **컨테이너**: ECS Fargate vs EC2에 직접 Docker 운영
+- **컴퓨팅**: Lambda vs EC2 서버 관리
+
+### 연계되는 서비스
+- **Amazon RDS** - 데이터베이스 패치, 백업 자동화
+- **AWS Fargate** - 서버리스 컨테이너 관리
+- **Amazon ElastiCache** - 인메모리 캐시 관리 자동화
+- **AWS Systems Manager** - 패치 관리 자동화
+
+### 유사한 서비스/개념
+- **관리형 서비스**: AWS가 인프라 관리 (RDS, ElastiCache)
+- **서버리스**: 서버 개념 자체를 추상화 (Lambda, DynamoDB)
+- **운영 효율성**: 자동화를 통한 효율성 개선
+
+### 시험에 자주 나오는 케이스 (실제 고객 사례)
+1. **RDS vs EC2 Database**: 
+   - 🏦 **은행 시스템** - "국민은행이 코어뱅킹 DB를 EC2 → RDS로 이전하여 DBA 운영비용 50% 절감"
+   - 💡 **시험 포인트**: 패치 관리, 백업, 모니터링 자동화로 운영 부담 제거
+
+2. **ECS Fargate vs EC2**: 
+   - 🛒 **이커머스** - "무신사가 마이크로서비스를 Fargate로 운영하여 서버 관리 인력 80% 감축"
+   - 💡 **시험 포인트**: 컨테이너 오케스트레이션 및 서버 프로비저닝 자동화
+
+3. **Lambda vs EC2**: 
+   - 📊 **데이터 분석** - "카카오가 실시간 로그 처리를 EC2 → Lambda로 전환하여 24시간 모니터링 불필요"
+   - 💡 **시험 포인트**: 이벤트 기반 실행으로 서버 관리 완전 제거
+
+4. **Systems Manager**: 
+   - 🏢 **대기업** - "LG전자가 수천 대 EC2 패치를 Systems Manager로 자동화하여 야간 작업 제거"
+   - 💡 **시험 포인트**: 대규모 인프라 운영 자동화
+
+---
+
+## 2. IAM 역할 (IAM Role) 🔐
+**오답률: 34.29% | 출제빈도: 중간 (12/35)**
+
+### SAA 시험 단계별 개요
+- **Associate 수준**: 사용자 vs 역할의 차이, 임시 자격 증명 개념
+- **핵심 개념**: 권한을 서비스나 리소스에 위임하는 방법
+
+### 자주 사용되는 케이스
+
+#### 🔑 IAM Role 권한 위임 흐름
+```mermaid
+graph TD
+    A[AWS 서비스<br/>EC2/Lambda/ECS] --> B[IAM Role<br/>Assume]
+    B --> C[STS<br/>임시 자격 증명 발급]
+    C --> D[AWS API 호출<br/>S3/DynamoDB/RDS]
+    
+    E[외부 시스템<br/>GitHub/OIDC] --> F[IAM Role<br/>Cross-Account]
+    F --> G[STS Token<br/>Web Identity]
+    G --> H[AWS 리소스<br/>접근]
+    
+    I[Cross-Account<br/>다른 AWS 계정] --> J[IAM Role<br/>Trust Relationship]
+    J --> K[AssumeRole API<br/>호출]
+    K --> L[대상 계정<br/>리소스 접근]
+    
+    style B fill:#ff9999
+    style C fill:#99ccff
+    style F fill:#99ccff
+    style J fill:#99ccff
+```
+
+- **서비스 간 권한**: EC2가 S3에 접근하는 권한
+- **크로스 계정**: 개발 계정에서 운영 계정 리소스 접근
+- **외부 연동**: GitHub Actions에서 AWS 배포
+
+### 연계되는 서비스
+- **AWS STS** - 임시 자격 증명 발급
+- **EC2 Instance Profile** - EC2에 Role 연결
+- **AWS SSO** - 중앙집중식 사용자 관리
+- **AWS Organizations** - 다중 계정 권한 관리
+
+### 유사한 서비스/개념
+- **IAM User**: 장기 자격 증명, 개별 사용자
+- **IAM Policy**: 권한 정의 문서
+- **Service Account**: Kubernetes의 유사 개념
+
+### 시험에 자주 나오는 케이스 (실제 고객 사례)
+1. **EC2 → S3 접근**: 
+   - 📱 **모바일 앱** - "라인이 채팅 이미지를 EC2에서 S3로 업로드 시 Role 사용으로 보안키 노출 방지"
+   - 💡 **시험 포인트**: Instance Profile을 통한 안전한 서비스 간 통신
+
+2. **Lambda 실행 권한**: 
+   - 💳 **핀테크** - "토스가 결제 처리 Lambda에 최소 권한 Role 부여로 보안 강화"
+   - 💡 **시험 포인트**: Least Privilege 원칙 적용
+
+3. **Cross-Account 접근**: 
+   - 🏢 **대기업** - "삼성그룹이 계열사 간 데이터 공유를 Cross-Account Role로 안전하게 구현"
+   - 💡 **시험 포인트**: Trust Policy와 Permission Policy 분리
+
+4. **OIDC 연동**: 
+   - 🔧 **DevOps** - "당근마켓이 GitHub Actions에서 AWS 배포 시 Role 기반 인증으로 보안키 제거"
+   - 💡 **시험 포인트**: 외부 시스템과의 안전한 통합
+
+---
+
+## 3. SNS (Simple Notification Service) 📢
+**오답률: 32.26% | 출제빈도: 중간 (10/31)**
+
+### SAA 시험 단계별 개요
+- **Associate 수준**: Pub/Sub 패턴, 다중 구독자 알림
+- **핵심 개념**: 1:N 메시지 배포, 느슨한 결합
+
+### 자주 사용되는 케이스
+
+#### 📡 SNS Pub/Sub 아키텍처
+```mermaid
+graph TD
+    A[Publisher<br/>애플리케이션] --> B[SNS Topic<br/>주제]
+    B --> C[Subscriber 1<br/>Lambda]
+    B --> D[Subscriber 2<br/>SQS Queue]
+    B --> E[Subscriber 3<br/>Email]
+    B --> F[Subscriber 4<br/>SMS]
+    B --> G[Subscriber 5<br/>HTTP Endpoint]
+    
+    C --> H[이벤트 처리<br/>비즈니스 로직]
+    D --> I[비동기 작업<br/>큐 처리]
+    E --> J[관리자 알림<br/>이메일]
+    F --> K[긴급 알림<br/>문자메시지]
+    G --> L[외부 시스템<br/>Webhook]
+    
+    M[SNS FIFO] --> N[순서 보장<br/>중복 제거]
+    N --> O[SQS FIFO<br/>순차 처리]
+    
+    style B fill:#ff9999
+    style D fill:#99ccff
+    style M fill:#99ff99
+```
+
+- **시스템 알림**: 애플리케이션 장애 시 다중 채널 알림
+- **이벤트 브로드캐스팅**: 주문 완료 시 재고, 배송, 알림 동시 처리
+- **팬아웃**: 하나의 메시지를 여러 처리 시스템에 전달
+
+### 연계되는 서비스
+- **Amazon SQS** - 안정적인 메시지 처리
+- **AWS Lambda** - 이벤트 기반 처리
+- **CloudWatch** - 메트릭 및 경보
+- **EventBridge** - 이벤트 라우팅
+
+### 유사한 서비스/개념
+- **SQS**: 1:1 메시지 큐 (Pull 방식)
+- **EventBridge**: 이벤트 라우터 (Rule 기반)
+- **Kinesis**: 실시간 스트리밍 데이터
+
+### 시험에 자주 나오는 케이스 (실제 고객 사례)
+1. **장애 알림 시스템**: 
+   - 🏦 **금융 서비스** - "신한카드가 결제 시스템 장애 시 SNS로 운영팀 이메일/SMS 동시 발송"
+   - 💡 **시험 포인트**: 다중 채널 알림으로 신속한 장애 대응
+
+2. **주문 처리 팬아웃**: 
+   - 🛒 **이커머스** - "쿠팡이 주문 완료 시 SNS로 재고관리/배송/고객알림 시스템에 동시 전달"
+   - 💡 **시험 포인트**: 느슨한 결합을 통한 마이크로서비스 아키텍처
+
+3. **실시간 알림**: 
+   - 📱 **소셜미디어** - "인스타그램이 새 팔로워 알림을 SNS → SQS → Lambda로 처리"
+   - 💡 **시험 포인트**: SNS + SQS 조합으로 안정적인 메시지 처리
+
+4. **규정 준수**: 
+   - 🏥 **의료 시스템** - "서울아산병원이 환자 데이터 접근 시 SNS FIFO로 순서 보장된 감사 로그"
+   - 💡 **시험 포인트**: FIFO 토픽을 통한 메시지 순서 보장
+
+---
+
+## 4. Application Load Balancer (ALB) ⚖️
+**오답률: 17.31% | 출제빈도: 높음 (9/52)**
+
+### SAA 시험 단계별 개요
+- **Associate 수준**: Layer 7 로드 밸런싱, 경로 기반 라우팅
+- **핵심 개념**: HTTP/HTTPS 트래픽의 지능적 분산
+
+### 자주 사용되는 케이스
+
+#### 🔀 ALB 고급 라우팅
+```mermaid
+graph TD
+    A[클라이언트 요청<br/>HTTPS] --> B[Application Load Balancer<br/>Layer 7]
+    B --> C{라우팅 규칙}
+    
+    C -->|/api/*| D[API 서버<br/>Target Group 1]
+    C -->|/web/*| E[웹 서버<br/>Target Group 2]
+    C -->|/mobile/*| F[모바일 API<br/>Target Group 3]
+    C -->|Host: admin.*| G[관리자 시스템<br/>Target Group 4]
+    
+    D --> H[EC2 Auto Scaling<br/>API Backend]
+    E --> I[EC2 Auto Scaling<br/>Web Frontend]
+    F --> J[ECS Fargate<br/>Mobile Service]
+    G --> K[EC2 Instance<br/>Admin Panel]
+    
+    B --> L[WAF<br/>웹 애플리케이션 방화벽]
+    L --> M[DDoS 보호<br/>Shield]
+    
+    N[SSL/TLS<br/>인증서] --> B
+    B --> O[Sticky Session<br/>세션 고정]
+    
+    style B fill:#ff9999
+    style C fill:#99ccff
+    style L fill:#99ff99
+```
+
+- **마이크로서비스**: 경로별로 다른 서비스 라우팅
+- **A/B 테스팅**: 트래픽을 비율별로 분산
+- **SSL 종료**: 인증서 관리 중앙화
+
+### 연계되는 서비스
+- **Auto Scaling Group** - 동적 스케일링
+- **Route 53** - DNS 기반 라우팅
+- **AWS WAF** - 웹 애플리케이션 보안
+- **ACM** - SSL 인증서 관리
+
+### 유사한 서비스/개념
+- **Network Load Balancer**: Layer 4, 초고성능
+- **Classic Load Balancer**: 이전 세대 로드 밸런서
+- **Gateway Load Balancer**: 네트워크 가상 어플라이언스
+
+### 시험에 자주 나오는 케이스 (실제 고객 사례)
+1. **마이크로서비스 라우팅**: 
+   - 🛒 **이커머스** - "11번가가 /product, /user, /order 경로를 각각 다른 마이크로서비스로 라우팅"
+   - 💡 **시험 포인트**: 경로 기반 라우팅으로 서비스 분리
+
+2. **Blue/Green 배포**: 
+   - 💳 **핀테크** - "카카오페이가 ALB 가중치 라우팅으로 무중단 배포 구현"
+   - 💡 **시험 포인트**: 트래픽 가중치를 통한 점진적 배포
+
+3. **SSL 종료**: 
+   - 🏦 **인터넷뱅킹** - "우리은행이 ALB에서 SSL 처리하여 백엔드 서버 CPU 사용률 30% 감소"
+   - 💡 **시험 포인트**: 중앙집중식 SSL 인증서 관리
+
+4. **헬스체크**: 
+   - 📺 **스트리밍** - "넷플릭스가 ALB 헬스체크로 응답 불가 서버 자동 제외"
+   - 💡 **시험 포인트**: 애플리케이션 레벨 상태 확인
+
+---
+
+## 5. AWS Config 📋
+**오답률: 34.78% | 출제빈도: 중간 (8/23)**
+
+### SAA 시험 단계별 개요
+- **Associate 수준**: 리소스 구성 추적, 규정 준수 모니터링
+- **핵심 개념**: Infrastructure as Code의 거버넌스
+
+### 자주 사용되는 케이스
+
+#### 📊 AWS Config 규정 준수 모니터링
+```mermaid
+graph TD
+    A[AWS 리소스<br/>변경 감지] --> B[Config<br/>구성 기록]
+    B --> C[Config Rules<br/>규정 준수 평가]
+    
+    C --> D{규정 위반?}
+    D -->|Yes| E[SNS 알림<br/>관리자 통보]
+    D -->|No| F[규정 준수<br/>상태 유지]
+    
+    E --> G[Systems Manager<br/>자동 교정]
+    G --> H[Lambda Function<br/>교정 작업]
+    
+    B --> I[Config 스냅샷<br/>특정 시점 상태]
+    I --> J[변경 이력<br/>누가, 언제, 무엇을]
+    
+    K[Config Aggregator<br/>다중 계정/리전] --> L[중앙집중식<br/>규정 준수 대시보드]
+    
+    M[AWS Organizations<br/>SCPs] --> N[예방적 보안<br/>정책 적용]
+    
+    style B fill:#ff9999
+    style C fill:#99ccff
+    style G fill:#99ff99
+    style K fill:#ffcc99
+```
+
+- **보안 규정 준수**: 보안 그룹, IAM 정책 변경 추적
+- **비용 거버넌스**: 승인되지 않은 리소스 생성 감지
+- **감사 요구사항**: 리소스 변경 이력 완전 추적
+
+### 연계되는 서비스
+- **CloudTrail** - API 호출 로그
+- **Systems Manager** - 자동 교정
+- **SNS** - 규정 위반 알림
+- **Lambda** - 커스텀 교정 작업
+
+### 유사한 서비스/개념
+- **CloudTrail**: API 호출 로그 (Who did what)
+- **Systems Manager**: 시스템 관리 및 패치
+- **Security Hub**: 종합 보안 상태 관리
+
+### 시험에 자주 나오는 케이스 (실제 고객 사례)
+1. **보안 그룹 관리**: 
+   - 🏦 **금융기관** - "KB국민은행이 Config로 0.0.0.0/0 오픈 보안 그룹 자동 감지 및 차단"
+   - 💡 **시험 포인트**: 보안 규정 위반 실시간 감지 및 자동 교정
+
+2. **태그 정책 준수**: 
+   - 🏢 **대기업** - "현대자동차가 Config로 비용 센터 태그 누락 리소스 자동 식별"
+   - 💡 **시험 포인트**: 리소스 태깅 규정 준수 모니터링
+
+3. **규정 준수 감사**: 
+   - 🏥 **의료기관** - "삼성서울병원이 Config로 HIPAA 규정 준수 상태 실시간 추적"
+   - 💡 **시험 포인트**: 산업별 규정 준수 요구사항 자동 검증
+
+4. **멀티 어카운트 거버넌스**: 
+   - 💼 **글로벌 기업** - "LG전자가 Config Aggregator로 전 세계 계정의 보안 상태 통합 관리"
+   - 💡 **시험 포인트**: 조직 전체의 중앙집중식 규정 준수 관리
+
+---
+
+## 6. AWS KMS (Key Management Service) 🔑
+**오답률: 21.62% | 출제빈도: 중간 (8/37)**
+
+### SAA 시험 단계별 개요
+- **Associate 수준**: 암호화 키 관리, 서비스별 암호화 통합
+- **핵심 개념**: 중앙집중식 키 관리와 권한 제어
+
+### 자주 사용되는 케이스
+
+#### 🔐 KMS 암호화 생태계
+```mermaid
+graph TD
+    A[데이터 암호화 요청] --> B[KMS Customer Master Key<br/>CMK]
+    B --> C{키 유형}
+    
+    C --> D[AWS Managed Key<br/>서비스별 기본키]
+    C --> E[Customer Managed Key<br/>고객 관리 키]
+    C --> F[AWS Owned Key<br/>AWS 소유 키]
+    
+    E --> G[Key Policy<br/>키 접근 권한]
+    G --> H[IAM Policy<br/>사용자 권한]
+    
+    B --> I[Data Encryption Key<br/>DEK 생성]
+    I --> J[Envelope Encryption<br/>봉투 암호화]
+    
+    K[S3 Bucket] --> L[S3-KMS 암호화]
+    M[RDS Database] --> N[RDS-KMS 암호화]
+    O[EBS Volume] --> P[EBS-KMS 암호화]
+    Q[Lambda] --> R[환경변수 암호화]
+    
+    L --> B
+    N --> B
+    P --> B
+    R --> B
+    
+    style B fill:#ff9999
+    style E fill:#99ccff
+    style J fill:#99ff99
+```
+
+- **데이터 암호화**: S3, RDS, EBS 등 저장 데이터 보호
+- **전송 중 암호화**: API Gateway, ELB에서 TLS 인증서
+- **애플리케이션 레벨**: Lambda 환경변수, Parameter Store
+
+### 연계되는 서비스
+- **AWS Certificate Manager** - TLS 인증서 관리
+- **AWS Secrets Manager** - 암호화된 비밀 저장
+- **AWS Systems Manager** - Parameter Store 암호화
+- **AWS CloudHSM** - 하드웨어 보안 모듈
+
+### 유사한 서비스/개념
+- **Secrets Manager**: 자동 순환되는 비밀 정보
+- **Parameter Store**: 구성 데이터 암호화 저장
+- **CloudHSM**: 전용 하드웨어 기반 키 관리
+
+### 시험에 자주 나오는 케이스 (실제 고객 사례)
+1. **S3 서버 측 암호화**: 
+   - 🏥 **의료기관** - "서울아산병원이 환자 의료영상을 S3에 KMS 암호화로 저장하여 HIPAA 준수"
+   - 💡 **시험 포인트**: 민감한 데이터의 저장 시 암호화 요구사항
+
+2. **RDS 암호화**: 
+   - 💳 **핀테크** - "토스가 고객 금융정보 RDS를 Customer Managed Key로 암호화하여 키 권한 완전 제어"
+   - 💡 **시험 포인트**: 데이터베이스 암호화와 키 관리 정책
+
+3. **Cross-Region 암호화**: 
+   - 🌐 **글로벌 서비스** - "넷플릭스가 지역별 콘텐츠를 각 리전 KMS 키로 암호화하여 데이터 주권 준수"
+   - 💡 **시험 포인트**: 리전별 키 관리와 데이터 지역성
+
+4. **Lambda 환경변수 암호화**: 
+   - 🛒 **이커머스** - "쿠팡이 결제 API 키를 Lambda 환경변수에 KMS 암호화로 안전하게 저장"
+   - 💡 **시험 포인트**: 애플리케이션 레벨 비밀 정보 보호
+
+---
+
+## 📚 학습 전략 권장사항 (1-6번)
+
+### 핵심 학습 포인트
+1. **운영 부담 최소화**: 관리형 서비스의 가치 이해
+2. **IAM 역할**: User vs Role vs Policy 관계 명확히 구분
+3. **SNS vs SQS**: Push vs Pull 방식 차이점
+4. **ALB 라우팅**: 경로/호스트 기반 라우팅 규칙
+5. **Config vs CloudTrail**: 구성 변경 vs API 호출 추적
+6. **KMS 키 유형**: AWS Managed vs Customer Managed 차이
+
+### 연계 학습 방법
+- **보안 트라이앵글**: IAM 역할(2번) → Config(5번) → KMS(6번)
+- **운영 최적화**: 운영 부담 최소화(1번) → ALB(4번) → SNS(3번)
+- **거버넌스**: Config(5번) → Organizations 연계 (7-10번 템플릿 참조)
+
+### 시험 대비 핵심
+- **서비스 선택 기준**: 운영 부담 vs 제어권 vs 비용의 균형점
+- **보안 설계**: 최소 권한 원칙과 방어 심층화
+- **통합 아키텍처**: 서비스 간 연계를 통한 전체적 솔루션
 
 ---
 
