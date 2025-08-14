@@ -127,6 +127,18 @@
 - **[하이브리드 스토리지](summary/advanced_keywords.md#9-하이브리드-스토리지-)** - 온프레미스-클라우드 통합
 - **[완전 관리형 서비스](summary/advanced_keywords.md#10-완전-관리형-서비스-)** - 운영 부담 vs 제어권
 
+#### 🆕 오늘의 취약 키워드 (2025-08-14)
+- **[배치 작업](summary/today_keywords.md#1-배치-작업-batch-processing-)** - 대용량 데이터 처리, AWS Batch
+- **[정기 실행](summary/today_keywords.md#2-정기-실행-scheduled-execution-)** - EventBridge 스케줄링, 자동화
+- **[리소스 관리](summary/today_keywords.md#3-리소스-관리-resource-management-)** - 태깅, 비용 최적화, 모니터링
+- **[CPU 집약적](summary/today_keywords.md#4-cpu-집약적-cpu-intensive-)** - 컴퓨팅 최적화, C5/C6i 인스턴스
+- **[RTO 복구 목표](summary/today_keywords.md#5-rtorecovery-time-objective-)** - 재해 복구, 비즈니스 연속성
+- **[데이터 레이크](summary/today_keywords.md#6-데이터-레이크-)** - 빅데이터 저장, S3 + Glue + Athena
+- **[AWS Batch 서비스](summary/today_keywords.md#7-aws-batch-)** - 관리형 배치 처리, 컨테이너 기반
+- **[Route 53 DNS](summary/today_keywords.md#8-route-53-)** - 글로벌 라우팅, 헬스체크
+- **[SQL Server 마이그레이션](summary/today_keywords.md#9-sql-server-)** - RDS, 라이선스 최적화
+- **[DataSync 전송](summary/today_keywords.md#10-datasync-)** - 하이브리드 데이터 동기화
+
 ### 📋 서비스별 빠른 참조
 
 #### 🔐 보안 & 권한 관리

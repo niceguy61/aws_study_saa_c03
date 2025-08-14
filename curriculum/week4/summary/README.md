@@ -48,6 +48,25 @@
 | 4 | [보안 구성](advanced_keywords.md#4-보안-구성-) | 75.0% | ⭐⭐⭐⭐ |
 | 5 | [하이브리드 스토리지](advanced_keywords.md#9-하이브리드-스토리지-) | 66.7% | ⭐⭐⭐ |
 
+#### 4️⃣ 오늘의 취약 키워드 (2025-08-14)
+**파일**: [`today_keywords.md`](today_keywords.md)  
+**대상**: 최신 트렌드 반영  
+**오답률**: 50-67%  
+**특징**: 운영 자동화, 데이터 처리, 인프라 안정성 중심
+
+| 순위 | 키워드 | 오답률 | 중요도 |
+|------|--------|--------|--------|
+| 1 | [배치 작업](today_keywords.md#1-배치-작업-batch-processing-) | 66.7% | ⭐⭐⭐⭐ |
+| 2 | [CPU 집약적](today_keywords.md#2-cpu-집약적-cpu-intensive-) | 66.7% | ⭐⭐⭐ |
+| 3 | [정기 실행](today_keywords.md#3-정기-실행-scheduled-execution-) | 66.7% | ⭐⭐⭐⭐ |
+| 4 | [리소스 관리](today_keywords.md#4-리소스-관리-resource-management-) | 66.7% | ⭐⭐⭐⭐⭐ |
+| 5 | [RTO 복구 목표](today_keywords.md#5-rtorecovery-time-objective-) | 60.0% | ⭐⭐⭐⭐ |
+| 6 | [데이터 레이크](today_keywords.md#6-데이터-레이크-) | 57.1% | ⭐⭐⭐⭐ |
+| 7 | [AWS Batch](today_keywords.md#7-aws-batch-) | 57.1% | ⭐⭐⭐ |
+| 8 | [Route 53](today_keywords.md#8-route-53-) | 50.0% | ⭐⭐⭐⭐ |
+| 9 | [SQL Server](today_keywords.md#9-sql-server-) | 50.0% | ⭐⭐⭐ |
+| 10 | [DataSync](today_keywords.md#10-datasync-) | 50.0% | ⭐⭐⭐ |
+
 ## 🗂️ 도메인별 빠른 찾기
 
 ### 🔐 보안 아키텍처 (30%)
