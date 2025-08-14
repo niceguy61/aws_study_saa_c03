@@ -75,7 +75,88 @@
 - **맞춤형 학습**: 개인별 부족한 부분 집중 보완
 - **진도 관리**: 일일 학습 진도 및 성취도 추적
 
-## 📚 참고 자료
+## 🎯 최종 과제 및 시험 준비
+
+### 📋 **[4주차 최종 과제](final_assignment.md)**
+> **목표**: 실전 시험 환경에서 80% 이상 점수를 2번 달성  
+> **기간**: 2025년 8월 14일 ~ 9월 12일  
+> **시험 사이트**: [aws-exam.drumgoon.net](http://aws-exam.drumgoon.net)  
+> **과제명**: 한기대 SAA-C03 과정
+
+**📞 강사 연락처**
+- **KakaoTalk**: `niceguy61` (즉시 응답)
+- **Email**: `niceguy6112@gmail.com`
+- **LinkedIn**: [drumgoon](https://www.linkedin.com/in/drumgoon)
+
+---
+
+## 📊 취약 키워드 집중 학습
+
+### 🎯 오답률 기반 핵심 키워드 정리
+> 실제 학생 오답 데이터를 기반으로 정리된 취약 키워드들입니다. 시험 전 반드시 점검하세요!
+
+#### 📈 기본 취약 키워드 (오답률 46-76%)
+- **[고가용성 & 확장성](summary/basic_keywords.md#1-고가용성-high-availability-)** - Multi-AZ, Auto Scaling 핵심 패턴
+- **[S3 스토리지 전략](summary/basic_keywords.md#3-s3-simple-storage-service-)** - 스토리지 클래스, 라이프사이클 정책
+- **[서버리스 아키텍처](summary/basic_keywords.md#4-서버리스-serverless-)** - Lambda, API Gateway 설계 패턴
+- **[비용 최적화 전략](summary/basic_keywords.md#5-비용-효율성-cost-efficiency-)** - RI, Spot Instance, 스토리지 최적화
+- **[Auto Scaling 설계](summary/basic_keywords.md#6-auto-scaling-)** - 정책 유형, 헬스체크, 쿨다운
+- **[Lambda 심화](summary/basic_keywords.md#8-lambda-)** - Cold Start, 메모리 최적화, DLQ
+- **[CloudFront CDN](summary/basic_keywords.md#9-cloudfront-)** - 캐싱 전략, OAI, 다중 오리진
+- **[EventBridge 이벤트](summary/basic_keywords.md#10-eventbridge-)** - 이벤트 패턴, 크로스 계정 연동
+
+#### 🔥 중급 취약 키워드 (오답률 17-77%)
+- **[운영 부담 최소화](summary/intermediate_keywords.md#1-운영-부담-최소화-operational-overhead-minimization-)** - 관리형 서비스 vs 직접 관리
+- **[IAM 역할 설계](summary/intermediate_keywords.md#2-iam-역할-iam-role-)** - 서비스 간 권한, 크로스 계정 접근
+- **[SNS 메시징](summary/intermediate_keywords.md#3-sns-simple-notification-service-)** - Pub/Sub 패턴, 팬아웃 아키텍처
+- **[ALB 고급 라우팅](summary/intermediate_keywords.md#4-application-load-balancer-alb-)** - 경로 기반, SSL 종료
+- **[Config 규정 준수](summary/intermediate_keywords.md#5-aws-config-)** - 구성 추적, 자동 교정
+- **[KMS 암호화](summary/intermediate_keywords.md#6-aws-kms-key-management-service-)** - 키 관리, 서비스별 암호화
+- **[Organizations 거버넌스](summary/intermediate_keywords.md#8-aws-organizations-)** - SCP, 통합 빌링
+- **[VPC Endpoint](summary/intermediate_keywords.md#9-인터페이스-vpc-엔드포인트-interface-vpc-endpoint-)** - 프라이빗 연결, PrivateLink
+
+#### ⚡ 고급 취약 키워드 (오답률 63-75%)
+- **[EMR Runtime Role](summary/advanced_keywords.md#1-emr-runtime-role-)** - 빅데이터 처리 권한 관리
+- **[IMDSv2 보안](summary/advanced_keywords.md#2-imdsv2-)** - 메타데이터 서비스 보안 강화
+- **[권한 분리 설계](summary/advanced_keywords.md#3-권한-분리-)** - 최소 권한 원칙, RBAC
+- **[보안 구성 관리](summary/advanced_keywords.md#4-보안-구성-)** - 표준화, 자동 교정
+- **[로컬 캐싱 전략](summary/advanced_keywords.md#5-로컬-캐싱-)** - 성능 최적화, 네트워크 절약
+- **[리소스 정책](summary/advanced_keywords.md#6-리소스-정책-)** - 크로스 계정, 조건부 접근
+- **[S3 버킷 정책](summary/advanced_keywords.md#7-s3-버킷-정책-)** - 세밀한 접근 제어
+- **[File Gateway](summary/advanced_keywords.md#8-file-gateway-)** - 하이브리드 파일 시스템
+- **[하이브리드 스토리지](summary/advanced_keywords.md#9-하이브리드-스토리지-)** - 온프레미스-클라우드 통합
+- **[완전 관리형 서비스](summary/advanced_keywords.md#10-완전-관리형-서비스-)** - 운영 부담 vs 제어권
+
+### 📋 서비스별 빠른 참조
+
+#### 🔐 보안 & 권한 관리
+- [IAM 역할](summary/intermediate_keywords.md#2-iam-역할-iam-role-) | [권한 분리](summary/advanced_keywords.md#3-권한-분리-) | [리소스 정책](summary/advanced_keywords.md#6-리소스-정책-) | [S3 버킷 정책](summary/advanced_keywords.md#7-s3-버킷-정책-)
+- [IMDSv2](summary/advanced_keywords.md#2-imdsv2-) | [KMS 암호화](summary/intermediate_keywords.md#6-aws-kms-key-management-service-) | [Config 규정준수](summary/intermediate_keywords.md#5-aws-config-)
+
+#### 🏗️ 컴퓨팅 & 서버리스
+- [Lambda 심화](summary/basic_keywords.md#8-lambda-) | [서버리스 아키텍처](summary/basic_keywords.md#4-서버리스-serverless-) | [Auto Scaling](summary/basic_keywords.md#6-auto-scaling-)
+- [ALB 라우팅](summary/intermediate_keywords.md#4-application-load-balancer-alb-) | [EMR Runtime Role](summary/advanced_keywords.md#1-emr-runtime-role-)
+
+#### 💾 스토리지 & 데이터
+- [S3 전략](summary/basic_keywords.md#3-s3-simple-storage-service-) | [하이브리드 스토리지](summary/advanced_keywords.md#9-하이브리드-스토리지-) | [File Gateway](summary/advanced_keywords.md#8-file-gateway-)
+- [로컬 캐싱](summary/advanced_keywords.md#5-로컬-캐싱-) | [CloudFront CDN](summary/basic_keywords.md#9-cloudfront-)
+
+#### 🌐 네트워킹 & 연결
+- [VPC Endpoint](summary/intermediate_keywords.md#9-인터페이스-vpc-엔드포인트-interface-vpc-endpoint-) | [고가용성](summary/basic_keywords.md#1-고가용성-high-availability-)
+
+#### 📊 운영 & 관리
+- [운영 부담 최소화](summary/intermediate_keywords.md#1-운영-부담-최소화-operational-overhead-minimization-) | [운영 효율성](summary/intermediate_keywords.md#10-운영-효율성-operational-efficiency-)
+- [Organizations](summary/intermediate_keywords.md#8-aws-organizations-) | [완전 관리형 서비스](summary/advanced_keywords.md#10-완전-관리형-서비스-)
+
+#### 💰 비용 최적화
+- [비용 효율성](summary/basic_keywords.md#5-비용-효율성-cost-efficiency-) | [비용 최적화](summary/basic_keywords.md#7-비용-최적화-cost-optimization-)
+
+#### 🔄 이벤트 & 메시징
+- [EventBridge](summary/basic_keywords.md#10-eventbridge-) | [SNS 메시징](summary/intermediate_keywords.md#3-sns-simple-notification-service-)
+
+---
+
+## 📚 추가 참고 자료
 
 ### 시험 준비 자료
 - [AWS 공식 시험 가이드](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
