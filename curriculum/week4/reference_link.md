@@ -19,3 +19,6 @@
 
 # Youtube
 - AWS 강의실 기초교육 : [링크](https://www.youtube.com/watch?v=DufRXdDF9zI&list=PLfth0bK2MgIYuFahPhXTpTomkwVx5Fl-v)
+
+# Meetup (Conference)
+- 밋업 : [Meetup](https://www.meetup.com/awskrug/)
